@@ -1,0 +1,219 @@
+{
+  "212_130": {
+    "success": {
+      "v": 2,
+      "license": "CC-BY 4.0",
+      "data": [
+        {
+          "map_id": 2833461,
+          "source_id": 133,
+          "name": "Hell Creek Formation",
+          "strat_name": "Hell Creek Formation",
+          "lith": "Major:{sandstone,siltstone,claystone}, Incidental:{lignite, bentonite}",
+          "descrip": "Gray sand, silt, clay, and sandstone; river sediment; as thick as 150 metres (500 feet).",
+          "comments": "Map unit descriptions mix unconsolidated and sedimentary terms; using sedimentary terms with poorly consolidated according to other sources. Original map source: North Dakota Geological Survey, 2001, Geologic Bedrock Map of North Dakota based on Bluemle, John P., 1983, Geologic and Topographic Bedrock Map of North Dakota, NDGS Miscellaneous Map 25, 1:670,000 scale.",
+          "macro_units": [
+            9490,
+            9789
+          ],
+          "strat_names": [
+            867,
+            71267
+          ],
+          "liths": [
+            6,
+            9,
+            10,
+            40
+          ],
+          "t_int_id": 34,
+          "t_int_age": 66,
+          "t_int_name": "Late Cretaceous",
+          "b_int_id": 34,
+          "b_int_age": 100.5,
+          "b_int_name": "Late Cretaceous",
+          "color": "#F2FA76",
+          "t_age": 66,
+          "b_age": 67.037,
+          "best_int_name": "Maastrichtian"
+        }
+      ],
+      "refs": {
+        "133": "Horton, J.D., C.A. San Juan, and D.B. Stoeser. The State Geologic Map Compilation (SGMC) geodatabase of the conterminous United States. doi: 10.3133/ds1052. U.S. Geological Survey Data Series 1052. "
+      }
+    }
+  },
+  "155_45": {
+    "success": {
+      "v": 2,
+      "license": "CC-BY 4.0",
+      "data": [
+        {
+          "map_id": 2717879,
+          "source_id": 133,
+          "name": "Dakota Ss and Cedar Mtn. or Burro Canyon Formations",
+          "strat_name": "Dakota Sandstone; Cedar Mountain Formation; Burro Canyon Formation",
+          "lith": "Major:{sandstone}, Minor:{mixed clastic}",
+          "descrip": "Dakota Ss and Cedar Mtn or Burro Canyon Formations.",
+          "comments": "Dakota Ss overlies Cedar Mtn/Burro Canyon Fms; fluvial and near shore; Dakota marks initiation of the Western Interior seaway Original map source: Hintze, L.F., Willis, G.C., Laes, D.Y.M., Sprinkel, D.A., and Brown, K.D., 2000, Digital Geologic Map of Utah: Utah Geological Survey, Map 179DM, scale 1:500,000. Primary reference: Currie, B.S., 2002, Structural configuration of the Early Cretaceous Cordilleran foreland-basin system and Sevier thrust belt, Utah and Colorado: Journal of Geology, v. 110, p. 697-718.",
+          "macro_units": [
+            15176,
+            15177
+          ],
+          "strat_names": [
+            271,
+            347,
+            6873,
+            69297
+          ],
+          "liths": [
+            10
+          ],
+          "t_int_id": 40,
+          "t_int_age": 93.9,
+          "t_int_name": "Cenomanian",
+          "b_int_id": 43,
+          "b_int_age": 121.4,
+          "b_int_name": "Aptian",
+          "color": "#7FC64E",
+          "t_age": 95.022,
+          "b_age": 129.4,
+          "best_int_name": "Cretaceous"
+        }
+      ],
+      "refs": {
+        "133": "Horton, J.D., C.A. San Juan, and D.B. Stoeser. The State Geologic Map Compilation (SGMC) geodatabase of the conterminous United States. doi: 10.3133/ds1052. U.S. Geological Survey Data Series 1052. "
+      }
+    }
+  },
+  "160_87": {
+    "success": {
+      "v": 2,
+      "license": "CC-BY 4.0",
+      "data": [
+        {
+          "map_id": 2864194,
+          "source_id": 133,
+          "name": "Mesaverde Group - Rock Springs Formation",
+          "strat_name": "Rock Springs Formation",
+          "lith": "Major:{sandstone,shale,claystone}, Minor:{coal}",
+          "descrip": "Rock Springs uplift.  White to brown sandstone, shale, and claystone; numerous coal beds.",
+          "comments": "Original map source: Green, Gregory N., and Drouillard, Patricia H., 1994, The Digital Geologic Map of Wyoming in ARC/INFO Format: U.S. Geological Survey Open-File Report 94-0425, scale 1:500,000.",
+          "macro_units": [
+            15544
+          ],
+          "strat_names": [
+            1756
+          ],
+          "liths": [
+            6,
+            8,
+            10,
+            38
+          ],
+          "t_int_id": 34,
+          "t_int_age": 66,
+          "t_int_name": "Late Cretaceous",
+          "b_int_id": 34,
+          "b_int_age": 100.5,
+          "b_int_name": "Late Cretaceous",
+          "color": "#C3E561",
+          "t_age": 89.8,
+          "b_age": 90.825,
+          "best_int_name": "Turonian"
+        }
+      ],
+      "refs": {
+        "133": "Horton, J.D., C.A. San Juan, and D.B. Stoeser. The State Geologic Map Compilation (SGMC) geodatabase of the conterminous United States. doi: 10.3133/ds1052. U.S. Geological Survey Data Series 1052. "
+      }
+    }
+  },
+  "210_134": {
+    "success": {
+      "v": 2,
+      "license": "CC-BY 4.0",
+      "data": [
+        {
+          "map_id": 3001635,
+          "source_id": 133,
+          "name": "Ludlow Formation",
+          "strat_name": "Ludlow Formation",
+          "lith": "Major:{sandstone,siltstone,claystone}, Incidental:{lignite}",
+          "descrip": "Grayish-brown and yellowish-brown silt, sand, clay, sandstone, and lignite; river, lake, and swamp sediment; as thick as 100 metres (300 feet).",
+          "comments": "Map unit descriptions mix unconsolidated and sedimentary terms; using sedimentary terms with poorly consolidated according to other sources. Original map source: North Dakota Geological Survey, 2001, Geologic Bedrock Map of North Dakota based on Bluemle, John P., 1983, Geologic and Topographic Bedrock Map of North Dakota, NDGS Miscellaneous Map 25, 1:670,000 scale.",
+          "macro_units": [
+            9488,
+            9787
+          ],
+          "strat_names": [
+            1179,
+            71942
+          ],
+          "liths": [
+            6,
+            9,
+            10,
+            40
+          ],
+          "t_int_id": 29,
+          "t_int_age": 56,
+          "t_int_name": "Paleocene",
+          "b_int_id": 29,
+          "b_int_age": 66,
+          "b_int_name": "Paleocene",
+          "color": "#FDB469",
+          "t_age": 64.9,
+          "b_age": 66,
+          "best_int_name": "Danian"
+        }
+      ],
+      "refs": {
+        "133": "Horton, J.D., C.A. San Juan, and D.B. Stoeser. The State Geologic Map Compilation (SGMC) geodatabase of the conterminous United States. doi: 10.3133/ds1052. U.S. Geological Survey Data Series 1052. "
+      }
+    }
+  },
+  "162_138": {
+    "success": {
+      "v": 2,
+      "license": "CC-BY 4.0",
+      "data": [
+        {
+          "map_id": 2899742,
+          "source_id": 133,
+          "name": "Swift Formation",
+          "strat_name": "Swift Formation",
+          "lith": "Major:{sandstone,shale}, Minor:{conglomerate}, Incidental:{chert, conglomerate sandstone, coquina}",
+          "descrip": "Orangish brown, glauconitic, flaggy-bedded, commonly fossiliferous, fine-grained sandstone or sandy coquina with subordinate dark gray shale interbeds; chert pebbles common. In west-central and northwestern Montana, a dark gray, noncalcareous, micaceous shale forms the lower part of the formation, commonly with a basal chert-pebble conglomerate or conglomeratic sandstone as much as 3 m (10 ft) thick. Shallow marine. Thickness as much as 70 m (230 ft).",
+          "comments": "Original map source: Vuke, S.M., Porter, K.W., Lonn, J.D., and Lopez, D.A., 2007, Geologic Map of Montana - Compact Disc: Montana Bureau of Mines and Geology: Geologic Map 62-C, 73 p., 2 sheets, scale 1:500,000.  This map was digitized in 2012 as a result of a contract betwe. Primary reference: Vuke, S.M., Porter, K.W., Lonn, J.D., and Lopez, D.A., 2007, Geologic Map of Montana - Compact Disc: Montana Bureau of Mines and Geology: Geologic Map 62-C, 73 p., 2 sheets, scale 1:500,000.  This map was digitized in 2012 as a result of a contract between the U.S. Geological Survey and the Montana Bureau of Mines and Geology.",
+          "macro_units": [
+            9206
+          ],
+          "strat_names": [
+            2035,
+            73858
+          ],
+          "liths": [
+            8,
+            10,
+            14,
+            23,
+            45
+          ],
+          "t_int_id": 52,
+          "t_int_age": 154.8,
+          "t_int_name": "Oxfordian",
+          "b_int_id": 52,
+          "b_int_age": 161.5,
+          "b_int_name": "Oxfordian",
+          "color": "#BFE7F1",
+          "t_age": 157.3,
+          "b_age": 163.5,
+          "best_int_name": "Jurassic"
+        }
+      ],
+      "refs": {
+        "133": "Horton, J.D., C.A. San Juan, and D.B. Stoeser. The State Geologic Map Compilation (SGMC) geodatabase of the conterminous United States. doi: 10.3133/ds1052. U.S. Geological Survey Data Series 1052. "
+      }
+    }
+  }
+}
