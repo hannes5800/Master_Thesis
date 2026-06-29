@@ -2,6 +2,16 @@
 .venv/
 venv/
 
+# Preparation Texts
+Preparation_Texts/
+
+# Literature
+Literature/
+
+# Temporary feasibility outputs
+outputs/api_feasibility/
+outputs/tmp_api_feasibility/
+
 # Python cache and tooling
 __pycache__/
 *.py[cod]
