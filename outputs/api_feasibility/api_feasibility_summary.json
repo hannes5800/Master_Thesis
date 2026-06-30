@@ -1,7 +1,7 @@
 {
   "run": {
     "script": "scripts/00_api_feasibility_check.py",
-    "run_started_at_utc": "2026-06-29T13:40:26+00:00",
+    "run_started_at_utc": "2026-06-29T14:18:28+00:00",
     "purpose": "Targeted feasibility check; not final data acquisition.",
     "bbox": {
       "lngmin": -125.0,
@@ -10,7 +10,26 @@
       "latmax": 49.0
     },
     "grid_resolution_degrees": 0.1,
-    "random_seed": 42
+    "random_seed": 42,
+    "geologic_timescale_reference": "International Commission on Stratigraphy, International Chronostratigraphic Chart v2024/12",
+    "geologic_age_ranges_ma": {
+      "Mesozoic": [
+        66.0,
+        251.902
+      ],
+      "Cretaceous": [
+        66.0,
+        143.1
+      ],
+      "Jurassic": [
+        143.1,
+        201.4
+      ],
+      "Triassic": [
+        201.4,
+        251.902
+      ]
+    }
   },
   "pbdb_query": {
     "source": "PBDB",
@@ -27,7 +46,7 @@
       "vocab": "pbdb",
       "limit": "all"
     },
-    "retrieved_at_utc": "2026-06-29T13:40:30+00:00",
+    "retrieved_at_utc": "2026-06-29T14:18:32+00:00",
     "n_records": 5062,
     "raw_top_level_keys": [
       "elapsed_time",
@@ -602,5 +621,5 @@
       }
     }
   },
-  "run_finished_at_utc": "2026-06-29T13:42:43+00:00"
+  "run_finished_at_utc": "2026-06-29T14:20:58+00:00"
 }
