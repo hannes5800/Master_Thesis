@@ -1,12 +1,11 @@
 1. Deckblatt/Titelseite (siehe Vorgaben + Vorlage)
-2. Abstract (optional)
-3. Vorwort (optional)
-4. Danksagung (optional)
-5. Inhaltsverzeichnis
-6. Abbildungsverzeichnis
-7. Tabellenverzeichnis
-8. Abkürzungsverzeichnis
-9. Text
-10. Quellenverzeichnis
-11. Anhang (falls vorhanden)
-12. Eidesstattliche Erklärung (siehe Vorlage)
+2. Abstract 
+3. Vorwort 
+4. Inhaltsverzeichnis
+5. Abbildungsverzeichnis
+6. Tabellenverzeichnis
+7. Abkürzungsverzeichnis
+8. Text
+9. Quellenverzeichnis
+10. Anhang (falls vorhanden)
+11. Eidesstattliche Erklärung (siehe Vorlage)

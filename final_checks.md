@@ -1,0 +1,4 @@
+- Typos and spelling error []
+- Multiple citations in alphabetical order []
+- Doubled citaion, e.g. (Kaur et al. 2024: x) after paragraph was already introduced with Kaur (2024) []
+- Simple but academic wording []
