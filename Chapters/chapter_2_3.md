@@ -72,7 +72,9 @@ This distinction also affects the discussion of high-scoring background cells. A
 
 Presence-background fossil-potential datasets are usually imbalanced because recorded positive cells are rare compared with the number of possible background cells. In such settings, accuracy is not an appropriate main evaluation metric, because it is defined as follows: 
 
-$Accuracy = \frac{True Positives\, +\, True Negatives}{Total}$
+$$
+\mathrm{Accuracy} = \frac{\mathrm{True\ Positives} + \mathrm{True\ Negatives}}{\mathrm{Total}}
+$$
 
 A model can achieve high accuracy by correctly labelling many background cells while still performing poorly at identifying positive cells. This is especially problematic when the practical interest lies in the relatively small set of high-potential areas. Saito and Rehmsmeier (2015: 5-7) demonstrate this problem by comparing basic evaluation metrics for two datasets with the same sample size, one balanced and one imbalanced. In their example, accuracy remained unchanged, while other metrics such as precision, MCC, or $F_{\beta}$ scores varied between the datasets.
 
