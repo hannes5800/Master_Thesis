@@ -32,8 +32,8 @@ PBDB_TARGET_PARAMS = {
     "order": "id",
 }
 
-DEFAULT_JSON_PATH = PROJECT_ROOT/"data"/"raw"/"pbdb_target_occurrences_raw.json"
-DEFAULT_PARQUET_PATH = PROJECT_ROOT/"data"/ "raw"/"pbdb_target_occurrences_raw.parquet"
+DEFAULT_JSON_PATH = PROJECT_ROOT / "data" / "raw" / "pbdb_target_occurrences_raw.json"
+DEFAULT_PARQUET_PATH = PROJECT_ROOT /"data" / "raw" / "pbdb_target_occurrences_raw.parquet"
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(

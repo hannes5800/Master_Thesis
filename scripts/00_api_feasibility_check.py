@@ -56,13 +56,13 @@ DEFAULT_GRID_RESOLUTION = 0.1
 RANDOM_SEED = 42
 
 # Ages in Ma, represented as (younger boundary, older boundary).
-# Based on the International Chronostratigraphic Chart v2024/12
+# Based on the International Chronostratigraphic Chart v2026/06
 # by the International Commission on Stratigraphy.
 # These constants are used only for Macrostrat overlap flags in this
 # feasibility check. The PBDB target query itself uses interval="Mesozoic".
 ICS_TIMESCALE_REFERENCE = (
     "International Commission on Stratigraphy, "
-    "International Chronostratigraphic Chart v2024/12"
+    "International Chronostratigraphic Chart v2026/06"
 )
 MESOZOIC = (66.0, 251.902)
 CRETACEOUS = (66.0, 143.1)
