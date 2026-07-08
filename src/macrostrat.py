@@ -70,6 +70,46 @@ def build_query_params(
         "format": "json",
     }
 
+def extract_macrostrat_units(response_json: dict[str, Any]) -> list[dict[str, Any]]:
+    """Extract geologic-unit records from known Macrostrat response shapes."""
+    if not isinstance(response_json, dict):
+        return []
+
+    success = response_json.get("success")
+    if isinstance(success, dict):
+        data = success.get("data")
+
+        if isinstance(data, list):
+            return [record for record in data if isinstance(record, dict)]
+
+        if isinstance(data, dict):
+            return [data]
+
+    data = response_json.get("data")
+    if isinstance(data, list):
+        return [record for record in data if isinstance(record, dict)]
+
+    if isinstance(data, dict):
+        return [data]
+
+    features = response_json.get("features")
+    if isinstance(features, list):
+        records = []
+
+        for feature in features:
+            if not isinstance(feature, dict):
+                continue
+
+            properties = feature.get("properties")
+            if isinstance(properties, dict):
+                records.append(properties)
+            else:
+                records.append(feature)
+
+        return records
+
+    return []
+
 def fetch_macrostrat_cell(
     session: requests.Session,
     cell_id: int,
@@ -119,34 +159,30 @@ def fetch_macrostrat_cell(
             elif not isinstance(response_json, dict):
                 last_error = "Response is not a JSON object."
             else:
-                data = response_json.get("data")
+                units = extract_macrostrat_units(response_json)
+                query_finished_at_utc = now_utc_iso()
+                status = "ok" if len(units) > 0 else "no_records"
 
-                if not isinstance(data, list):
-                    last_error = "Response JSON does not contain a list under key 'data'."
-                else:
-                    query_finished_at_utc = now_utc_iso()
-                    status = "ok" if len(data) > 0 else "no_records"
-
-                    return {
-                        "cell_id": int(cell_id),
-                        "row": int(row),
-                        "col": int(col),
-                        "centroid_lng": float(centroid_lng),
-                        "centroid_lat": float(centroid_lat),
-                        "status": status,
-                        "http_status": last_http_status,
-                        "n_units": len(data),
-                        "attempts": attempt,
-                        "query_started_at_utc": query_started_at_utc,
-                        "query_finished_at_utc": query_finished_at_utc,
-                        "request": {
-                            "endpoint": MACROSTRAT_MAP_UNITS_URL,
-                            "url": last_request_url,
-                            "parameters": params,
-                        },
-                        "error": None,
-                        "response_json": response_json,
-                    }
+                return {
+                    "cell_id": int(cell_id),
+                    "row": int(row),
+                    "col": int(col),
+                    "centroid_lng": float(centroid_lng),
+                    "centroid_lat": float(centroid_lat),
+                    "status": status,
+                    "http_status": last_http_status,
+                    "n_units": len(units),
+                    "attempts": attempt,
+                    "query_started_at_utc": query_started_at_utc,
+                    "query_finished_at_utc": query_finished_at_utc,
+                    "request": {
+                        "endpoint": MACROSTRAT_MAP_UNITS_URL,
+                        "url": last_request_url,
+                        "parameters": params,
+                    },
+                    "error": None,
+                    "response_json": response_json,
+                }
 
         except requests.RequestException as exc:
             last_error = str(exc)

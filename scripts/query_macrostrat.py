@@ -103,6 +103,14 @@ def parse_args() -> argparse.Namespace:
     )
 
     parser.add_argument(
+        "--cell-ids",
+        type=int,
+        nargs="+",
+        default=None,
+        help="Optional list of specific cell IDs to query.",
+    )
+
+    parser.add_argument(
         "--max-cells",
         type=int,
         default=None,
@@ -139,6 +147,12 @@ def main() -> None:
     cells_to_query = grid[
         ~grid["cell_id"].astype(str).isin(completed_cell_ids)
     ].copy()
+
+    if args.cell_ids is not None:
+        selected_cell_ids = set(args.cell_ids)
+        cells_to_query = cells_to_query[
+            cells_to_query["cell_id"].isin(selected_cell_ids)
+        ].copy()
 
     if args.max_cells is not None:
         cells_to_query = cells_to_query.head(args.max_cells)

@@ -1,0 +1,40 @@
+{
+  "source": "Macrostrat",
+  "endpoint": "https://macrostrat.org/api/v2/geologic_units/map",
+  "documentation_url": "https://macrostrat.org/api",
+  "input_grid_path": "data\\interim\\grid_cells.parquet",
+  "output_jsonl_path": "data\\raw\\macrostrat_grid_cell_responses_raw.jsonl",
+  "query_started_at_utc": "2026-07-08T11:49:35+00:00",
+  "query_finished_at_utc": "2026-07-08T14:09:05+00:00",
+  "n_input_grid_cells": 36800,
+  "n_completed_cells_before_run": 0,
+  "n_cells_queried_this_run": 36800,
+  "n_cells_with_latest_status_after_run": 36800,
+  "status_counts_this_run": {
+    "ok": 33536,
+    "no_records": 3264,
+    "error": 0
+  },
+  "latest_status_counts_after_run": {
+    "no_records": 3264,
+    "ok": 33536
+  },
+  "completed_statuses": [
+    "no_records",
+    "ok"
+  ],
+  "query_parameters_fixed": {
+    "scale": "medium",
+    "format": "json"
+  },
+  "grid_columns_used": [
+    "cell_id",
+    "row",
+    "col",
+    "centroid_lng",
+    "centroid_lat"
+  ],
+  "script": "scripts/query_macrostrat.py",
+  "snapshot_role": "raw_macrostrat_grid_cell_response_snapshot",
+  "notes": "Raw Macrostrat responses saved for grid-cell centroid queries before geologic-unit parsing, age-overlap calculation, or feature engineering. The JSONL file is append-based. If a cell is retried after an earlier error, the latest record for that cell should be used during parsing."
+}

@@ -1,0 +1,38 @@
+{
+  "source": "thesis_grid_construction",
+  "grid_role": "analysis_grid_for_presence_background_modelling_and_macrostrat_queries",
+  "grid_path": "data\\interim\\grid_cells.parquet",
+  "script": "scripts/build_grid.py",
+  "bbox": {
+    "lng_min": -125.0,
+    "lng_max": -102.0,
+    "lat_min": 33.0,
+    "lat_max": 49.0
+  },
+  "resolution_degrees": 0.1,
+  "crs": "EPSG:4326",
+  "coordinate_units": "decimal degrees",
+  "n_cols": 230,
+  "n_rows": 160,
+  "n_cells": 36800,
+  "row_order": "south_to_north",
+  "column_order": "west_to_east",
+  "cell_id_format": "integer sequence starting at 1, ordered by row from south to north and column from west to east",
+  "boundary_rule": {
+    "study_area_boundary": "The outer study-area boundary is included: lng_min <= longitude <= lng_max and lat_min <= latitude <= lat_max.",
+    "internal_grid_boundaries": "Internal grid boundaries are assigned consistently to one cell. A point on an internal boundary is assigned to the cell to the east or north.",
+    "maximum_boundary": "Points exactly on lng_max or lat_max are assigned to the final column or final row."
+  },
+  "columns": [
+    "cell_id",
+    "row",
+    "col",
+    "lng_min",
+    "lng_max",
+    "lat_min",
+    "lat_max",
+    "centroid_lng",
+    "centroid_lat"
+  ],
+  "notes": "The grid is a regular longitude-latitude grid in EPSG:4326. Grid cells are measured in decimal degrees and are not equal-area cells in kilometres. Centroids are used as Macrostrat query points."
+}
