@@ -8,7 +8,7 @@ import pandas as pd
 DEFAULT_BBOX = (-125.0, -102.0, 33.0, 49.0)
 DEFAULT_RESOLUTION = 0.1
 # Defining CRS = Coordinate Reference System
-# Sandard coordinate system used by GPS and most web APIs -> here just for metadata documentation
+# Standard coordinate system used by GPS and most web APIs -> here just for metadata documentation
 DEFAULT_CRS = "EPSG:4326" 
 
 def validate_bbox(
@@ -111,7 +111,7 @@ def build_degree_grid(
 
     return pd.DataFrame.from_records(records)
 
-def write_grid_parquet(path: Path, grid: pd.DataFrame) -> str:
+def write_grid_parquet(path: Path, grid: pd.DataFrame) -> None:
     """Write the grid as a Parquet table."""
     path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -123,9 +123,110 @@ def write_grid_parquet(path: Path, grid: pd.DataFrame) -> str:
             "Install one of them before building the grid."
         ) from exc
 
-def write_metadata_json(path: Path, metadata: dict[str, Any]) -> str:
+def write_metadata_json(path: Path, metadata: dict[str, Any]) -> None:
     """Write grid metadata as JSON."""
     path.parent.mkdir(parents=True, exist_ok=True)
 
     with path.open("w", encoding="utf-8") as file:
         json.dump(metadata, file, indent=2, ensure_ascii=False)
+
+def point_to_grid_cell(
+    lng: float,
+    lat: float,
+    bbox: tuple[float, float, float, float] = DEFAULT_BBOX,
+    resolution: float = DEFAULT_RESOLUTION,
+    epsilon: float = 1e-12,
+) -> tuple[int | None, int | None, int | None]:
+    """Assign one longitude-latitude point to a grid cell.
+
+    Returns:
+    (cell_id, row, col)
+
+    The study-area outer boundary is included. Internal grid boundaries are
+    assigned to the cell to the east or north. Points exactly on the maximum
+    longitude or latitude boundary are assigned to the final column or row.
+    """
+    lng_min, lng_max, lat_min, lat_max = bbox
+
+    n_cols, n_rows = compute_grid_shape(
+        lng_min=lng_min,
+        lng_max=lng_max,
+        lat_min=lat_min,
+        lat_max=lat_max,
+        resolution=resolution,
+    )
+
+    if pd.isna(lng) or pd.isna(lat):
+        return None, None, None
+
+    lng = float(lng)
+    lat = float(lat)
+
+    if lng < lng_min - epsilon or lng > lng_max + epsilon:
+        return None, None, None
+
+    if lat < lat_min - epsilon or lat > lat_max + epsilon:
+        return None, None, None
+
+    lng = min(max(lng, lng_min), lng_max)
+    lat = min(max(lat, lat_min), lat_max)
+
+    col = int(math.floor(((lng - lng_min) / resolution) + epsilon))
+    row = int(math.floor(((lat - lat_min) / resolution) + epsilon))
+
+    col = min(max(col, 0), n_cols - 1)
+    row = min(max(row, 0), n_rows - 1)
+
+    cell_id = row * n_cols + col + 1
+
+    return cell_id, row, col
+
+def assign_points_to_grid(
+    points: pd.DataFrame,
+    lng_col: str = "lng",
+    lat_col: str = "lat",
+    bbox: tuple[float, float, float, float] = DEFAULT_BBOX,
+    resolution: float = DEFAULT_RESOLUTION,
+) -> pd.DataFrame:
+    """Assign longitude-latitude points to thesis grid cells.
+
+    The returned table contains the original columns plus:
+    - cell_id
+    - grid_row
+    - grid_col
+    - inside_grid
+    """
+    missing_columns = [col for col in [lng_col, lat_col] if col not in points.columns]
+
+    if missing_columns:
+        raise ValueError(f"Point table is missing required columns: {missing_columns}")
+
+    result = points.copy()
+
+    lng_values = pd.to_numeric(result[lng_col], errors="coerce")
+    lat_values = pd.to_numeric(result[lat_col], errors="coerce")
+
+    cell_ids = []
+    rows = []
+    cols = []
+    inside_grid = []
+
+    for lng, lat in zip(lng_values, lat_values):
+        cell_id, row, col = point_to_grid_cell(
+            lng=lng,
+            lat=lat,
+            bbox=bbox,
+            resolution=resolution,
+        )
+
+        cell_ids.append(cell_id)
+        rows.append(row)
+        cols.append(col)
+        inside_grid.append(cell_id is not None)
+
+    result["cell_id"] = pd.Series(cell_ids, index=result.index, dtype="Int64")
+    result["grid_row"] = pd.Series(rows, index=result.index, dtype="Int64")
+    result["grid_col"] = pd.Series(cols, index=result.index, dtype="Int64")
+    result["inside_grid"] = inside_grid
+
+    return result
