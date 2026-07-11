@@ -183,3 +183,30 @@ This table is a working source-use overview, not the final bibliography. The fin
 | scikit-learn documentation                                              | Online source              |          Implementation | Exact estimator behavior, metrics, parameters, version-specific implementation                             | 3, Appendix    | Use for implementation details, not main theory.                                                         |
 | scikit-learn paper / library citation, if used                          | Online / software citation | Core for implementation | Software citation for sklearn package                                                                      | 3, References  | We should later add the official scikit-learn citation and version.                                      |
 | Python package documentation for geospatial/data libraries              | Online / software docs     |              Supporting | Exact implementation details for GeoPandas, pandas, NumPy, etc., if heavily used                           | 3, Appendix    | Only cite if needed for thesis or reproducibility.                                                       |
+
+
+# Taxonomic support for avian-related PBDB audit terms
+
+| Source | Type | Priority | Availability / status | Likely thesis use | Next action |
+|---|---|---:|---|---|---|
+| Wu et al. 2025 — early bird diversification / Mesozoic bird origins | Journal article | Supporting | Bookmarked and downloaded | Supports broader context for Aves, Ornithuromorpha, Enantiornithes, and Mesozoic bird diversification used in the avian-related PBDB audit | Read selectively; keep only if needed for Chapter 3 audit-term justification |
+| O’Connor 2022 — Enantiornithes / Mesozoic birds | Review / journal article | Supporting | Bookmarked and downloaded | Supports Enantiornithes as an extinct Mesozoic bird group for the avian-related PBDB audit | Read targeted sections for Enantiornithes wording and page references |
+| Bell & Chiappe 2022 — Hesperornithiformes | Review article | Supporting / Important for audit | Bookmarked and downloaded | Supports Hesperornithiformes/Hesperornithes/Hesperornithidae and Brodavidae as Cretaceous bird-related groups in the PBDB audit | Read relevant taxonomy sections and note exact pages |
+| Clarke 2004 — Ichthyornis and Apatornis | Monograph / bulletin | Supporting / Important for audit | Bookmarked and downloaded | Supports Avialae, Ornithurae, and Ichthyornis/Ichthyornithes context for the PBDB avian-related audit | Read relevant taxonomy/phylogeny sections and note exact pages |
+| Atterholt et al. 2018 — Mirarce and Avisauridae | Journal article | Supporting / Important for audit | Bookmarked and downloaded | Supports Avisauridae and enantiornithine bird context, relevant to avisaurid PBDB records | Read abstract/taxonomy sections and note exact pages |
+| Martin et al. 2012 — Brodavidae | Journal article | Supporting | Bookmarked and downloaded | Supports Brodavidae as a Late Cretaceous diving-bird family for the avian-related PBDB audit | Read targeted sections and note exact pages |
+
+# Audit term list defined in Notebook 01
+avian_search_terms = [
+    "Aves",
+    "Avialae",
+    "Ornithurae",
+    "Ornithuromorpha",
+    "Enantiornithes",
+    "Avisauridae",
+    "Hesperornithiformes",
+    "Hesperornithes",
+    "Hesperornithidae",
+    "Ichthyornithes",
+    "Brodavidae",
+]
