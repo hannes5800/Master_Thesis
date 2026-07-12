@@ -1,0 +1,185 @@
+{
+  "inputs": {
+    "pbdb_raw_json": "data/raw/pbdb_target_occurrences_raw.json",
+    "pbdb_raw_parquet": "data/raw/pbdb_target_occurrences_raw.parquet",
+    "grid": "data/interim/grid_cells.parquet",
+    "grid_metadata": "data/interim/grid_cells_metadata.json"
+  },
+  "outputs": {
+    "pbdb_audited": "data/interim/pbdb_target_occurrences_audited.parquet",
+    "grid_target_labels": "data/interim/grid_target_labels.parquet",
+    "pbdb_audit_summary": "data/interim/pbdb_target_occurrences_audit_summary.json"
+  },
+  "pbdb_counts": {
+    "raw_records": 5053,
+    "retained_primary_target_records": 4560,
+    "excluded_records": 493,
+    "records_assigned_inside_grid": 5053,
+    "records_not_assigned_to_grid": 0
+  },
+  "audit_decisions": {
+    "avian_related_records": "Excluded from the primary target dataset because the thesis target is non-avian dinosaurs.",
+    "ichnotaxa_or_form_taxa": "Excluded from the primary target dataset when PBDB flags contain I and/or F.",
+    "taxonomic_uncertainty_or_broad_resolution": "Kept as documentation flags and not used as automatic exclusion criteria."
+  },
+  "audit_counts": {
+    "is_avian_related": 21,
+    "has_ichno_or_form_flag": 472,
+    "has_uncertain_modifier": 568,
+    "has_informal_modifier": 55,
+    "has_indeterminate_name": 2378,
+    "is_higher_than_genus_level": 2469
+  },
+  "grid_label_counts": {
+    "grid_cells": 36800,
+    "positive_cells_with_retained_target_record": 783,
+    "background_candidate_cells_without_retained_target_record": 36017
+  },
+  "label_interpretation": {
+    "target_label_1": "Grid cell contains at least one retained PBDB target occurrence.",
+    "target_label_0": "Grid cell has no retained PBDB target occurrence record. This is a background label, not a confirmed absence."
+  },
+  "audit_tables": {
+    "input_check_summary": [
+      {
+        "check": "raw_records",
+        "count": 5053,
+        "notes": "Total records loaded from the raw PBDB Parquet file."
+      },
+      {
+        "check": "unique_occurrence_no",
+        "count": 5053,
+        "notes": "Unique PBDB occurrence identifiers."
+      },
+      {
+        "check": "duplicate_occurrence_no",
+        "count": 0,
+        "notes": "Duplicate occurrence identifiers. Expected value is usually 0."
+      },
+      {
+        "check": "records_with_numeric_coordinates",
+        "count": 5053,
+        "notes": "Records with valid numeric longitude and latitude."
+      },
+      {
+        "check": "records_without_numeric_coordinates",
+        "count": 0,
+        "notes": "Records without valid numeric longitude or latitude."
+      },
+      {
+        "check": "records_inside_study_bbox",
+        "count": 5053,
+        "notes": "Records inside the inclusive study-area bbox."
+      },
+      {
+        "check": "records_outside_study_bbox",
+        "count": 0,
+        "notes": "Records outside the bbox or without valid coordinates."
+      }
+    ],
+    "pbdb_audit_summary": [
+      {
+        "audit_flag": "is_avian_related",
+        "n_records": 21,
+        "audit_role": "exclusion_relevant",
+        "description": "Records matching source-supported avian-related audit terms."
+      },
+      {
+        "audit_flag": "has_ichno_or_form_flag",
+        "n_records": 472,
+        "audit_role": "exclusion_relevant",
+        "description": "Records with PBDB I and/or F flags for ichnotaxa or form taxa."
+      },
+      {
+        "audit_flag": "has_uncertain_modifier",
+        "n_records": 568,
+        "audit_role": "documentation",
+        "description": "Records with cf., aff., or question-mark uncertainty markers."
+      },
+      {
+        "audit_flag": "has_informal_modifier",
+        "n_records": 55,
+        "audit_role": "documentation",
+        "description": "Records with informal identification modifiers."
+      },
+      {
+        "audit_flag": "has_indeterminate_name",
+        "n_records": 2378,
+        "audit_role": "documentation",
+        "description": "Records with indet. markers."
+      },
+      {
+        "audit_flag": "is_higher_than_genus_level",
+        "n_records": 2469,
+        "audit_role": "documentation",
+        "description": "Records accepted above genus level or with non-genus/species rank."
+      }
+    ],
+    "retention_summary": [
+      {
+        "audit_action": "exclude",
+        "audit_reason": "ichnotaxon_or_form_taxon_record",
+        "n_records": 472
+      },
+      {
+        "audit_action": "exclude",
+        "audit_reason": "avian_related_record",
+        "n_records": 21
+      },
+      {
+        "audit_action": "retain",
+        "audit_reason": "retained_primary_target_record",
+        "n_records": 4560
+      }
+    ],
+    "retained_excluded_summary": [
+      {
+        "category": "raw_records",
+        "n_records": 5053
+      },
+      {
+        "category": "retained_primary_target_records",
+        "n_records": 4560
+      },
+      {
+        "category": "excluded_records",
+        "n_records": 493
+      }
+    ],
+    "assignment_summary": [
+      {
+        "category": "retained_primary_target_records",
+        "n_records": 4560
+      },
+      {
+        "category": "assigned_inside_grid",
+        "n_records": 4560
+      },
+      {
+        "category": "not_assigned_to_grid",
+        "n_records": 0
+      },
+      {
+        "category": "unique_positive_grid_cells",
+        "n_records": 783
+      }
+    ],
+    "grid_label_summary": [
+      {
+        "category": "grid_cells",
+        "n": 36800,
+        "share_of_grid_cells": 1.0
+      },
+      {
+        "category": "positive_cells_with_retained_target_record",
+        "n": 783,
+        "share_of_grid_cells": 0.021277173913043478
+      },
+      {
+        "category": "background_candidate_cells_without_retained_target_record",
+        "n": 36017,
+        "share_of_grid_cells": 0.9787228260869565
+      }
+    ]
+  }
+}
