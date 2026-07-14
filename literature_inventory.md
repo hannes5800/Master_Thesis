@@ -183,6 +183,8 @@ This table is a working source-use overview, not the final bibliography. The fin
 | scikit-learn documentation                                              | Online source              |          Implementation | Exact estimator behavior, metrics, parameters, version-specific implementation                             | 3, Appendix    | Use for implementation details, not main theory.                                                         |
 | scikit-learn paper / library citation, if used                          | Online / software citation | Core for implementation | Software citation for sklearn package                                                                      | 3, References  | We should later add the official scikit-learn citation and version.                                      |
 | Python package documentation for geospatial/data libraries              | Online / software docs     |              Supporting | Exact implementation details for GeoPandas, pandas, NumPy, etc., if heavily used                           | 3, Appendix    | Only cite if needed for thesis or reproducibility.                                                       |
+| International Commission on Stratigraphy — *International Chronostratigraphic Chart v2026/06* | Online reference standard | Core for time definitions | Official geological time-scale reference for defining Mesozoic, Triassic, Jurassic, and Cretaceous age ranges | 2.1, 3, Appendix | Use for time-boundary constants in data filtering and Macrostrat age-overlap feature construction; cite exact chart version, URL, and access date. |
+
 
 
 # Taxonomic support for avian-related PBDB audit terms

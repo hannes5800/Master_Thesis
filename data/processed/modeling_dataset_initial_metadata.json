@@ -1,6 +1,6 @@
 {
   "notebook": "01_dataset_construction_and_eda.ipynb",
-  "created_at_utc": "2026-07-13T19:54:10.136457+00:00",
+  "created_at_utc": "2026-07-14T14:08:58.301147+00:00",
   "outputs": {
     "macrostrat_units_parsed": "data\\interim\\macrostrat_units_parsed.parquet",
     "macrostrat_grid_features": "data\\interim\\macrostrat_grid_features.parquet",
@@ -16,7 +16,7 @@
       "lat_min": 33.0,
       "lat_max": 49.0
     },
-    "resolution": null
+    "resolution": 0.1
   },
   "modeling_dataset": {
     "n_rows": 36800,
