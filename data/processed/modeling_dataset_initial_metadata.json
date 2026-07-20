@@ -1,6 +1,6 @@
 {
   "notebook": "01_dataset_construction_and_eda.ipynb",
-  "created_at_utc": "2026-07-14T14:08:58.301147+00:00",
+  "created_at_utc": "2026-07-20T19:09:10.396215+00:00",
   "outputs": {
     "macrostrat_units_parsed": "data\\interim\\macrostrat_units_parsed.parquet",
     "macrostrat_grid_features": "data\\interim\\macrostrat_grid_features.parquet",
@@ -16,11 +16,11 @@
       "lat_min": 33.0,
       "lat_max": 49.0
     },
-    "resolution": 0.1
+    "resolution_degrees": 0.1
   },
   "modeling_dataset": {
     "n_rows": 36800,
-    "n_columns": 26,
+    "n_columns": 38,
     "n_unique_cell_ids": 36800,
     "n_positive_cells": 783,
     "n_background_candidate_cells": 36017,
@@ -28,8 +28,128 @@
     "n_cells_without_macrostrat_record": 3264
   },
   "target_label_interpretation": {
-    "target_label_1": "Grid cell contains at least one retained PBDB target occurrence.",
-    "target_label_0": "Grid cell has no retained PBDB target occurrence record. This is a background label, not a confirmed absence."
+    "target_label_1": "The grid cell contains at least one retained PBDB target occurrence.",
+    "target_label_0": "The grid cell contains no retained PBDB target occurrence record. This is a background label, not a confirmed absence."
+  },
+  "column_groups": {
+    "identifier": [
+      "cell_id"
+    ],
+    "grid_metadata": [
+      "row",
+      "col",
+      "lng_min",
+      "lng_max",
+      "lat_min",
+      "lat_max",
+      "centroid_lng",
+      "centroid_lat"
+    ],
+    "target_derived": [
+      "target_label",
+      "has_target_record",
+      "n_target_occurrences"
+    ],
+    "geological_numeric": [
+      "n_macrostrat_units",
+      "n_lith_ids",
+      "macrostrat_t_age",
+      "macrostrat_b_age"
+    ],
+    "geological_binary": [
+      "has_macrostrat_record",
+      "first_unit_overlaps_mesozoic",
+      "first_unit_overlaps_cretaceous",
+      "first_unit_overlaps_jurassic",
+      "first_unit_overlaps_triassic",
+      "sedimentary_lithology",
+      "igneous_lithology",
+      "metamorphic_lithology",
+      "type_carbonate",
+      "type_chemical",
+      "type_evaporite",
+      "type_igneous",
+      "type_metaigneous",
+      "type_metamorphic",
+      "type_metasedimentary",
+      "type_metavolcanic",
+      "type_organic",
+      "type_plutonic",
+      "type_sedimentary",
+      "type_siliciclastic",
+      "type_volcanic"
+    ],
+    "geological_categorical": [
+      "macrostrat_best_int_name"
+    ]
+  },
+  "predictor_exclusion_notes": {
+    "target_label": "Response variable.",
+    "has_target_record": "Target-derived reporting field and not eligible as a predictor.",
+    "n_target_occurrences": "Target-derived occurrence count and not eligible as a predictor.",
+    "macrostrat_raw_descriptors": {
+      "columns": [
+        "macrostrat_unit_name",
+        "macrostrat_strat_name",
+        "macrostrat_lith",
+        "macrostrat_liths"
+      ],
+      "reason": "The raw unit-name, stratigraphic-name, lithology-text, and lithology-ID-array fields remain in the intermediate Macrostrat table but are excluded from the processed modelling dataset."
+    }
+  },
+  "macrostrat_feature_construction": {
+    "surface_geology_representation": "Grid-level geological descriptors and derived features use the first returned Macrostrat unit at the queried grid-cell centroid.",
+    "n_macrostrat_units": "Number of Macrostrat unit records returned at the grid-cell centroid.",
+    "n_lith_ids": "Number of unique standardized Macrostrat lithology IDs associated with the first returned unit.",
+    "lithology_definitions_endpoint": "https://macrostrat.org/api/v2/defs/lithologies?all",
+    "selected_lithology_classes": [
+      "sedimentary",
+      "igneous",
+      "metamorphic"
+    ],
+    "selected_lithology_types": [
+      "carbonate",
+      "chemical",
+      "evaporite",
+      "igneous",
+      "metaigneous",
+      "metamorphic",
+      "metasedimentary",
+      "metavolcanic",
+      "organic",
+      "plutonic",
+      "sedimentary",
+      "siliciclastic",
+      "volcanic"
+    ],
+    "class_feature_columns": [
+      "sedimentary_lithology",
+      "igneous_lithology",
+      "metamorphic_lithology"
+    ],
+    "type_feature_columns": [
+      "type_carbonate",
+      "type_chemical",
+      "type_evaporite",
+      "type_igneous",
+      "type_metaigneous",
+      "type_metamorphic",
+      "type_metasedimentary",
+      "type_metavolcanic",
+      "type_organic",
+      "type_plutonic",
+      "type_sedimentary",
+      "type_siliciclastic",
+      "type_volcanic"
+    ],
+    "age_overlap_feature_columns": [
+      "first_unit_overlaps_mesozoic",
+      "first_unit_overlaps_cretaceous",
+      "first_unit_overlaps_jurassic",
+      "first_unit_overlaps_triassic"
+    ],
+    "lithology_selection": "Three class indicators and thirteen type indicators were retained. Individual lithology-ID or name indicators and group-level indicators were not retained.",
+    "non_exclusive_indicators": "Class and type indicators are not mutually exclusive because one first returned unit can contain several standardized lithology IDs."
   },
   "geologic_time_scale": {
     "source": "International Chronostratigraphic Chart",
@@ -53,145 +173,29 @@
       }
     }
   },
-  "column_roles": [
+  "missing_values": [
     {
-      "column": "cell_id",
-      "role": "grid_identifier_or_geometry"
-    },
-    {
-      "column": "row",
-      "role": "grid_identifier_or_geometry"
-    },
-    {
-      "column": "col",
-      "role": "grid_identifier_or_geometry"
-    },
-    {
-      "column": "lng_min",
-      "role": "grid_identifier_or_geometry"
-    },
-    {
-      "column": "lng_max",
-      "role": "grid_identifier_or_geometry"
-    },
-    {
-      "column": "lat_min",
-      "role": "grid_identifier_or_geometry"
-    },
-    {
-      "column": "lat_max",
-      "role": "grid_identifier_or_geometry"
-    },
-    {
-      "column": "centroid_lng",
-      "role": "grid_identifier_or_geometry"
-    },
-    {
-      "column": "centroid_lat",
-      "role": "grid_identifier_or_geometry"
-    },
-    {
-      "column": "target_label",
-      "role": "response variable"
-    },
-    {
-      "column": "has_target_record",
-      "role": "target_derived_reporting_column"
-    },
-    {
-      "column": "n_target_occurrences",
-      "role": "target_derived_reporting_column"
-    },
-    {
-      "column": "has_macrostrat_record",
-      "role": "geological_predictor_feature"
-    },
-    {
-      "column": "n_macrostrat_units",
-      "role": "geological_predictor_feature"
+      "column": "macrostrat_best_int_name",
+      "n_missing": 4119,
+      "n_missing_for_cells_with_macrostrat_record": 855,
+      "n_missing_for_cells_without_macrostrat_record": 3264,
+      "share_missing_in_total": 0.11192934782608696
     },
     {
       "column": "macrostrat_t_age",
-      "role": "geological_predictor_feature"
+      "n_missing": 3523,
+      "n_missing_for_cells_with_macrostrat_record": 259,
+      "n_missing_for_cells_without_macrostrat_record": 3264,
+      "share_missing_in_total": 0.09573369565217392
     },
     {
       "column": "macrostrat_b_age",
-      "role": "geological_predictor_feature"
-    },
-    {
-      "column": "first_unit_overlaps_mesozoic",
-      "role": "geological_predictor_feature"
-    },
-    {
-      "column": "first_unit_overlaps_cretaceous",
-      "role": "geological_predictor_feature"
-    },
-    {
-      "column": "first_unit_overlaps_jurassic",
-      "role": "geological_predictor_feature"
-    },
-    {
-      "column": "first_unit_overlaps_triassic",
-      "role": "geological_predictor_feature"
-    },
-    {
-      "column": "first_unit_has_sedimentary_lithology",
-      "role": "geological_predictor_feature"
-    },
-    {
-      "column": "macrostrat_unit_name",
-      "role": "descriptive_geology_column"
-    },
-    {
-      "column": "macrostrat_strat_name",
-      "role": "descriptive_geology_column"
-    },
-    {
-      "column": "macrostrat_lith",
-      "role": "descriptive_geology_column"
-    },
-    {
-      "column": "macrostrat_liths",
-      "role": "descriptive_geology_column"
-    },
-    {
-      "column": "macrostrat_best_int_name",
-      "role": "descriptive_geology_column"
+      "n_missing": 3523,
+      "n_missing_for_cells_with_macrostrat_record": 259,
+      "n_missing_for_cells_without_macrostrat_record": 3264,
+      "share_missing_in_total": 0.09573369565217392
     }
   ],
-  "target_columns": [
-    "target_label",
-    "has_target_record",
-    "n_target_occurrences"
-  ],
-  "geological_feature_columns": [
-    "has_macrostrat_record",
-    "n_macrostrat_units",
-    "macrostrat_t_age",
-    "macrostrat_b_age",
-    "first_unit_overlaps_mesozoic",
-    "first_unit_overlaps_cretaceous",
-    "first_unit_overlaps_jurassic",
-    "first_unit_overlaps_triassic",
-    "first_unit_has_sedimentary_lithology"
-  ],
-  "descriptive_geology_columns": [
-    "macrostrat_unit_name",
-    "macrostrat_strat_name",
-    "macrostrat_lith",
-    "macrostrat_liths",
-    "macrostrat_best_int_name"
-  ],
-  "predictor_exclusion_notes": {
-    "target_label": "Response variable.",
-    "has_target_record": "Target-derived reporting column; not used as a predictor.",
-    "n_target_occurrences": "Target-derived occurrence count; not used as a predictor."
-  },
-  "macrostrat_notes": {
-    "surface_geology_representation": "Grid-level Macrostrat features use the first returned unit at the queried grid-cell centroid.",
-    "multi_unit_cells": "Most cells have one returned unit. Nine cells have two returned units. The number of returned units is retained as n_macrostrat_units, and the full unit-level table is saved separately.",
-    "sedimentary_lithology_feature": "The sedimentary-lithology indicator is derived from macrostrat_lith. The macrostrat_liths field is retained as returned by Macrostrat but is not used for text matching in this snapshot."
-  },
   "summary_tables": {
     "modeling_dataset_overview": [
       {
@@ -200,7 +204,7 @@
       },
       {
         "property": "columns",
-        "value": 26
+        "value": 38
       },
       {
         "property": "unique_cell_ids",
@@ -227,368 +231,221 @@
         "value": 3264
       }
     ],
-    "missing_values_summary": [
-      {
-        "column": "macrostrat_best_int_name",
-        "n_missing": 4119,
-        "n_missing_for_cells_with_macrostrat_record": 855,
-        "n_missing_for_cells_without_macrostrat_record": 3264,
-        "share_missing_in_total": 0.11192934782608696
-      },
-      {
-        "column": "macrostrat_t_age",
-        "n_missing": 3523,
-        "n_missing_for_cells_with_macrostrat_record": 259,
-        "n_missing_for_cells_without_macrostrat_record": 3264,
-        "share_missing_in_total": 0.09573369565217392
-      },
-      {
-        "column": "macrostrat_b_age",
-        "n_missing": 3523,
-        "n_missing_for_cells_with_macrostrat_record": 259,
-        "n_missing_for_cells_without_macrostrat_record": 3264,
-        "share_missing_in_total": 0.09573369565217392
-      },
-      {
-        "column": "macrostrat_lith",
-        "n_missing": 3264,
-        "n_missing_for_cells_with_macrostrat_record": 0,
-        "n_missing_for_cells_without_macrostrat_record": 3264,
-        "share_missing_in_total": 0.08869565217391304
-      },
-      {
-        "column": "macrostrat_strat_name",
-        "n_missing": 3264,
-        "n_missing_for_cells_with_macrostrat_record": 0,
-        "n_missing_for_cells_without_macrostrat_record": 3264,
-        "share_missing_in_total": 0.08869565217391304
-      },
-      {
-        "column": "macrostrat_unit_name",
-        "n_missing": 3264,
-        "n_missing_for_cells_with_macrostrat_record": 0,
-        "n_missing_for_cells_without_macrostrat_record": 3264,
-        "share_missing_in_total": 0.08869565217391304
-      },
-      {
-        "column": "macrostrat_liths",
-        "n_missing": 3264,
-        "n_missing_for_cells_with_macrostrat_record": 0,
-        "n_missing_for_cells_without_macrostrat_record": 3264,
-        "share_missing_in_total": 0.08869565217391304
-      }
-    ],
     "combined_dataset_summary": [
       {
         "category": "grid_cells",
         "n_cells": 36800,
-        "share_of_grid_cells": 1.0
+        "share_grid_cells": 1.0
       },
       {
-        "category": "positive_cells_with_retained_target_record",
+        "category": "positive_target_cells",
         "n_cells": 783,
-        "share_of_grid_cells": 0.021277173913043478
+        "share_grid_cells": 0.021277173913043478
       },
       {
-        "category": "background_candidate_cells_without_retained_target_record",
+        "category": "background_candidate_cells",
         "n_cells": 36017,
-        "share_of_grid_cells": 0.9787228260869565
+        "share_grid_cells": 0.9787228260869565
       },
       {
         "category": "cells_with_macrostrat_record",
         "n_cells": 33536,
-        "share_of_grid_cells": 0.9113043478260869
+        "share_grid_cells": 0.9113043478260869
       },
       {
         "category": "cells_without_macrostrat_record",
         "n_cells": 3264,
-        "share_of_grid_cells": 0.08869565217391304
+        "share_grid_cells": 0.08869565217391304
       }
     ],
-    "macrostrat_status_summary": [
+    "macrostrat_numeric_summary": [
       {
-        "status": "ok",
-        "n_cells": 33536
+        "feature": "n_macrostrat_units",
+        "count": 36800.0,
+        "mean": 0.911548913,
+        "std": 0.2848136705,
+        "min": 0.0,
+        "25%": 1.0,
+        "50%": 1.0,
+        "75%": 1.0,
+        "max": 2.0
       },
       {
-        "status": "no_records",
-        "n_cells": 3264
+        "feature": "n_lith_ids",
+        "count": 36800.0,
+        "mean": 3.0881793478,
+        "std": 2.5041005965,
+        "min": 0.0,
+        "25%": 1.0,
+        "50%": 3.0,
+        "75%": 4.0,
+        "max": 14.0
+      },
+      {
+        "feature": "macrostrat_t_age",
+        "count": 33277.0,
+        "mean": 142.2494825225,
+        "std": 369.6662244509,
+        "min": 0.0,
+        "25%": 0.0117,
+        "50%": 23.03,
+        "75%": 80.725,
+        "max": 2500.0
+      },
+      {
+        "feature": "macrostrat_b_age",
+        "count": 33277.0,
+        "mean": 222.6149945999,
+        "std": 610.306926881,
+        "min": 0.0117,
+        "25%": 5.333,
+        "50%": 46.175,
+        "75%": 113.0,
+        "max": 4000.0
       }
     ],
-    "parsed_unit_check_summary": [
-      {
-        "category": "raw_macrostrat_cells",
-        "n": 36800
-      },
-      {
-        "category": "raw_cells_with_ok_status",
-        "n": 33536
-      },
-      {
-        "category": "raw_cells_with_no_records_status",
-        "n": 3264
-      },
-      {
-        "category": "parsed_unit_records",
-        "n": 33545
-      },
-      {
-        "category": "unique_cells_with_parsed_units",
-        "n": 33536
-      }
-    ],
-    "macrostrat_feature_summary": [
+    "macrostrat_binary_summary": [
       {
         "feature": "has_macrostrat_record",
         "n_cells_true": 33536,
-        "share_of_grid_cells": 0.9113043478260869
+        "share_all_cells": 0.9113043478260869
       },
       {
         "feature": "first_unit_overlaps_mesozoic",
         "n_cells_true": 8125,
-        "share_of_grid_cells": 0.22078804347826086
+        "share_all_cells": 0.22078804347826086
       },
       {
         "feature": "first_unit_overlaps_cretaceous",
         "n_cells_true": 6221,
-        "share_of_grid_cells": 0.16904891304347827
+        "share_all_cells": 0.16904891304347827
       },
       {
         "feature": "first_unit_overlaps_jurassic",
         "n_cells_true": 3222,
-        "share_of_grid_cells": 0.08755434782608695
+        "share_all_cells": 0.08755434782608695
       },
       {
         "feature": "first_unit_overlaps_triassic",
         "n_cells_true": 1899,
-        "share_of_grid_cells": 0.051603260869565216
+        "share_all_cells": 0.051603260869565216
       },
       {
-        "feature": "first_unit_has_sedimentary_lithology",
-        "n_cells_true": 21573,
-        "share_of_grid_cells": 0.5862228260869565
+        "feature": "sedimentary_lithology",
+        "n_cells_true": 26052,
+        "share_all_cells": 0.7079347826086957
+      },
+      {
+        "feature": "igneous_lithology",
+        "n_cells_true": 11111,
+        "share_all_cells": 0.30192934782608694
+      },
+      {
+        "feature": "metamorphic_lithology",
+        "n_cells_true": 3114,
+        "share_all_cells": 0.08461956521739131
+      },
+      {
+        "feature": "type_carbonate",
+        "n_cells_true": 6068,
+        "share_all_cells": 0.1648913043478261
+      },
+      {
+        "feature": "type_chemical",
+        "n_cells_true": 2307,
+        "share_all_cells": 0.06269021739130434
+      },
+      {
+        "feature": "type_evaporite",
+        "n_cells_true": 1034,
+        "share_all_cells": 0.02809782608695652
+      },
+      {
+        "feature": "type_igneous",
+        "n_cells_true": 642,
+        "share_all_cells": 0.017445652173913043
+      },
+      {
+        "feature": "type_metaigneous",
+        "n_cells_true": 201,
+        "share_all_cells": 0.005461956521739131
+      },
+      {
+        "feature": "type_metamorphic",
+        "n_cells_true": 1871,
+        "share_all_cells": 0.050842391304347825
+      },
+      {
+        "feature": "type_metasedimentary",
+        "n_cells_true": 2219,
+        "share_all_cells": 0.06029891304347826
+      },
+      {
+        "feature": "type_metavolcanic",
+        "n_cells_true": 353,
+        "share_all_cells": 0.009592391304347827
+      },
+      {
+        "feature": "type_organic",
+        "n_cells_true": 3943,
+        "share_all_cells": 0.10714673913043478
+      },
+      {
+        "feature": "type_plutonic",
+        "n_cells_true": 2721,
+        "share_all_cells": 0.07394021739130435
+      },
+      {
+        "feature": "type_sedimentary",
+        "n_cells_true": 1193,
+        "share_all_cells": 0.03241847826086956
+      },
+      {
+        "feature": "type_siliciclastic",
+        "n_cells_true": 25051,
+        "share_all_cells": 0.6807336956521739
+      },
+      {
+        "feature": "type_volcanic",
+        "n_cells_true": 8873,
+        "share_all_cells": 0.2411141304347826
       }
     ],
-    "feature_target_summary": [
+    "macrostrat_descriptor_summary": [
       {
-        "feature": "has_macrostrat_record",
-        "n_cells_with_feature": 33536,
-        "n_pos_cells_with_feature": 781,
-        "pos_feature_cell_share_of_all_feature_cells": 0.02328840648854962,
-        "pos_feature_cell_share_of_all_pos_cells": 0.9974457215836526
+        "column": "macrostrat_unit_name",
+        "n_non_missing": 33536,
+        "n_missing": 3264,
+        "n_unique": 1258,
+        "share_missing": 0.08869565217391304
       },
       {
-        "feature": "first_unit_overlaps_mesozoic",
-        "n_cells_with_feature": 8125,
-        "n_pos_cells_with_feature": 535,
-        "pos_feature_cell_share_of_all_feature_cells": 0.06584615384615385,
-        "pos_feature_cell_share_of_all_pos_cells": 0.6832694763729247
+        "column": "macrostrat_strat_name",
+        "n_non_missing": 33536,
+        "n_missing": 3264,
+        "n_unique": 895,
+        "share_missing": 0.08869565217391304
       },
       {
-        "feature": "first_unit_overlaps_cretaceous",
-        "n_cells_with_feature": 6221,
-        "n_pos_cells_with_feature": 395,
-        "pos_feature_cell_share_of_all_feature_cells": 0.0634946150136634,
-        "pos_feature_cell_share_of_all_pos_cells": 0.5044699872286079
+        "column": "macrostrat_lith",
+        "n_non_missing": 33536,
+        "n_missing": 3264,
+        "n_unique": 1074,
+        "share_missing": 0.08869565217391304
       },
       {
-        "feature": "first_unit_overlaps_jurassic",
-        "n_cells_with_feature": 3222,
-        "n_pos_cells_with_feature": 141,
-        "pos_feature_cell_share_of_all_feature_cells": 0.043761638733705775,
-        "pos_feature_cell_share_of_all_pos_cells": 0.18007662835249041
+        "column": "macrostrat_liths",
+        "n_non_missing": 33536,
+        "n_missing": 3264,
+        "n_unique": 675,
+        "share_missing": 0.08869565217391304
       },
       {
-        "feature": "first_unit_overlaps_triassic",
-        "n_cells_with_feature": 1899,
-        "n_pos_cells_with_feature": 44,
-        "pos_feature_cell_share_of_all_feature_cells": 0.02317008952080042,
-        "pos_feature_cell_share_of_all_pos_cells": 0.0561941251596424
-      },
-      {
-        "feature": "first_unit_has_sedimentary_lithology",
-        "n_cells_with_feature": 21573,
-        "n_pos_cells_with_feature": 680,
-        "pos_feature_cell_share_of_all_feature_cells": 0.03152088258471237,
-        "pos_feature_cell_share_of_all_pos_cells": 0.8684546615581098
-      }
-    ],
-    "feature_true_false_summary": [
-      {
-        "feature_value": false,
-        "n_cells": 3264,
-        "n_positive_cells": 2,
-        "positive_cell_share": 0.0006127450980392157,
-        "feature": "has_macrostrat_record"
-      },
-      {
-        "feature_value": true,
-        "n_cells": 33536,
-        "n_positive_cells": 781,
-        "positive_cell_share": 0.02328840648854962,
-        "feature": "has_macrostrat_record"
-      },
-      {
-        "feature_value": false,
-        "n_cells": 28675,
-        "n_positive_cells": 248,
-        "positive_cell_share": 0.008648648648648649,
-        "feature": "first_unit_overlaps_mesozoic"
-      },
-      {
-        "feature_value": true,
-        "n_cells": 8125,
-        "n_positive_cells": 535,
-        "positive_cell_share": 0.06584615384615385,
-        "feature": "first_unit_overlaps_mesozoic"
-      },
-      {
-        "feature_value": false,
-        "n_cells": 30579,
-        "n_positive_cells": 388,
-        "positive_cell_share": 0.012688446319369502,
-        "feature": "first_unit_overlaps_cretaceous"
-      },
-      {
-        "feature_value": true,
-        "n_cells": 6221,
-        "n_positive_cells": 395,
-        "positive_cell_share": 0.0634946150136634,
-        "feature": "first_unit_overlaps_cretaceous"
-      },
-      {
-        "feature_value": false,
-        "n_cells": 33578,
-        "n_positive_cells": 642,
-        "positive_cell_share": 0.01911966168324498,
-        "feature": "first_unit_overlaps_jurassic"
-      },
-      {
-        "feature_value": true,
-        "n_cells": 3222,
-        "n_positive_cells": 141,
-        "positive_cell_share": 0.043761638733705775,
-        "feature": "first_unit_overlaps_jurassic"
-      },
-      {
-        "feature_value": false,
-        "n_cells": 34901,
-        "n_positive_cells": 739,
-        "positive_cell_share": 0.021174178390304003,
-        "feature": "first_unit_overlaps_triassic"
-      },
-      {
-        "feature_value": true,
-        "n_cells": 1899,
-        "n_positive_cells": 44,
-        "positive_cell_share": 0.02317008952080042,
-        "feature": "first_unit_overlaps_triassic"
-      },
-      {
-        "feature_value": false,
-        "n_cells": 15227,
-        "n_positive_cells": 103,
-        "positive_cell_share": 0.00676430025612399,
-        "feature": "first_unit_has_sedimentary_lithology"
-      },
-      {
-        "feature_value": true,
-        "n_cells": 21573,
-        "n_positive_cells": 680,
-        "positive_cell_share": 0.03152088258471237,
-        "feature": "first_unit_has_sedimentary_lithology"
-      }
-    ],
-    "best_interval_target_summary": [
-      {
-        "macrostrat_best_int_name": "Late Cretaceous",
-        "n_cells": 2329,
-        "n_positive_cells": 181,
-        "positive_cell_share": 0.07771575783598111
-      },
-      {
-        "macrostrat_best_int_name": "Maastrichtian",
-        "n_cells": 542,
-        "n_positive_cells": 89,
-        "positive_cell_share": 0.16420664206642066
-      },
-      {
-        "macrostrat_best_int_name": "Cenozoic",
-        "n_cells": 9626,
-        "n_positive_cells": 82,
-        "positive_cell_share": 0.008518595470600457
-      },
-      {
-        "macrostrat_best_int_name": "Jurassic",
-        "n_cells": 654,
-        "n_positive_cells": 68,
-        "positive_cell_share": 0.10397553516819572
-      },
-      {
-        "macrostrat_best_int_name": "Mesozoic",
-        "n_cells": 1074,
-        "n_positive_cells": 39,
-        "positive_cell_share": 0.036312849162011177
-      },
-      {
-        "macrostrat_best_int_name": "Cretaceous",
-        "n_cells": 466,
-        "n_positive_cells": 30,
-        "positive_cell_share": 0.06437768240343347
-      },
-      {
-        "macrostrat_best_int_name": "Quaternary",
-        "n_cells": 903,
-        "n_positive_cells": 28,
-        "positive_cell_share": 0.031007751937984496
-      },
-      {
-        "macrostrat_best_int_name": "Danian",
-        "n_cells": 309,
-        "n_positive_cells": 24,
-        "positive_cell_share": 0.07766990291262135
-      },
-      {
-        "macrostrat_best_int_name": "Phanerozoic",
-        "n_cells": 1105,
-        "n_positive_cells": 22,
-        "positive_cell_share": 0.019909502262443438
-      },
-      {
-        "macrostrat_best_int_name": "Late Jurassic",
-        "n_cells": 160,
-        "n_positive_cells": 20,
-        "positive_cell_share": 0.125
-      },
-      {
-        "macrostrat_best_int_name": "Paleocene",
-        "n_cells": 407,
-        "n_positive_cells": 18,
-        "positive_cell_share": 0.044226044226044224
-      },
-      {
-        "macrostrat_best_int_name": "Early Cretaceous",
-        "n_cells": 182,
-        "n_positive_cells": 18,
-        "positive_cell_share": 0.0989010989010989
-      },
-      {
-        "macrostrat_best_int_name": "Campanian",
-        "n_cells": 239,
-        "n_positive_cells": 16,
-        "positive_cell_share": 0.06694560669456066
-      },
-      {
-        "macrostrat_best_int_name": "Paleozoic",
-        "n_cells": 721,
-        "n_positive_cells": 11,
-        "positive_cell_share": 0.015256588072122053
-      },
-      {
-        "macrostrat_best_int_name": "Paleogene",
-        "n_cells": 951,
-        "n_positive_cells": 10,
-        "positive_cell_share": 0.010515247108307046
+        "column": "macrostrat_best_int_name",
+        "n_non_missing": 32681,
+        "n_missing": 4119,
+        "n_unique": 94,
+        "share_missing": 0.11192934782608696
       }
     ]
   }

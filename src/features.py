@@ -1,5 +1,8 @@
 from __future__ import annotations
+import numpy as np
 import pandas as pd
+import ast 
+import re
 
 def unit_overlaps_interval(
     unit_young_ma: float,
@@ -21,4 +24,116 @@ def unit_overlaps_interval(
     return (
         unit_old_ma > interval_young_ma
         and unit_young_ma < interval_old_ma
+    )
+
+def extract_lith_ids(value):
+    """Return unique Macrostrat lithology IDs from a list-like field."""
+    if value is None or value is pd.NA:
+        return []
+
+    if isinstance(value, (float, np.floating)) and pd.isna(value):
+        return []
+
+    if isinstance(value, str):
+        value = value.strip()
+
+        if not value:
+            return []
+
+        try:
+            value = ast.literal_eval(value)
+        except (ValueError, SyntaxError):
+            value = re.findall(r"\d+", value)
+
+    if isinstance(value, np.ndarray):
+        value = value.tolist()
+
+    if isinstance(value, (list, tuple, set)):
+        lith_ids = []
+
+        for item in value:
+            lith_ids.extend(extract_lith_ids(item))
+
+        return sorted(set(lith_ids))
+
+    numeric_value = float(value)
+
+    if not numeric_value.is_integer():
+        raise ValueError(
+            f"Non-integer Macrostrat lithology ID: {value!r}"
+        )
+
+    return [int(numeric_value)]
+
+def create_lithology_frequency_summary(
+    cell_lithology_long: pd.DataFrame,
+    column: str,
+    n_macrostrat_cells: int,
+    n_all_cells: int,
+) -> pd.DataFrame:
+    """
+    Summarize how many unique grid cells contain each lithology value.
+
+    Each value is counted at most once per cell.
+    """
+    required_columns = {"cell_id", column}
+    missing_columns = required_columns.difference(
+        cell_lithology_long.columns
+    )
+
+    if missing_columns:
+        raise ValueError(
+            "cell_lithology_long is missing required columns: "
+            f"{sorted(missing_columns)}"
+        )
+
+    if n_macrostrat_cells <= 0:
+        raise ValueError(
+            "n_macrostrat_cells must be greater than zero."
+        )
+
+    if n_all_cells <= 0:
+        raise ValueError(
+            "n_all_cells must be greater than zero."
+        )
+
+    if n_macrostrat_cells > n_all_cells:
+        raise ValueError(
+            "n_macrostrat_cells cannot exceed n_all_cells."
+        )
+
+    values = (
+        cell_lithology_long[["cell_id", column]]
+        .dropna(subset=[column])
+        .copy()
+    )
+
+    values[column] = values[column].astype(str).str.strip()
+    values = values.loc[values[column].ne("")]
+
+    values = values.drop_duplicates(
+        ["cell_id", column]
+    )
+
+    summary = (
+        values
+        .groupby(column, as_index=False)
+        .agg(n_cells=("cell_id", "nunique"))
+    )
+
+    summary["share_macrostrat_cells"] = (
+        summary["n_cells"] / n_macrostrat_cells
+    )
+
+    summary["share_all_cells"] = (
+        summary["n_cells"] / n_all_cells
+    )
+
+    return (
+        summary
+        .sort_values(
+            ["n_cells", column],
+            ascending=[False, True],
+        )
+        .reset_index(drop=True)
     )
