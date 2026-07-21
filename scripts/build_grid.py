@@ -105,7 +105,7 @@ def main() -> None:
 
     metadata = {
         "source": "thesis_grid_construction",
-        "grid_role": "analysis_grid_for_presence_background_modelling_and_macrostrat_queries",
+        "grid_role": "analysis_grid_for_presence_background_modeling_and_macrostrat_queries",
         "grid_path": str(args.out_grid.relative_to(PROJECT_ROOT)),
         "script": "scripts/build_grid.py",
         "bbox": {

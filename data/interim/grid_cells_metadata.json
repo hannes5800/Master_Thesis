@@ -1,6 +1,6 @@
 {
   "source": "thesis_grid_construction",
-  "grid_role": "analysis_grid_for_presence_background_modelling_and_macrostrat_queries",
+  "grid_role": "analysis_grid_for_presence_background_modeling_and_macrostrat_queries",
   "grid_path": "data\\interim\\grid_cells.parquet",
   "script": "scripts/build_grid.py",
   "bbox": {

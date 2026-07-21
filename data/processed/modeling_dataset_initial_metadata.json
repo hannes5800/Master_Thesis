@@ -1,6 +1,6 @@
 {
   "notebook": "01_dataset_construction_and_eda.ipynb",
-  "created_at_utc": "2026-07-20T19:09:10.396215+00:00",
+  "created_at_utc": "2026-07-21T14:37:00.419705+00:00",
   "outputs": {
     "macrostrat_units_parsed": "data\\interim\\macrostrat_units_parsed.parquet",
     "macrostrat_grid_features": "data\\interim\\macrostrat_grid_features.parquet",
@@ -94,7 +94,7 @@
         "macrostrat_lith",
         "macrostrat_liths"
       ],
-      "reason": "The raw unit-name, stratigraphic-name, lithology-text, and lithology-ID-array fields remain in the intermediate Macrostrat table but are excluded from the processed modelling dataset."
+      "reason": "The raw unit-name, stratigraphic-name, lithology-text, and lithology-ID-array fields remain in the intermediate Macrostrat table but are excluded from the processed modeling dataset."
     }
   },
   "macrostrat_feature_construction": {

@@ -32,7 +32,7 @@ The target label was defined at grid-cell level. A cell received `target_label =
 
 The value `target_label = 0` is not interpreted as a confirmed absence. It only means that no retained target occurrence was recorded in that grid cell in the PBDB snapshot used for this thesis. This distinction is important because the workflow uses a presence-background formulation rather than a true presence-absence formulation. The final modeling dataset therefore separates positive cells from background candidate cells, not from confirmed absence cells.
 
-The grid-label table also stores `has_target_record` and `n_target_occurrences`. These columns are useful for checks and reporting. However, they are target-derived columns and are not valid geological predictors. They must therefore be separated from the features that will be used as predictors during modelling. This avoids target leakage in Notebook 02.
+The grid-label table also stores `has_target_record` and `n_target_occurrences`. These columns are useful for checks and reporting. However, they are target-derived columns and are not valid geological predictors. They must therefore be separated from the features that will be used as predictors during modeling. This avoids target leakage in Notebook 02.
 
 The grid-level target-label table was saved as `data/interim/grid_target_labels.parquet`.
 
@@ -70,12 +70,12 @@ The final construction step in Notebook 01 combined the grid-level PBDB target-l
 
 The resulting initial modeling dataset was saved as `data/processed/modeling_dataset_initial.parquet`. It contains 36,800 rows and 38 columns, so all grid cells in the study area are retained. The dataset contains 783 positive cells and 36,017 background candidate cells. 33,536 cells contain a Macrostrat record and 3,264 cells have no Macrostrat record.
 
-The retained columns are grouped according to their role. `cell_id` is the unique grid-cell identifier. Eight grid metadata columns describe the grid position, geographic bounds, and centroid coordinates. The response and target-derived fields are `target_label`, `has_target_record`, and `n_target_occurrences`. The latter two are retained for validation and reporting but are not be used as predictors because they are derived directly from the target occurrences.
+The retained columns are grouped according to their role. `cell_id` is the unique grid-cell identifier. Eight grid metadata columns describe the grid position, geographic bounds, and centroid coordinates. The response and target-derived fields are `target_label`, `has_target_record`, and `n_target_occurrences`. The latter two are retained for validation and reporting but are not used as predictors because they are derived directly from the target occurrences.
 
 The geological numeric candidate fields are `n_macrostrat_units`, `n_lith_ids`, `macrostrat_t_age`, and `macrostrat_b_age`. The geological binary candidates include the Macrostrat coverage indicator, four age-overlap indicators, three lithology-class indicators, and thirteen lithology-type indicators. The categorical field `macrostrat_best_int_name` provides the standardized interval associated with the first returned Macrostrat unit.
 
 As mentioned in the previous section, the raw Macrostrat unit name, stratigraphic name, lithology text, and lithology-ID arrays are not included in the processed modeling dataset. They remain available in `macrostrat_grid_features.parquet`, where they can be used for auditing and geological interpretation without being passed directly into the modeling workflow.
 
-A compact overview of all columns in the initial modeling dataset is provided in <Table XXX>. The complete column-level dictionary, including definitions and documentation references, is also recorded in Notebook 01.
+A compact overview of all columns in the initial modeling dataset is provided in Table 1. The complete column-level dictionary, including definitions and documentation references, is also recorded in Notebook 01.
 
 The initial modeling dataset is not yet the final training dataset. It is the grid-level dataset from which the modeling data are derived. The final predictor matrix, treatment of missing geological values, background strategy, preprocessing, and spatial validation design are defined in Notebook 02. This separation ensures that the processed dataset remains independent of later model-family and validation decisions.
