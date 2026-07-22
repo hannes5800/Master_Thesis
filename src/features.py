@@ -137,3 +137,42 @@ def create_lithology_frequency_summary(
         )
         .reset_index(drop=True)
     )
+
+def assign_column_role(
+    column_name,
+    identifier_column,
+    target_column,
+    target_derived_columns,
+    grid_metadata_columns,
+    spatial_predictor_candidate_columns,
+    geological_numeric_columns,
+    geological_binary_columns,
+    geological_categorical_columns,
+):
+    """Return the primary modeling role assigned to a dataset column."""
+
+    if column_name == identifier_column:
+        return "identifier"
+
+    if column_name == target_column:
+        return "response"
+
+    if column_name in target_derived_columns:
+        return "target-derived exclusion"
+
+    if column_name in geological_numeric_columns:
+        return "geological numeric candidate"
+
+    if column_name in geological_binary_columns:
+        return "geological binary candidate"
+
+    if column_name in geological_categorical_columns:
+        return "geological categorical candidate"
+
+    if column_name in spatial_predictor_candidate_columns:
+        return "spatial metadata / predictor candidate"
+
+    if column_name in grid_metadata_columns:
+        return "grid metadata"
+
+    return "unassigned"
