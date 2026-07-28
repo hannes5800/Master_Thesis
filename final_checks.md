@@ -1,7 +1,10 @@
 - Typos and spelling error []
+- Check whether certai functions/functionalities can be modularized (outsourced to the modules)
+- Adding comments to code
 - Multiple citations in alphabetical order []
 - Doubled citaion, e.g. (Kaur et al. 2024: x) after paragraph was already introduced with Kaur (2024) []
 - Simple but academic wording []
+- Notebook 02: "svg" set in the beginning []
 
 - Chapter 3.1: cite a GIS/cartography source for geographic-coordinate grids not being equal-area []
 - Chapter 3.2.1: foot note for PBDB URL used (maybe also for MAcrostrat in 3.2.2)
