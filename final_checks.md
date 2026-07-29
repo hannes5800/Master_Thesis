@@ -1,6 +1,7 @@
 - Typos and spelling error []
 - Check whether certai functions/functionalities can be modularized (outsourced to the modules)
 - Adding comments to code
+- Check files in src for coding "style" -> too structured at the moment
 - Multiple citations in alphabetical order []
 - Doubled citaion, e.g. (Kaur et al. 2024: x) after paragraph was already introduced with Kaur (2024) []
 - Simple but academic wording []
