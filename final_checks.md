@@ -1,4 +1,6 @@
 - Typos and spelling error []
+- Notebook 02, 8.2: Not all possible combinations were tested -> explain why!
+- Notebook 02: Checkpoint directories are not defined in the beginning -> change that?
 - Check whether certai functions/functionalities can be modularized (outsourced to the modules)
 - Adding comments to code
 - Check files in src for coding "style" -> too structured at the moment
