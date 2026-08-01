@@ -1,6 +1,11 @@
 - Typos and spelling error []
+- Notebook 02: interpretation for plots
+- Notebooks 02 + 03: Plot fonts same font as thesis (Arial)
+- "gap_from_xxx" -> make it intuitiv if it is negative or positiv
+- Highlighting that Fold 3 reports high values
 - Notebook 02, 8.2: Not all possible combinations were tested -> explain why!
-- Notebook 02: Checkpoint directories are not defined in the beginning -> change that?
+- Notebook 02: Checkpoint directories + directories in general are not defined in the beginning -> change that?
+- Renaming variables?
 - Check whether certai functions/functionalities can be modularized (outsourced to the modules)
 - Adding comments to code
 - Check files in src for coding "style" -> too structured at the moment
