@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "created_at_utc": "2026-08-02T11:58:40.669249+00:00",
+  "workflow_status": "saved_after_independent_held_out_evaluation",
+  "source_notebook": "notebooks/02_modeling_and_validation.ipynb",
+  "source_modeling_dataset": "data/processed/modeling_dataset_initial.parquet",
+  "final_modeling_sample": "data/processed/modeling_sample_final.parquet",
+  "eligibility_rule": "Retain grid cells with at least one Macrostrat record.",
+  "identifier_column": "cell_id",
+  "target_column": "target_label",
+  "target_interpretation": {
+    "positive": "At least one retained target occurrence is recorded.",
+    "background": "No retained target occurrence is recorded, it is not confirmed absence."
+  },
+  "score_interpretation": "Relative fossil-potential ranking, not a calibrated occurrence probability.",
+  "predictor_columns": [
+    "centroid_lng",
+    "centroid_lat",
+    "n_macrostrat_units",
+    "n_lith_ids",
+    "macrostrat_t_age",
+    "macrostrat_b_age",
+    "first_unit_overlaps_mesozoic",
+    "first_unit_overlaps_cretaceous",
+    "first_unit_overlaps_jurassic",
+    "first_unit_overlaps_triassic",
+    "sedimentary_lithology",
+    "igneous_lithology",
+    "metamorphic_lithology",
+    "type_carbonate",
+    "type_chemical",
+    "type_evaporite",
+    "type_igneous",
+    "type_metaigneous",
+    "type_metamorphic",
+    "type_metasedimentary",
+    "type_metavolcanic",
+    "type_organic",
+    "type_plutonic",
+    "type_sedimentary",
+    "type_siliciclastic",
+    "type_volcanic",
+    "macrostrat_best_int_name"
+  ],
+  "predictor_groups": {
+    "numeric": [
+      "centroid_lng",
+      "centroid_lat",
+      "n_macrostrat_units",
+      "n_lith_ids",
+      "macrostrat_t_age",
+      "macrostrat_b_age"
+    ],
+    "binary": [
+      "first_unit_overlaps_mesozoic",
+      "first_unit_overlaps_cretaceous",
+      "first_unit_overlaps_jurassic",
+      "first_unit_overlaps_triassic",
+      "sedimentary_lithology",
+      "igneous_lithology",
+      "metamorphic_lithology",
+      "type_carbonate",
+      "type_chemical",
+      "type_evaporite",
+      "type_igneous",
+      "type_metaigneous",
+      "type_metamorphic",
+      "type_metasedimentary",
+      "type_metavolcanic",
+      "type_organic",
+      "type_plutonic",
+      "type_sedimentary",
+      "type_siliciclastic",
+      "type_volcanic"
+    ],
+    "categorical": [
+      "macrostrat_best_int_name"
+    ]
+  },
+  "preprocessing": {
+    "numeric": {
+      "missing_values": "median imputation",
+      "scaling": "RobustScaler"
+    },
+    "binary": {
+      "transformation": "passthrough"
+    },
+    "categorical": {
+      "missing_label": "__missing__",
+      "encoding": "OneHotEncoder",
+      "handle_unknown": "infrequent_if_exist",
+      "min_frequency": 10,
+      "sparse_output": false
+    },
+    "column_transformer": {
+      "sparse_threshold": 0,
+      "verbose_feature_names_out": false
+    }
+  },
+  "selected_model": {
+    "family": "Random Forest",
+    "model_key": "random_forest",
+    "configuration_id": "random_forest_06",
+    "parameters": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": "balanced_subsample",
+      "criterion": "gini",
+      "max_depth": 24,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 5,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 400,
+      "n_jobs": -1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "validation_design": {
+    "development_rows": 28636,
+    "development_positive_cells": 650,
+    "development_spatial_folds": 5,
+    "held_out_test_rows": 4900,
+    "held_out_test_positive_cells": 131,
+    "held_out_test_description": "Contiguous southern spatial test region excluded from model development and selection."
+  },
+  "official_performance": {
+    "development_cv": {
+      "mean_average_precision": 0.12156493959108557,
+      "std_average_precision": 0.04244018521716203,
+      "mean_roc_auc": 0.8498077416037286,
+      "std_roc_auc": 0.030624275325032452
+    },
+    "held_out_test": {
+      "average_precision": 0.19883895339650415,
+      "average_precision_no_skill_reference": 0.026734693877551022,
+      "roc_auc": 0.8666098962926918,
+      "roc_auc_no_skill_reference": 0.5
+    }
+  },
+  "notebook_03_usage": {
+    "production_surface": "Clone the unfitted pipeline blueprint, fit it on all rows of the final modeling sample, and generate one positive-class score per eligible cell.",
+    "production_scores_are": "Fitted all-data scores used for map construction, not an independent performance estimate.",
+    "cross_fitted_diagnostic": "Clone the unfitted pipeline blueprint for each saved development fold; combine development out-of-fold scores with the saved held-out scores.",
+    "official_generalization_evidence": "The held-out southern-region evaluation saved by Notebook 02."
+  },
+  "software_versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.0",
+    "pandas": "3.0.4",
+    "scikit_learn": "1.9.0",
+    "joblib": "1.5.3"
+  },
+  "random_seed": 42
+}
