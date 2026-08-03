@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "created_at_utc": "2026-08-02T11:58:40.669249+00:00",
+  "created_at_utc": "2026-08-03T19:58:37.532258+00:00",
   "workflow_status": "saved_after_independent_held_out_evaluation",
   "source_notebook": "notebooks/02_modeling_and_validation.ipynb",
   "source_modeling_dataset": "data/processed/modeling_dataset_initial.parquet",
@@ -145,11 +145,65 @@
       "roc_auc_no_skill_reference": 0.5
     }
   },
+  "held_out_permutation_importance": {
+    "evaluation_partition": "held_out_test",
+    "estimator": "Selected development-fitted pipeline used for the official held-out evaluation.",
+    "scoring_metric": "average_precision",
+    "reference_average_precision": 0.19883895339650415,
+    "n_original_predictors": 27,
+    "n_repeats": 20,
+    "random_seed": 42,
+    "permutation_level": "Original predictor columns before pipeline preprocessing.",
+    "top_predictors": [
+      {
+        "importance_rank": 1,
+        "predictor": "centroid_lng",
+        "predictor_group": "numeric",
+        "mean_average_precision_decrease": 0.045425707212242226,
+        "std_average_precision_decrease": 0.01343260369949809,
+        "positive_repeat_share": 1.0
+      },
+      {
+        "importance_rank": 2,
+        "predictor": "macrostrat_t_age",
+        "predictor_group": "numeric",
+        "mean_average_precision_decrease": 0.04482859002440963,
+        "std_average_precision_decrease": 0.014015329701590825,
+        "positive_repeat_share": 1.0
+      },
+      {
+        "importance_rank": 3,
+        "predictor": "macrostrat_best_int_name",
+        "predictor_group": "categorical",
+        "mean_average_precision_decrease": 0.03920861690656513,
+        "std_average_precision_decrease": 0.008421570166441086,
+        "positive_repeat_share": 1.0
+      },
+      {
+        "importance_rank": 4,
+        "predictor": "type_organic",
+        "predictor_group": "binary",
+        "mean_average_precision_decrease": 0.024194076941120128,
+        "std_average_precision_decrease": 0.0033662960203797933,
+        "positive_repeat_share": 1.0
+      },
+      {
+        "importance_rank": 5,
+        "predictor": "centroid_lat",
+        "predictor_group": "numeric",
+        "mean_average_precision_decrease": 0.022512447849286278,
+        "std_average_precision_decrease": 0.012980719442241273,
+        "positive_repeat_share": 0.95
+      }
+    ],
+    "full_result_path": "experiments/final/held_out_permutation_importance.parquet",
+    "interpretation": "Predictive reliance in the test region, not causal or generally applicable geological importance."
+  },
   "notebook_03_usage": {
     "production_surface": "Clone the unfitted pipeline blueprint, fit it on all rows of the final modeling sample, and generate one positive-class score per eligible cell.",
     "production_scores_are": "Fitted all-data scores used for map construction, not an independent performance estimate.",
-    "cross_fitted_diagnostic": "Clone the unfitted pipeline blueprint for each saved development fold; combine development out-of-fold scores with the saved held-out scores.",
-    "official_generalization_evidence": "The held-out southern-region evaluation saved by Notebook 02."
+    "cross_fitted_diagnostic": "Clone the unfitted pipeline blueprint for each saved development fold, combine development out-of-fold scores with the saved held-out scores.",
+    "official_generalization_evidence": "The held-out southern test region evaluation saved by Notebook 02."
   },
   "software_versions": {
     "python": "3.12.10",

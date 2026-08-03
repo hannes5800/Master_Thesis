@@ -1,4 +1,5 @@
 - Typos and spelling error []
+- Capitalizing major nouns + headers
 - Notebook 02: interpretation for plots
 - Notebooks 02 + 03: Plot fonts same font as thesis (Arial)
 - "gap_from_xxx" -> make it intuitiv if it is negative or positiv
