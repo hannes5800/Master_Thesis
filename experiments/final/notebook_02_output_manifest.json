@@ -1,6 +1,6 @@
 {
   "artifact_version": 1,
-  "created_at_utc": "2026-08-03T19:58:38.236263+00:00",
+  "created_at_utc": "2026-08-04T10:59:43.453441+00:00",
   "source_notebook": "notebooks/02_modeling_and_validation.ipynb",
   "workflow_status": "saved_after_independent_held_out_evaluation",
   "selected_configuration_id": "random_forest_06",
@@ -17,7 +17,7 @@
       "relative_path": "experiments/final/selected_model_specification.json",
       "description": "Human-readable specification of the frozen preprocessing, predictors, model parameters, validation design, and results.",
       "role": "required Notebook 03 input",
-      "size_bytes": 7530
+      "size_bytes": 7581
     },
     {
       "output": "selected_model_pipeline_blueprint",
@@ -38,14 +38,14 @@
       "relative_path": "experiments/final/formal_model_fold_results.parquet",
       "description": "Fold-level results from the documented baseline, initial search, and targeted refinement.",
       "role": "official modeling result",
-      "size_bytes": 30145
+      "size_bytes": 29781
     },
     {
       "output": "formal_model_configuration_ranking",
       "relative_path": "experiments/final/formal_model_configuration_ranking.parquet",
       "description": "Final ranking of the 91 documented candidate configurations.",
       "role": "official modeling result",
-      "size_bytes": 14472
+      "size_bytes": 14490
     },
     {
       "output": "selected_model_cv_fold_results",
