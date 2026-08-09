@@ -1,0 +1,10 @@
+metric,value
+raw_score_pearson_correlation,0.869430160569923
+rank_spearman_correlation,0.9229122785737982
+percentile_rank_correlation,0.9229122785737985
+mean_raw_score_difference,0.0027228370849572106
+median_raw_score_difference,-0.0039810014615642994
+mean_absolute_percentile_difference,0.08030086899892927
+median_absolute_percentile_difference,0.05626043654580157
+share_cells_within_5_percentile_points,0.4568225190839695
+share_cells_within_10_percentile_points,0.7284708969465649

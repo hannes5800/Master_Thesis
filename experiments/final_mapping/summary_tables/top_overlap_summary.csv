@@ -1,0 +1,3 @@
+top_share,n_top_cells_per_surface,n_overlap_cells,overlap_share_of_top_cells,jaccard_similarity,positive_cells_in_overlap
+0.1,3354,2322,0.6923076923076923,0.5294117647058824,402
+0.05,1677,759,0.4525939177101968,0.292485549132948,201

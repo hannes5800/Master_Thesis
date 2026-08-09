@@ -1,0 +1,47 @@
+{
+  "artifact_version": 1,
+  "created_utc": "2026-08-09T05:25:34.236584+00:00",
+  "project_root_when_created": "C:\\Users\\Admin\\Documents\\Hannes_Baehr\\Github\\Master_Thesis",
+  "model_file": "experiments\\final_mapping\\fitted_production_pipeline.joblib",
+  "core_table_files": {
+    "production_score_table": "experiments\\final_mapping\\production_score_table.parquet",
+    "full_study_area_surface": "experiments\\final_mapping\\full_study_area_production_surface.parquet",
+    "diagnostic_score_table": "experiments\\final_mapping\\diagnostic_score_table.parquet",
+    "production_diagnostic_comparison_surface": "experiments\\final_mapping\\production_diagnostic_comparison_surface.parquet",
+    "candidate_selection_table": "experiments\\final_mapping\\candidate_selection_table.parquet",
+    "candidate_map_surface": "experiments\\final_mapping\\candidate_map_surface.parquet",
+    "robust_background_candidates": "experiments\\final_mapping\\robust_background_candidates.parquet"
+  },
+  "summary_table_files": {
+    "production_score_summary": "experiments\\final_mapping\\summary_tables\\production_score_summary.csv",
+    "production_score_quantiles": "experiments\\final_mapping\\summary_tables\\production_score_quantiles.csv",
+    "full_study_area_surface_summary": "experiments\\final_mapping\\summary_tables\\full_study_area_surface_summary.csv",
+    "positive_cell_coverage_summary": "experiments\\final_mapping\\summary_tables\\positive_cell_coverage_summary.csv",
+    "primary_map_preparation_summary": "experiments\\final_mapping\\summary_tables\\primary_map_preparation_summary.csv",
+    "development_fold_reproduction_summary": "experiments\\final_mapping\\summary_tables\\development_fold_reproduction_summary.csv",
+    "diagnostic_score_summary": "experiments\\final_mapping\\summary_tables\\diagnostic_score_summary.csv",
+    "diagnostic_full_surface_summary": "experiments\\final_mapping\\summary_tables\\diagnostic_full_surface_summary.csv",
+    "comparison_surface_check": "experiments\\final_mapping\\summary_tables\\comparison_surface_check.csv",
+    "surface_comparison_metric_summary": "experiments\\final_mapping\\summary_tables\\surface_comparison_metric_summary.csv",
+    "top_overlap_summary": "experiments\\final_mapping\\summary_tables\\top_overlap_summary.csv",
+    "difference_by_source_summary": "experiments\\final_mapping\\summary_tables\\difference_by_source_summary.csv",
+    "development_difference_by_fold_summary": "experiments\\final_mapping\\summary_tables\\development_difference_by_fold_summary.csv",
+    "robust_candidate_count_summary": "experiments\\final_mapping\\summary_tables\\robust_candidate_count_summary.csv",
+    "candidate_score_rank_summary": "experiments\\final_mapping\\summary_tables\\candidate_score_rank_summary.csv",
+    "distance_to_positive_summary": "experiments\\final_mapping\\summary_tables\\distance_to_positive_summary.csv",
+    "robust_candidate_preview": "experiments\\final_mapping\\summary_tables\\robust_candidate_preview.csv"
+  },
+  "figure_files": {
+    "primary_map_without_occurrences": "reports\\figures\\final_fossil_potential_map_without_occurrences.svg",
+    "primary_map_with_occurrences": "reports\\figures\\final_fossil_potential_map_with_occurrences.svg",
+    "production_diagnostic_percentile_difference_map": "reports\\figures\\production_vs_diagnostic_percentile_difference_map.svg",
+    "robust_high_potential_background_candidates_map": "reports\\figures\\robust_high_potential_background_candidates.svg"
+  },
+  "metadata_file": "experiments\\final_mapping\\notebook_03_mapping_metadata.json",
+  "output_manifest_file": "experiments\\final_mapping\\notebook_03_output_manifest.json",
+  "notes": {
+    "diagnostic_full_study_area_surface": "Not saved separately because the production-diagnostic comparison surface contains the complete diagnostic surface plus comparison columns.",
+    "modeled_surface_comparison": "Not saved separately because it can be reconstructed by filtering the comparison surface to modeled cells.",
+    "reports_tables": "No thesis-ready tables are written by this notebook section."
+  }
+}

@@ -1,0 +1,3 @@
+candidate_set,overlap_cells_all_labels,positive_cells_in_overlap,background_candidate_cells,share_of_modeled_background_candidates
+robust_top_10,2322,402,1920,0.05861700503739887
+robust_top_5,759,201,558,0.017035567088994046

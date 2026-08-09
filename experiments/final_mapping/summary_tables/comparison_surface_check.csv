@@ -1,0 +1,3 @@
+category,n_cells,n_positive_cells,production_missing_scores,diagnostic_missing_scores
+modeled_cells,33536,781,0,0
+not_modeled_cells,3264,2,3264,3264

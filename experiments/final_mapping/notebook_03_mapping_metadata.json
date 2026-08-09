@@ -1,0 +1,81 @@
+{
+  "artifact_version": 1,
+  "created_utc": "2026-08-09T05:25:34.220462+00:00",
+  "notebook": "03_mapping_and_interpretation.ipynb",
+  "random_seed": 42,
+  "software": {
+    "python_version": "3.12.10",
+    "pandas_version": "3.0.4",
+    "scikit_learn_version": "1.9.0"
+  },
+  "model": {
+    "selected_model_family": "Random Forest",
+    "selected_configuration_id": "random_forest_06",
+    "identifier_column": "cell_id",
+    "target_column": "target_label",
+    "n_predictor_columns": 27,
+    "predictor_columns": [
+      "centroid_lng",
+      "centroid_lat",
+      "n_macrostrat_units",
+      "n_lith_ids",
+      "macrostrat_t_age",
+      "macrostrat_b_age",
+      "first_unit_overlaps_mesozoic",
+      "first_unit_overlaps_cretaceous",
+      "first_unit_overlaps_jurassic",
+      "first_unit_overlaps_triassic",
+      "sedimentary_lithology",
+      "igneous_lithology",
+      "metamorphic_lithology",
+      "type_carbonate",
+      "type_chemical",
+      "type_evaporite",
+      "type_igneous",
+      "type_metaigneous",
+      "type_metamorphic",
+      "type_metasedimentary",
+      "type_metavolcanic",
+      "type_organic",
+      "type_plutonic",
+      "type_sedimentary",
+      "type_siliciclastic",
+      "type_volcanic",
+      "macrostrat_best_int_name"
+    ]
+  },
+  "score_columns": {
+    "production_score": "production_fossil_potential_score",
+    "production_percentile": "production_fossil_potential_percentile",
+    "diagnostic_score": "diagnostic_fossil_potential_score",
+    "diagnostic_percentile": "diagnostic_fossil_potential_percentile",
+    "production_minus_diagnostic_score": "production_minus_diagnostic_score",
+    "production_minus_diagnostic_percentile": "production_minus_diagnostic_percentile"
+  },
+  "row_counts": {
+    "complete_study_grid_cells": 36800,
+    "modeled_cells": 33536,
+    "not_modeled_cells": 3264,
+    "modeled_positive_cells": 781,
+    "not_modeled_positive_cells": 2,
+    "modeled_background_candidate_cells": 32755,
+    "robust_top_10_background_candidates": 1920,
+    "robust_top_5_background_candidates": 558
+  },
+  "robust_candidate_definition": {
+    "eligible_domain": "modeled cells only",
+    "background_condition": "target_label == 0",
+    "top_10_rule": "cell is in both the production top 10% and diagnostic top 10%",
+    "top_5_rule": "cell is in both the production top 5% and diagnostic top 5%",
+    "top_10_share": 0.1,
+    "top_5_share": 0.05,
+    "sorting_rule": "robust candidates sorted by robust top-5 status, minimum surface percentile, and mean surface percentile"
+  },
+  "interpretation_cautions": [
+    "Scores are relative fossil-potential scores, not calibrated probabilities.",
+    "Background-candidate cells are not confirmed absences.",
+    "Cells without Macrostrat support are not modeled and should not be interpreted as low-potential cells.",
+    "Robust background candidates are prospectivity targets, not confirmed fossil localities.",
+    "Nearest-positive-cell distance is target-derived and is used only for interpretation, not as a model predictor."
+  ]
+}
