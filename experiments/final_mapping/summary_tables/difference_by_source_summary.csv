@@ -1,3 +1,0 @@
-diagnostic_score_source,cells,positive_cells,median_production_score,median_diagnostic_score,median_percentile_difference,mean_absolute_percentile_difference,median_absolute_percentile_difference
-development_out_of_fold,28636,650,0.07107249844592381,0.08048144273861718,-0.002728411259541985,0.07698499902267632,0.05497077767175573
-held_out_notebook_02,4900,131,0.06984278925387025,0.08249624844899665,-0.00020873091603051952,0.09967908382341487,0.06591424141221375

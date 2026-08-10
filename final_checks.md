@@ -1,4 +1,5 @@
 # Checks to be done 
+- Adding last execution to each Notebook
 - Typos and spelling error []
 - Capitalizing major nouns + headers
 - Notebook 02: interpretation for plots
