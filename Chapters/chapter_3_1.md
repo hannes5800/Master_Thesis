@@ -2,7 +2,7 @@
 
 This chapter describes the data and methodology used to build and evaluate the fossil-potential modeling workflow. The workflow was designed as a spatial machine-learning approach in which public fossil occurrence data and public geological data are transformed into a grid-based modeling dataset. The chapter first defines the study area and spatial framework, then describes the data sources and dataset-construction steps. The later sections describe the modeling approach, validation design, evaluation metrics, and map interpretation.
 
-The implementation was organized into reproducible workflow steps. The first notebook, `01_dataset_construction_and_eda.ipynb`, covers the PBDB audit, grid-based target-label construction, Macrostrat parsing, initial feature construction, exploratory checks, and the initial modeling dataset. The modeling, validation, and mapping steps are handled in later notebooks and are therefore described in the later sections of this chapter once finalized. 
+The implementation was organized into reproducible workflow steps. The first notebook, `01_dataset_construction_and_eda.ipynb`, covers the PBDB audit, grid-based target-label construction, Macrostrat parsing, initial feature construction, exploratory checks, and the initial modeling dataset. The modeling, validation, and mapping steps are handled in later notebooks and are therefore described in the later sections of this chapter. 
 
 ## 3.1 Study design and spatial framework
 
