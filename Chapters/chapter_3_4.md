@@ -1,4 +1,3 @@
-No major open aspects from my side. Your decisions are coherent:
 ## 3.4 Modeling sample, predictors, and preprocessing
 
 The initial modeling dataset described in Section 3.3 still contains the complete study grid. Notebook 02 therefore first defines the part of this dataset that is used for model development and evaluation. This step is necessary because the later models combine spatial information with Macrostrat-derived geological predictors. Cells without Macrostrat support cannot be treated in the same way as cells with a returned geological unit.
@@ -27,7 +26,7 @@ Including centroid longitude and latitude means that the model is allowed to lea
 
 The predictors had different data types and therefore required different preprocessing steps. The preprocessing was implemented as part of the model pipeline so that each training fold learned its preprocessing parameters only from its training data. This avoids using information from validation or test cells during preprocessing.
 
-Numeric predictors were handled with median imputation followed by robust scaling. Median imputation was needed because the numerical Macrostrat age fields `macrostrat_t_age`and `macrostrat_b_age` still contained missing values even within the Macrostrat-supported modeling area. Robust scaling was used to place numeric predictors on a comparable scale while reducing sensitivity to extreme values.
+Numeric predictors were handled with median imputation followed by robust scaling. Median imputation was needed because the numerical Macrostrat age fields `macrostrat_t_age` and `macrostrat_b_age` still contained missing values even within the Macrostrat-supported modeling area. Robust scaling was used to place numeric predictors on a comparable scale while reducing sensitivity to extreme values.
 
 Binary predictors were passed through without scaling or encoding. These variables already represented true-or-false geological indicators and did not require transformation.
 

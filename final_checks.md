@@ -1,4 +1,6 @@
 # Checks to be done 
+- Updating Chapter 1 thesis structure section after compelting Chapter 4
+- Are research questions from chapter 1 answered? -> if not, reframing them?
 - Adding last execution to each Notebook
 - Typos and spelling error []
 - Capitalizing major nouns + headers
@@ -9,7 +11,7 @@
 - Notebook 02, 8.2: Not all possible combinations were tested -> explain why!
 - Notebook 02: Checkpoint directories + directories in general are not defined in the beginning -> change that?
 - Renaming variables?
-- Check whether certai functions/functionalities can be modularized (outsourced to the modules)
+- Check whether certain functions/functionalities can be modularized (outsourced to the modules)
 - Adding comments to code
 - Check files in src for coding "style" -> too structured at the moment
 - Multiple citations in alphabetical order []

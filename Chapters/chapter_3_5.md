@@ -6,7 +6,7 @@ The modeling sample consists of spatially arranged grid cells. Neighboring cells
 
 The first validation level was a contiguous spatial test region. This region was kept separate from preprocessing decisions, model-family comparison, hyperparameter tuning, targeted refinement, and final configuration selection. It was used only once, after the final model configuration had already been selected.
 
-Several possible held-out regions were inspected before the final test region was chosen. The decision considered the region's position, size, number of positive cells, number of background-candidate cells, and the remaining development data. The final held-out region was placed along the southern part of the modeled area. It contains 4,900 cells, including 131 positive cells and 4,769 background-candidate cells. On the other side, the remaining development region contains 28,636 cells, including 650 positive cells. The final spatial split into development region and held-out southern test region is illustrated in Figure 2.
+Several possible held-out regions were inspected before the final test region was chosen. The decision considered the region's position, size, number of positive cells, number of background-candidate cells, and the remaining development data. The final held-out region was placed along the southern part of the modeled area. It contains 4,900 cells, including 131 positive cells and 4,769 background-candidate cells. In contrast, the remaining development region contains 28,636 cells, including 650 positive cells. The final spatial split into development region and held-out southern test region is illustrated in Figure 2.
 
 <Figure 2: final_held_out_spatial_test_region.svg>
 
