@@ -1,0 +1,15 @@
+## 4.2 Model comparison and selected workflow
+
+The model-comparison process resulted in a Random Forest workflow as the final selected model. Table 3 summarizes the selected configuration and its development-region spatial cross-validation performance.
+
+<Table 3: table_03_selected_model_and_spatial_cv_summary.md>
+
+The selected configuration was `random_forest_06` from the initial search stage. It used 400 trees, a maximum tree depth of 24, a minimum leaf size of five, square-root predictor sampling at each split, and balanced class weights within bootstrap samples. Its mean spatial-cross-validation Average Precision was 0.1216, and its mean spatial-cross-validation ROC-AUC was 0.8498.
+
+The strict highest Average Precision was achieved by another Random Forest configuration, `random_forest_17`. This configuration used the same number of trees, minimum leaf size, predictor-sampling rule, and class-weight setting, but it left tree depth unrestricted. Its mean Average Precision was only 0.0004 higher than the selected configuration. This difference was below the predefined practical-tie tolerance of 0.001 Average Precision.
+
+For this reason, the depth-limited Random Forest was selected instead of the strict numerical winner. This is an important result because the selection was not based only on the largest value in the ranking table. The difference between the two leading configurations was very small compared with the fold-to-fold variation in spatial cross-validation. Selecting the depth-limited configuration therefore avoids treating a very small numerical difference as stronger evidence than it is. It also keeps a clearer restriction on model complexity.
+
+The selected Random Forest performance shows that the workflow learned useful spatial and geological structure from the development region. The ROC-AUC value indicates that positive cells generally received higher scores than background-candidate cells across the spatial validation folds. The Average Precision value is more important for this thesis because positive cells are rare and the main interest lies in the upper part of the score ranking. The value is clearly above the no-skill Average Precision reference of 0.0227, by a factor of about 5.35, but it is not close to perfect. This is expected for a presence-background fossil-potential task, where background-candidate cells are not confirmed absences and where the fossil record is shaped by preservation, exposure, sampling, and database coverage.
+
+The result should therefore be interpreted cautiously. The selected model can distinguish recorded positive cells from background-candidate cells better than a no-skill model under the spatial validation design, but it does not prove that the final map identifies true fossil-bearing cells. It supports the use of the selected workflow for relative fossil-potential mapping, while the independent held-out evaluation in the next section provides the stronger test of transfer to a separate spatial region.

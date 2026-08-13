@@ -78,4 +78,6 @@ As mentioned in the previous section, the raw Macrostrat unit name, stratigraphi
 
 A compact overview of all columns in the initial modeling dataset is provided in Table 1. The complete column-level dictionary, including definitions and documentation references, is also recorded in Notebook 01.
 
+<Table 1>
+
 The initial modeling dataset is not yet the final training dataset. It is the grid-level dataset from which the modeling data are derived. The final predictor matrix, treatment of missing geological values, background strategy, preprocessing, and spatial validation design are defined in Notebook 02. This separation ensures that the processed dataset remains independent of later model-family and validation decisions.
