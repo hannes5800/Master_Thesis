@@ -1,0 +1,23 @@
+## 4.7 Robust high-potential background candidates
+
+The final result step identified robust high-potential background candidates. These are modeled cells with `target_label = 0` that rank highly in both the production surface and the diagnostic surface. They are therefore not selected only because the final production model assigns them a high score. Instead, they must also rank highly in the diagnostic surface. This makes the definition more defensible and connects directly to the production-diagnostic stability comparison in Section 4.6.
+
+The candidate counts are summarized in Table 8. For the robust top 10% definition, 2,322 cells occurred in the overlap between the production and diagnostic top 10% groups. Of these, 402 were already positive cells, leaving 1,920 robust background candidates. This corresponds to approximately 5.9% of all modeled background-candidate cells. For the stricter robust top 5% definition, 759 cells occurred in the overlap between the two top 5% groups. Of these, 201 were already positive cells, leaving 558 robust background candidates, or approximately 1.7% of all modeled background-candidate cells.
+
+<Table 8: table_08_robust_high_potential_background_candidate_summary.md>
+
+These candidate sets therefore represent a reduced group of high-ranking background cells. They are not simply the highest-scoring cells in the production map. A cell must be a background-candidate cell and must be ranked highly by both scoring approaches. This distinction is important because the production-diagnostic comparison showed that the broader high-potential pattern is more stable than the stricter top-ranked cell group.
+
+The robust candidates also have much higher scores and ranks than the overall modeled background-candidate set. Across all modeled background-candidate cells, the median production percentile and median diagnostic percentile are close to the middle of the ranked distribution. In contrast, the robust top 10% candidates have median production and diagnostic percentiles of 0.9457 and 0.9597. The robust top 5% candidates are even higher-ranked, with median production and diagnostic percentiles of 0.9715 and 0.9810. The minimum production and diagnostic percentiles are also above 0.90 for the robust top 10% set and above 0.95 for the robust top 5% set.
+
+The robust candidates are not only high-ranking, but also comparatively stable between the two surfaces. The median absolute percentile-rank difference is 0.0558 for all modeled background-candidate cells. It decreases to 0.0265 for robust top 10% candidates and to 0.0134 for robust top 5% candidates. This means that the robust sets focus on cells where production and diagnostic rankings agree more closely than they do for the background-candidate set as a whole.
+
+Figure 9 shows the spatial distribution of the robust high-potential background candidates. The map distinguishes the stricter robust top 5% subset from the remaining robust top 10% candidates. Retained positive cells are shown as spatial reference points, but they are not part of the candidate sets. The map therefore shows where the workflow identifies high-ranking background cells, not where it confirms new fossil localities.
+
+<Figure 9: robust_high_potential_background_candidates.svg>
+
+The nearest-positive-distance diagnostic further clarifies this interpretation. All modeled background-candidate cells have a median nearest-positive distance of 78.23 km. In contrast, the robust top 10% candidates have a median distance of 15.79 km, and the robust top 5% candidates have a median distance of 13.83 km. More than 71% of robust top 10% candidates and more than 80% of robust top 5% candidates lie within 25 km of a retained positive cell.
+
+This result shows that the robust candidates are strongly associated with the existing fossil-occurrence structure. This does not make them invalid, because the workflow is designed to identify cells that resemble known target-occurrence cells under the selected spatial and geological predictors. However, it limits their interpretation. The candidate map should be read as a data-driven prospectivity ranking around known fossil-bearing regions, not as independent evidence for entirely new fossil provinces.
+
+The robust candidates are therefore best interpreted as model-based priorities for further inspection. They identify background-candidate cells that are consistently high-ranking under both the final production surface and the diagnostic reference surface. They do not prove fossil presence, and they do not replace field validation, expert geological assessment, or more detailed local data.
