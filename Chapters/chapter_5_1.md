@@ -14,7 +14,7 @@ The workflow first transformed the study area into a regular 0.1° longitude-lat
 
 Macrostrat information was integrated through centroid queries for all grid cells. The resulting geological information was simplified into a compact set of predictor candidates, including unit age bounds, Mesozoic interval-overlap indicators, lithology class and type indicators, and a categorical interval-name predictor. This approach made it possible to connect fossil occurrence data and geological context at grid-cell level while keeping the workflow reproducible.
 
-At the same time, the integration remains a simplification. PBDB occurrence records are not systematic survey observations, and Macrostrat centroid queries do not capture all geological variation within each grid cell. The resulting dataset is therefore not a complete representation of fossil-bearing geology in the Western United States. It is a reproducible modeling dataset under a certain methodology with respect to spatial, taxonomic, temporal, and geological assumptions.
+At the same time, the integration remains a simplification. PBDB occurrence records are not systematic survey observations, and Macrostrat centroid queries do not capture all geological variation within each grid cell. The resulting dataset is therefore not a complete representation of fossil-bearing geology in the Western United States. It is a reproducible modeling dataset constructed under certain spatial, taxonomic, temporal, and geological assumptions.
 
 ### 5.1.2 Model performance under the presence-background design
 
@@ -44,9 +44,7 @@ This result indicates that the selected workflow relied on both spatial structur
 
 The importance of longitude and latitude is also important. It shows that the model did not rely only on geological variables. Instead, it also used broad spatial position. This can improve prediction because fossil occurrences, geological units, exposure conditions, sampling history, and database coverage are spatially structured. However, it limits direct geological interpretation. A fossil-potential score does not only rely on lithology or geological age when coordinate predictors are included.
 
-The permutation-importance values should therefore be interpreted as measures of predictive reliance in the held-out southern test region. They are not causal effects and should not be treated as universal measures of geological importance. Correlated predictors can substitute for each other, and the measured importance of a predictor depends on the fitted model, the held-out region, and the other predictors available to the model.
-
-The permutation-importance values show how much the model relies on each predictor in the held-out southern test region. They do not show causal effects or general geological importance because correlated predictors can partly replace each other and a predictor’s importance depends on the fitted model, the test region, as well as the other predictors available to the model.
+The permutation-importance values therefore show how much the model relied on each predictor in the held-out southern test region. They do not show causal effects or general geological importance, because correlated predictors can partly replace each other and a predictor's importance depends on the fitted model, the test region, and the other predictors available to the model.
 
 ### 5.1.5 Robust high-potential background candidates
 
