@@ -28,11 +28,11 @@ After the PBDB audit, the retained target records were assigned to the thesis gr
 
 All 4,560 retained target records were assigned to grid cells inside the study area. No retained target records were lost during grid assignment. The records were then aggregated from occurrence level to grid-cell level.
 
-The target label was defined at grid-cell level. A cell received `target_label = 1` if it contained at least one retained PBDB target occurrence. A cell received `target_label = 0` if it contained no retained target occurrence. This produced 783 positive grid cells and 36,017 background candidate cells.
+The target label was defined at grid-cell level. A cell received `target_label = 1` if it contained at least one retained PBDB target occurrence. A cell received `target_label = 0` if it contained no retained target occurrence. This produced 783 positive grid cells and 36,017 background-candidate cells.
 
-The value `target_label = 0` is not interpreted as a confirmed absence. It only means that no retained target occurrence was recorded in that grid cell in the PBDB snapshot used for this thesis. This distinction is important because the workflow uses a presence-background formulation rather than a true presence-absence formulation. The final modeling dataset therefore separates positive cells from background candidate cells, not from confirmed absence cells.
+The value `target_label = 0` is not interpreted as a confirmed absence. It only means that no retained target occurrence was recorded in that grid cell in the PBDB snapshot used for this thesis. This distinction is important because the workflow uses a presence-background formulation rather than a true presence-absence formulation. The final modeling dataset therefore separates positive cells from background-candidate cells, not from confirmed absence cells.
 
-The grid-label table also stores `has_target_record` and `n_target_occurrences`. These columns are useful for checks and reporting. However, they are target-derived columns and are not valid geological predictors. They must therefore be separated from the features that will be used as predictors during modeling. This avoids target leakage in Notebook 02.
+The grid-label table also stores `has_target_record` and `n_target_occurrences`. These columns are useful for checks and reporting. However, they are target-derived columns and are not valid geological predictors. They must therefore be separated from the features that are used as predictors during modeling. This avoids target leakage in Notebook 02.
 
 The grid-level target-label table was saved as `data/interim/grid_target_labels.parquet`.
 
@@ -68,7 +68,7 @@ The complete grid-level Macrostrat feature table was saved as `data/interim/macr
 
 The final construction step in Notebook 01 combined the grid-level PBDB target-label table with the Macrostrat features selected in Section 3.3.3. The merge was performed by `cell_id`, and both input tables contained one row per thesis grid cell. No further Macrostrat feature selection was performed during the merge.
 
-The resulting initial modeling dataset was saved as `data/processed/modeling_dataset_initial.parquet`. It contains 36,800 rows and 38 columns, so all grid cells in the study area are retained. The dataset contains 783 positive cells and 36,017 background candidate cells. 33,536 cells contain a Macrostrat record and 3,264 cells have no Macrostrat record.
+The resulting initial modeling dataset was saved as `data/processed/modeling_dataset_initial.parquet`. It contains 36,800 rows and 38 columns, so all grid cells in the study area are retained. The dataset contains 783 positive cells and 36,017 background-candidate cells. 33,536 cells contain a Macrostrat record and 3,264 cells have no Macrostrat record.
 
 The retained columns are grouped according to their role. `cell_id` is the unique grid-cell identifier. Eight grid metadata columns describe the grid position, geographic bounds, and centroid coordinates. The response and target-derived fields are `target_label`, `has_target_record`, and `n_target_occurrences`. The latter two are retained for validation and reporting but are not used as predictors because they are derived directly from the target occurrences.
 

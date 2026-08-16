@@ -1,6 +1,6 @@
 ## 5.5 Practical implications and future work
 
-The main value of this workflow is its ability to use public fossil and geological data for a reproducible fossil potential ranking. The final map does not replace fieldwork or expert geological assessment, but it can help identify areas that may deserve closer inspection. This is useful because fossil localities are unevenly distributed, and known records alone do not show which unsampled or under-recorded areas may be similar to known occurrence cells.
+The main value of this workflow is its ability to use public fossil and geological data for a reproducible fossil-potential ranking. The final map does not replace fieldwork or expert geological assessment, but it can help identify areas that may deserve closer inspection. This is useful because fossil localities are unevenly distributed, and known records alone do not show which unsampled or under-recorded areas may be similar to known occurrence cells.
 
 The robust high-potential background candidates are the clearest practical output of the thesis. These cells do not contain retained PBDB target records, but they rank highly in both the production surface and the diagnostic surface. They can therefore be treated as model-based priorities for further inspection. However, they should not be presented as newly discovered fossil localities. Their value is that they narrow down the set of background-candidate cells to a smaller group that is high-ranked under the defined methodology.
 

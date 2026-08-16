@@ -27,7 +27,7 @@ Therefore, the model output must be interpreted carefully. A high predicted scor
 ## 1.3 Research aim and objectives
 
 The aim of this thesis is to develop and evaluate a reproducible spatial machine-learning workflow for mapping relative non-avian dinosaur fossil potential in the Western United States using public paleontological and geological data.
-This aim is operationalized through a sequence of methodological objectives. First, Mesozoic non-avian dinosaur occurrence records are acquired from PBDB and audited with respect to taxonomic and data-quality issues. Second, these records are transformed into a grid-based presence-background dataset for the Western United States. Third, geological predictor variables are derived from Macrostrat, and possible sampling-context variables are considered where they can be defined without target leakage. Fourth, selected machine-learning models are compared under a spatially aware validation design. Fifth, the resulting model outputs are used to produce a relative dinosaur fossil-potential map. Finally, the results are interpreted in light of fossil-record incompleteness, sampling bias, background selection, spatial validation limitations, and the use of public database sources.
+This aim is operationalized through a sequence of methodological objectives. First, Mesozoic non-avian dinosaur occurrence records are acquired from PBDB and audited with respect to taxonomic and data-quality issues. Second, these records are transformed into a grid-based presence-background dataset for the Western United States. Third, geological predictor variables are derived from Macrostrat, and spatial predictors are derived from the grid-cell coordinates, while target-derived fields are excluded to avoid leakage. Fourth, selected machine-learning models are compared under a spatially aware validation design. Fifth, the resulting model outputs are used to produce a relative dinosaur fossil-potential map. Finally, the results are interpreted in light of fossil-record incompleteness, sampling bias, background selection, spatial validation limitations, and the use of public database sources.
 
 ## 1.4 Research questions
 
@@ -35,7 +35,7 @@ The thesis is guided by the following research questions:
 
 Research Question 1: How can PBDB occurrence records and Macrostrat geological data be integrated into a reproducible grid-based presence-background dataset for non-avian dinosaur fossil-potential modeling?
 
-Research Question 2: How well can selected spatial machine-learning models distinguish grid cells with recorded non-avian dinosaur occurrences from selected background cells under the chosen presence-background design?
+Research Question 2: How well can selected spatial machine-learning models distinguish grid cells with recorded non-avian dinosaur occurrences from background-candidate cells under the chosen presence-background design?
 
 Research Question 3: How should model performance under spatially aware validation be interpreted in relation to the intended use and limitations of the fossil-potential map?
 
@@ -69,7 +69,7 @@ Next, chapter 2 provides the background and related work. It first introduces th
 
 After providing this foundation, chapter 3 describes the data and methodology. It presents the study area, data sources, data acquisition, occurrence filtering, grid construction, geological feature engineering, background selection, candidate machine-learning models, validation design, and evaluation metrics. This chapter also explains how reproducibility is maintained through fixed data snapshots, documented query parameters, and a structured coding workflow.
 
-Chapter 4 presents the results. It describes the final dataset, explores the spatial and geological distribution of positive and background cells, compares the candidate models, evaluates model performance under the selected validation design, and presents the final relative fossil-potential map.
+Chapter 4 presents the results. It summarizes the final modeling and evaluation basis, compares the candidate models, evaluates the selected workflow in the held-out test region, reports held-out predictor contributions, presents the final relative fossil-potential surface, and describes the production-diagnostic stability comparison and robust high-potential background candidates.
 
 The results in relation to the research questions and previous work are discussed in chapter 5. It focuses on the interpretation of the fossil-potential map, the role of selected predictors where appropriate, the limitations of PBDB and Macrostrat data, the implications of presence-background modeling, and the limits of spatial validation.
 

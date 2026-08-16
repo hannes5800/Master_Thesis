@@ -2,7 +2,7 @@
 
 Permutation importance was used to examine which original predictors contributed most strongly to the selected workflow's Average Precision in the held-out southern test region. The results are summarized in Table 5 and shown for all predictors in Figure 5.
 
-<Table 5: table_05_top_held_out_permutation_importance_predictors.md>
+<Table 5: table_05_held_out_permutation_importance_predictors.md>
 <Figure 5: permutation_importance_test_region.svg>
 
 The strongest permutation-importance values were found for longitude, Macrostrat top age, and the categorical Macrostrat interval-name predictor. Permuting `centroid_lng` reduced held-out Average Precision by 0.0454 on average. The corresponding decreases were 0.0448 for `macrostrat_t_age` and 0.0392 for `macrostrat_best_int_name`. These three predictors therefore formed the clearest leading group in the held-out importance analysis. The next highest values were found for `type_organic`, with a mean decrease of 0.0242, and `centroid_lat`, with a mean decrease of 0.0225.

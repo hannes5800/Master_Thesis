@@ -27,7 +27,7 @@ Therefore, the model output must be interpreted carefully. A high predicted scor
 ## 1.3 Research aim and objectives
 
 The aim of this thesis is to develop and evaluate a reproducible spatial machine-learning workflow for mapping relative non-avian dinosaur fossil potential in the Western United States using public paleontological and geological data.
-This aim is operationalized through a sequence of methodological objectives. First, Mesozoic non-avian dinosaur occurrence records are acquired from PBDB and audited with respect to taxonomic and data-quality issues. Second, these records are transformed into a grid-based presence-background dataset for the Western United States. Third, geological predictor variables are derived from Macrostrat, and possible sampling-context variables are considered where they can be defined without target leakage. Fourth, selected machine-learning models are compared under a spatially aware validation design. Fifth, the resulting model outputs are used to produce a relative dinosaur fossil-potential map. Finally, the results are interpreted in light of fossil-record incompleteness, sampling bias, background selection, spatial validation limitations, and the use of public database sources.
+This aim is operationalized through a sequence of methodological objectives. First, Mesozoic non-avian dinosaur occurrence records are acquired from PBDB and audited with respect to taxonomic and data-quality issues. Second, these records are transformed into a grid-based presence-background dataset for the Western United States. Third, geological predictor variables are derived from Macrostrat, and spatial predictors are derived from the grid-cell coordinates, while target-derived fields are excluded to avoid leakage. Fourth, selected machine-learning models are compared under a spatially aware validation design. Fifth, the resulting model outputs are used to produce a relative dinosaur fossil-potential map. Finally, the results are interpreted in light of fossil-record incompleteness, sampling bias, background selection, spatial validation limitations, and the use of public database sources.
 
 ## 1.4 Research questions
 
@@ -35,7 +35,7 @@ The thesis is guided by the following research questions:
 
 Research Question 1: How can PBDB occurrence records and Macrostrat geological data be integrated into a reproducible grid-based presence-background dataset for non-avian dinosaur fossil-potential modeling?
 
-Research Question 2: How well can selected spatial machine-learning models distinguish grid cells with recorded non-avian dinosaur occurrences from selected background cells under the chosen presence-background design?
+Research Question 2: How well can selected spatial machine-learning models distinguish grid cells with recorded non-avian dinosaur occurrences from background-candidate cells under the chosen presence-background design?
 
 Research Question 3: How should model performance under spatially aware validation be interpreted in relation to the intended use and limitations of the fossil-potential map?
 
@@ -69,7 +69,7 @@ Next, chapter 2 provides the background and related work. It first introduces th
 
 After providing this foundation, chapter 3 describes the data and methodology. It presents the study area, data sources, data acquisition, occurrence filtering, grid construction, geological feature engineering, background selection, candidate machine-learning models, validation design, and evaluation metrics. This chapter also explains how reproducibility is maintained through fixed data snapshots, documented query parameters, and a structured coding workflow.
 
-Chapter 4 presents the results. It describes the final dataset, explores the spatial and geological distribution of positive and background cells, compares the candidate models, evaluates model performance under the selected validation design, and presents the final relative fossil-potential map.
+Chapter 4 presents the results. It summarizes the final modeling and evaluation basis, compares the candidate models, evaluates the selected workflow in the held-out test region, reports held-out predictor contributions, presents the final relative fossil-potential surface, and describes the production-diagnostic stability comparison and robust high-potential background candidates.
 
 The results in relation to the research questions and previous work are discussed in chapter 5. It focuses on the interpretation of the fossil-potential map, the role of selected predictors where appropriate, the limitations of PBDB and Macrostrat data, the implications of presence-background modeling, and the limits of spatial validation.
 
@@ -213,7 +213,7 @@ Barbet-Massin et al. (2012) further show that the number and selection method of
 
 In fossil-potential modeling, the background problem has an additional geological dimension. A completely random background sample from all non-positive grid cells may include many cells that are outside plausible Mesozoic dinosaur-bearing geological contexts. Such cells may be easy for the model to distinguish from positive cells, but this could overstate model performance and produce a less meaningful fossil-potential map. A geologically constrained background, by contrast, compares known occurrence cells against cells that are more plausible from a fossil-preservation perspective. This may create a more difficult but more relevant modeling task.
 
-At the same time, a geologically constrained background is not automatically correct. The exact definition of geological plausibility must be justified and must not exclude areas only because they are currently unrecorded. The final background strategy in this thesis is therefore treated as an implementation decision that depends on data auditing and exploratory analysis. Chapter 3 will define the selected background strategy explicitly and explain how it affects model interpretation.
+At the same time, a geologically constrained background is not automatically correct. The exact definition of geological plausibility must be justified and must not exclude areas only because they are currently unrecorded. The final background strategy in this thesis is therefore treated as an implementation decision that depends on data auditing and exploratory analysis. Chapter 3 defines the selected background strategy explicitly and explains how it affects model interpretation.
 
 ### 2.3.3 Sampling bias and target-group background
 
@@ -237,7 +237,7 @@ Block cross-validation is one strategy for addressing this issue. Instead of ass
 
 Valavi et al. (2019) provide a practical framework for generating spatially or environmentally separated folds for species distribution modeling. Their blockCV package supports spatial blocking, spatial buffering, and environmental blocking, and is designed to help evaluate models when spatial autocorrelation or environmental structure is present (Valavi et al. 2019: 226-229). Although this thesis is implemented in Python rather than R, the methodological ideas are still relevant: validation folds should reflect the spatial structure of the modeling problem and the intended use of the model.
 
-In this thesis, spatial validation is necessary because the final map will be applied spatially across the Western United States. The model should not only perform well when nearby or highly similar cells are randomly split between training and test data. It should also be evaluated in a way that shows how well it can generalize across space. The exact spatial test region and cross-validation fold design remain implementation decisions and are therefore defined in Chapter 3.
+In this thesis, spatial validation is necessary because the final map is applied spatially across the Western United States. The model should not only perform well when nearby or highly similar cells are randomly split between training and test data. It should also be evaluated in a way that shows how well it can generalize across space. The exact spatial test region and cross-validation fold design remain implementation decisions and are therefore defined in Chapter 3.
 
 ### 2.3.5 Limits of spatial validation and map accuracy interpretation
 
@@ -287,7 +287,7 @@ Third, sampling bias must be considered throughout the workflow. Dinosaur occurr
 
 Fourth, spatial validation is necessary because random splitting can produce overly optimistic results when nearby cells are similar. However, spatial validation does not equal independent map accuracy assessment. The final map remains a relative fossil-potential map, not a field-validated fossil occurrence map.
 
-Fifth, model evaluation should focus on metrics that match the data structure and research goal. Average Precision or another PR-based metric is therefore planned as the primary evaluation metric because positive occurrence cells are expected to be rare. ROC-AUC is useful as a secondary metric, but accuracy is not used as a main metric.
+Fifth, model evaluation should focus on metrics that match the data structure and research goal. Average Precision is therefore used as the primary evaluation metric because positive occurrence cells are expected to be rare. ROC-AUC is useful as a secondary metric, but accuracy is not used as a main metric.
 
 Together, these methodological choices provide the bridge from the literature review to the practical workflow in Chapter 3. The next chapter describes how the study area, data sources, grid construction, occurrence filtering, feature engineering, background selection, model comparison, and validation design are implemented in this thesis.
 
@@ -323,7 +323,7 @@ Because the grid is defined in degrees, all cells have the same angular size but
 
 The grid boundary rule was defined so that the study-area boundary is included. Points on internal grid boundaries are assigned consistently to the cell to the east or north, while points exactly on the maximum longitude or latitude boundary are assigned to the final column or final row. This rule makes the point-to-cell assignment reproducible and avoids ambiguous cell assignments for occurrence records located on grid boundaries. 
 
-The grid cells form the basis for the later presence-background dataset. A cell can be labelled as positive if it contains at least one retained target PBDB occurrence after the audit procedure, which is described in Sections 3.3.1 and 3.3.2. Cells without retained target records are background candidate cells, not confirmed absences. This distinction is central to the modeling design and is discussed further in Section 3.3.2.
+The grid cells form the basis for the later presence-background dataset. A cell can be labelled as positive if it contains at least one retained target PBDB occurrence after the audit procedure, which is described in Sections 3.3.1 and 3.3.2. Cells without retained target records are background-candidate cells, not confirmed absences. This distinction is central to the modeling design and is discussed further in Section 3.3.2.
 
 ## 3.2 Data sources
 
@@ -335,7 +335,7 @@ Using public data sources supports reproducibility. However, both databases are 
 
 The Paleobiology Database is an online public resource for paleontological data. It provides collection-based fossil occurrence data, taxonomic information, geological and geographic information, and bibliographic references. The database is organized as a relational database, and its data are entered and curated by a broad paleontological research community (Uhen et al. 2026: 1-4).
 
-PBDB is suitable for this thesis because the target variable is based on recorded fossil occurrences. The thesis does not use PBDB to make claims about true absences. Instead, PBDB is used to identify grid cells that contain at least one retained target occurrence. Cells without retained target records are later treated as background candidate cells, not as confirmed absence cells. This distinction is important because PBDB records reflect documented fossil occurrences and collection history, not a complete survey of all places where fossils could or could not occur.
+PBDB is suitable for this thesis because the target variable is based on recorded fossil occurrences. The thesis does not use PBDB to make claims about true absences. Instead, PBDB is used to identify grid cells that contain at least one retained target occurrence. Cells without retained target records are later treated as background-candidate cells, not as confirmed absence cells. This distinction is important because PBDB records reflect documented fossil occurrences and collection history, not a complete survey of all places where fossils could or could not occur.
 
 The PBDB data were queried through the PBDB API. The API allows users to request data through URL-based requests with parameters for taxonomy, time, space, and output fields. It can return data in machine-readable formats such as JSON, which makes it suitable for reproducible data acquisition in Python workflows (Peters and McClennen 2016: 3-5; Uhen et al. 2026: 8). In this thesis, the occurrence endpoint was used to download records for the target taxonomic and spatial scope.
 
@@ -391,11 +391,11 @@ After the PBDB audit, the retained target records were assigned to the thesis gr
 
 All 4,560 retained target records were assigned to grid cells inside the study area. No retained target records were lost during grid assignment. The records were then aggregated from occurrence level to grid-cell level.
 
-The target label was defined at grid-cell level. A cell received `target_label = 1` if it contained at least one retained PBDB target occurrence. A cell received `target_label = 0` if it contained no retained target occurrence. This produced 783 positive grid cells and 36,017 background candidate cells.
+The target label was defined at grid-cell level. A cell received `target_label = 1` if it contained at least one retained PBDB target occurrence. A cell received `target_label = 0` if it contained no retained target occurrence. This produced 783 positive grid cells and 36,017 background-candidate cells.
 
-The value `target_label = 0` is not interpreted as a confirmed absence. It only means that no retained target occurrence was recorded in that grid cell in the PBDB snapshot used for this thesis. This distinction is important because the workflow uses a presence-background formulation rather than a true presence-absence formulation. The final modeling dataset therefore separates positive cells from background candidate cells, not from confirmed absence cells.
+The value `target_label = 0` is not interpreted as a confirmed absence. It only means that no retained target occurrence was recorded in that grid cell in the PBDB snapshot used for this thesis. This distinction is important because the workflow uses a presence-background formulation rather than a true presence-absence formulation. The final modeling dataset therefore separates positive cells from background-candidate cells, not from confirmed absence cells.
 
-The grid-label table also stores `has_target_record` and `n_target_occurrences`. These columns are useful for checks and reporting. However, they are target-derived columns and are not valid geological predictors. They must therefore be separated from the features that will be used as predictors during modeling. This avoids target leakage in Notebook 02.
+The grid-label table also stores `has_target_record` and `n_target_occurrences`. These columns are useful for checks and reporting. However, they are target-derived columns and are not valid geological predictors. They must therefore be separated from the features that are used as predictors during modeling. This avoids target leakage in Notebook 02.
 
 The grid-level target-label table was saved as `data/interim/grid_target_labels.parquet`.
 
@@ -431,7 +431,7 @@ The complete grid-level Macrostrat feature table was saved as `data/interim/macr
 
 The final construction step in Notebook 01 combined the grid-level PBDB target-label table with the Macrostrat features selected in Section 3.3.3. The merge was performed by `cell_id`, and both input tables contained one row per thesis grid cell. No further Macrostrat feature selection was performed during the merge.
 
-The resulting initial modeling dataset was saved as `data/processed/modeling_dataset_initial.parquet`. It contains 36,800 rows and 38 columns, so all grid cells in the study area are retained. The dataset contains 783 positive cells and 36,017 background candidate cells. 33,536 cells contain a Macrostrat record and 3,264 cells have no Macrostrat record.
+The resulting initial modeling dataset was saved as `data/processed/modeling_dataset_initial.parquet`. It contains 36,800 rows and 38 columns, so all grid cells in the study area are retained. The dataset contains 783 positive cells and 36,017 background-candidate cells. 33,536 cells contain a Macrostrat record and 3,264 cells have no Macrostrat record.
 
 The retained columns are grouped according to their role. `cell_id` is the unique grid-cell identifier. Eight grid metadata columns describe the grid position, geographic bounds, and centroid coordinates. The response and target-derived fields are `target_label`, `has_target_record`, and `n_target_occurrences`. The latter two are retained for validation and reporting but are not used as predictors because they are derived directly from the target occurrences.
 
@@ -657,7 +657,7 @@ The result therefore supports the selected workflow, but it should still be inte
 
 Permutation importance was used to examine which original predictors contributed most strongly to the selected workflow's Average Precision in the held-out southern test region. The results are summarized in Table 5 and shown for all predictors in Figure 5.
 
-<Table 5: table_05_top_held_out_permutation_importance_predictors.md>
+<Table 5: table_05_held_out_permutation_importance_predictors.md>
 <Figure 5: permutation_importance_test_region.svg>
 
 The strongest permutation-importance values were found for longitude, Macrostrat top age, and the categorical Macrostrat interval-name predictor. Permuting `centroid_lng` reduced held-out Average Precision by 0.0454 on average. The corresponding decreases were 0.0448 for `macrostrat_t_age` and 0.0392 for `macrostrat_best_int_name`. These three predictors therefore formed the clearest leading group in the held-out importance analysis. The next highest values were found for `type_organic`, with a mean decrease of 0.0242, and `centroid_lat`, with a mean decrease of 0.0225.
@@ -857,7 +857,7 @@ Finally, the thesis does not include field validation. This is one of the most i
 
 ## 5.5 Practical implications and future work
 
-The main value of this workflow is its ability to use public fossil and geological data for a reproducible fossil potential ranking. The final map does not replace fieldwork or expert geological assessment, but it can help identify areas that may deserve closer inspection. This is useful because fossil localities are unevenly distributed, and known records alone do not show which unsampled or under-recorded areas may be similar to known occurrence cells.
+The main value of this workflow is its ability to use public fossil and geological data for a reproducible fossil-potential ranking. The final map does not replace fieldwork or expert geological assessment, but it can help identify areas that may deserve closer inspection. This is useful because fossil localities are unevenly distributed, and known records alone do not show which unsampled or under-recorded areas may be similar to known occurrence cells.
 
 The robust high-potential background candidates are the clearest practical output of the thesis. These cells do not contain retained PBDB target records, but they rank highly in both the production surface and the diagnostic surface. They can therefore be treated as model-based priorities for further inspection. However, they should not be presented as newly discovered fossil localities. Their value is that they narrow down the set of background-candidate cells to a smaller group that is high-ranked under the defined methodology.
 
@@ -889,7 +889,7 @@ The workflow does not replace paleontological expertise, geological field knowle
 
 ## 6.2 Main findings
 
-The first main finding is that PBDB and Macrostrat data can be integrated into a reproducible grid-based modeling dataset. The fixed 0.1° grid provided a common spatial unit for connecting occurrence records and geological information. The PBDB audit removed records outside the target scope, while the Macrostrat feature construction provided broad geological predictors such as age bounds, interval information, and lithology indicators. This created a consistent dataset for presence-background fossil potential modeling.
+The first main finding is that PBDB and Macrostrat data can be integrated into a reproducible grid-based modeling dataset. The fixed 0.1° grid provided a common spatial unit for connecting occurrence records and geological information. The PBDB audit removed records outside the target scope, while the Macrostrat feature construction provided broad geological predictors such as age bounds, interval information, and lithology indicators. This created a consistent dataset for presence-background fossil-potential modeling.
 
 The second main finding is that the selected Random Forest workflow performed better than the no-skill reference under the chosen validation design. In spatial cross-validation within the development region, the model reached a mean Average Precision clearly above the no-skill baseline. It also ranked recorded positive cells much higher than would be expected from a random ranking in the held-out southern test region. This suggests that the selected spatial and geological predictors contain useful information for distinguishing recorded occurrence cells from background-candidate cells.
 
@@ -899,7 +899,7 @@ The fourth main finding is that the model relied on both spatial and geological 
 
 The fifth main finding is that the final fossil-potential surface shows a clear spatial ranking across the evaluated grid cells. Higher scores occur mainly in structured bands and clusters, especially in parts of the interior and eastern study area. Cells without Macrostrat support were kept separate from low-scoring cells and did not receive fossil-potential scores. This distinction is important because not-modeled cells are not the same as low-potential cells. They are areas where the model did not produce a score.
 
-The production-diagnostic comparison showed that the broad ranking pattern of the final surface was stable, but not identical across scoring approaches. The production and diagnostic surfaces agreed strongly at the overall rank level, while the overlap among the top-5%-ranked cells was lower than for the top-10%-ranked cells. This means that the broader high-potential pattern is more reliable than the exact set of cells in the very highest-ranked group.
+The production-diagnostic comparison showed that the broad ranking pattern of the final surface was stable, but not identical across scoring approaches. The production and diagnostic surfaces agreed strongly at the overall rank level, while the overlap among the top-5%-ranked cells was lower than for the top-10%-ranked cells. This means that the broader high-potential pattern is more stable under this comparison than the exact set of cells in the very highest-ranked group.
 
 The final robust-candidate step identified background-candidate cells that ranked highly in both the production and diagnostic surfaces. Based on this methodology, these cells may be prioritized for further inspection. However, they should not be treated as confirmed fossil-bearing localities but as high-ranking cells under the selected workflow.
 

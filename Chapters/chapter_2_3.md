@@ -20,7 +20,7 @@ Barbet-Massin et al. (2012) further show that the number and selection method of
 
 In fossil-potential modeling, the background problem has an additional geological dimension. A completely random background sample from all non-positive grid cells may include many cells that are outside plausible Mesozoic dinosaur-bearing geological contexts. Such cells may be easy for the model to distinguish from positive cells, but this could overstate model performance and produce a less meaningful fossil-potential map. A geologically constrained background, by contrast, compares known occurrence cells against cells that are more plausible from a fossil-preservation perspective. This may create a more difficult but more relevant modeling task.
 
-At the same time, a geologically constrained background is not automatically correct. The exact definition of geological plausibility must be justified and must not exclude areas only because they are currently unrecorded. The final background strategy in this thesis is therefore treated as an implementation decision that depends on data auditing and exploratory analysis. Chapter 3 will define the selected background strategy explicitly and explain how it affects model interpretation.
+At the same time, a geologically constrained background is not automatically correct. The exact definition of geological plausibility must be justified and must not exclude areas only because they are currently unrecorded. The final background strategy in this thesis is therefore treated as an implementation decision that depends on data auditing and exploratory analysis. Chapter 3 defines the selected background strategy explicitly and explains how it affects model interpretation.
 
 ### 2.3.3 Sampling bias and target-group background
 
@@ -44,7 +44,7 @@ Block cross-validation is one strategy for addressing this issue. Instead of ass
 
 Valavi et al. (2019) provide a practical framework for generating spatially or environmentally separated folds for species distribution modeling. Their blockCV package supports spatial blocking, spatial buffering, and environmental blocking, and is designed to help evaluate models when spatial autocorrelation or environmental structure is present (Valavi et al. 2019: 226-229). Although this thesis is implemented in Python rather than R, the methodological ideas are still relevant: validation folds should reflect the spatial structure of the modeling problem and the intended use of the model.
 
-In this thesis, spatial validation is necessary because the final map will be applied spatially across the Western United States. The model should not only perform well when nearby or highly similar cells are randomly split between training and test data. It should also be evaluated in a way that shows how well it can generalize across space. The exact spatial test region and cross-validation fold design remain implementation decisions and are therefore defined in Chapter 3.
+In this thesis, spatial validation is necessary because the final map is applied spatially across the Western United States. The model should not only perform well when nearby or highly similar cells are randomly split between training and test data. It should also be evaluated in a way that shows how well it can generalize across space. The exact spatial test region and cross-validation fold design remain implementation decisions and are therefore defined in Chapter 3.
 
 ### 2.3.5 Limits of spatial validation and map accuracy interpretation
 
@@ -94,6 +94,6 @@ Third, sampling bias must be considered throughout the workflow. Dinosaur occurr
 
 Fourth, spatial validation is necessary because random splitting can produce overly optimistic results when nearby cells are similar. However, spatial validation does not equal independent map accuracy assessment. The final map remains a relative fossil-potential map, not a field-validated fossil occurrence map.
 
-Fifth, model evaluation should focus on metrics that match the data structure and research goal. Average Precision or another PR-based metric is therefore planned as the primary evaluation metric because positive occurrence cells are expected to be rare. ROC-AUC is useful as a secondary metric, but accuracy is not used as a main metric.
+Fifth, model evaluation should focus on metrics that match the data structure and research goal. Average Precision is therefore used as the primary evaluation metric because positive occurrence cells are expected to be rare. ROC-AUC is useful as a secondary metric, but accuracy is not used as a main metric.
 
 Together, these methodological choices provide the bridge from the literature review to the practical workflow in Chapter 3. The next chapter describes how the study area, data sources, grid construction, occurrence filtering, feature engineering, background selection, model comparison, and validation design are implemented in this thesis.
