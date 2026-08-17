@@ -18,7 +18,7 @@ At the same time, the integration remains a simplification. PBDB occurrence reco
 
 ### 5.1.2 Model performance under the presence-background design
 
-The second research question asked how well selected spatial machine-learning models can distinguish grid cells with recorded non-avian dinosaur occurrences from selected background cells under the chosen presence-background design. The model comparison showed that the selected Random Forest workflow performed better than the no-skill baseline under spatial cross-validation and in the held-out southern test region.
+The second research question asked how well selected spatial machine-learning models can distinguish grid cells with recorded non-avian dinosaur occurrences from background-candidate cells under the chosen presence-background design. The model comparison showed that the selected Random Forest workflow performed better than the no-skill baseline under spatial cross-validation and in the held-out southern test region.
 
 In the development region, the selected Random Forest achieved a mean spatial-cross-validation Average Precision of 0.1216 and a mean ROC-AUC of 0.8498. Its Average Precision was clearly above the no-skill reference, but it was not close to perfect. This result indicates that the model learned useful structure from the available spatial and geological predictors, while also showing that the task remained difficult.
 
