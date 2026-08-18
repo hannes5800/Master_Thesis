@@ -1,4 +1,5 @@
 # Checks to be done 
+- README.md
 - Updating Chapter 1 thesis structure section after compelting Chapter 4
 - Renaming Figures so they include numbers for the thesis text
 - Are research questions from chapter 1 answered? -> if not, reframing them?
