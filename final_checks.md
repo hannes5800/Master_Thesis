@@ -4,7 +4,7 @@
 - Are research questions from chapter 1 answered? -> if not, reframing them?
 - Adding last execution to each Notebook
 - Typos and spelling error []
-- Capitalizing major nouns + headers
+- Capitalizing major nouns + headers + family names
 - Notebook 02: interpretation for plots
 - Notebooks 02 + 03: Plot fonts same font as thesis (Arial)
 - "gap_from_xxx" -> make it intuitiv if it is negative or positiv
@@ -150,3 +150,15 @@ keeping tone consistent
 ```
 
 This should be done after the full-thesis audit, not before, because otherwise we may polish sentences that later need to be changed.
+
+1. Table and figure numbering/caption audit.
+2. Bibliography and citation audit.
+3. Front matter / appendix / reproducibility statement decisions.
+4. Final language pass.
+5. Final Word formatting and cross-reference check.
+6. Notebook cleanup/refactoring, only after the thesis text is stable.
+
+1. Abstract
+2. Preface with acknowledgments
+3. Optional list of abbreviations later
+4. Appendix/reproducibility statement after supervisor feedback

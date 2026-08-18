@@ -1,0 +1,9 @@
+# Preface
+
+This thesis was written as part of my master's degree in Data Science at Kiel University of Applied Sciences. It brings together my academic path and dinosaurs, which have fascinated me since childhood. Being able to approach this topic through spatial data, public fossil records, geological information, and machine-learning methods made the thesis both challenging and enjoyable at the same time. Writing this thesis was a long process, but it also gave me the opportunity to work on a topic that I am actually passionate about.
+
+Special thanks go to my supervisors, Prof. Dr. Stephan Doerfel and Prof. Dr. Tillmann Schwörer. I am grateful not only for their guidance throughout the thesis process, but also for their teaching during my master's degree. Their courses showed me how Computer Science and Mathematics can be taught in a practical, understandable, and motivating way. They also created an open and positive university atmosphere that made learning much more fun.
+
+I am also very grateful to my family for their continuous support during my studies. Their encouragement and understanding helped me a lot throughout the years. I can certainly say that I would not have reached this point without them, and I dedicate this thesis and my graduation to them.
+
+I would also like to thank Crypto Risk Metrics GmbH, where I worked as a working student while writing this thesis. Although my work there is not related to the topic of this thesis, the flexibility and support I received during my studies and during the thesis period were very helpful. I am especially grateful to the people there for creating such a positive environment and for giving me the opportunity to work in the field in which I plan to continue my career.

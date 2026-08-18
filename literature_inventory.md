@@ -55,7 +55,8 @@ It is not the final literature review or final reference list. The status fields
 
 | Source | Type | Priority | Availability / status | Likely thesis use | Next action |
 | --- | --- | ---: | --- | --- | --- |
-| PBDB User Guide Version 2.0 | Documentation / user guide | Core | Used in Notebook 01 and drafted Chapter 3 | PBDB query documentation, taxonomic filtering, `Dinosauria^Aves`, dynamic-database behavior, audit fields, and citation/retrieval-date requirements | Verify final guide version, URL, access date, and all cited page references |
+| Uhen et al. 2026 - PBDB User Guide Version 2.0 | Documentation / user guide | Core | Used in Notebook 01 and drafted Chapter 3 | PBDB query documentation, taxonomic filtering, `Dinosauria^Aves`, dynamic-database behavior, audit fields, and citation/retrieval-date requirements | Verify final guide version, URL, access date, and all cited page references |
+| Uhen et al. 2013 - From Card Catalogs to Computers: Databases in Vertebrate Paleontology | Documentation / user guide | Core | Used in Notebook 01 and drafted Chapter 3 | PBDB query documentation, taxonomic filtering, `Dinosauria^Aves`, dynamic-database behavior, audit fields, and citation/retrieval-date requirements | Verify final guide version, URL, access date, and all cited page references |
 | Peters & McClennen 2016 — PBDB API paper | Journal article / database paper | Core | Used in drafted Chapter 3 | Technical PBDB API citation; supports reproducible data acquisition and the PBDB data model | Verify final bibliographic metadata and cited page references |
 | Peters et al. 2018 — Macrostrat platform paper | Journal article / database paper | Core | Used in drafted Chapter 3 | Main Macrostrat data-source citation; geological data integration and spatial/geochronological rock data | Verify final bibliographic metadata and cited page references |
 | Official Macrostrat documentation | Online documentation | Core / Important | Used in Notebook 01 and drafted Chapter 3 | API endpoint behavior, geologic-unit fields, standardized lithology definitions, and interpretation of Macrostrat outputs | Record the exact official URLs and access dates in the final bibliography |
@@ -84,7 +85,7 @@ It is not the final literature review or final reference list. The status fields
 | Roberts et al. 2017 — cross-validation strategies for structured data | Journal article | Core | Available for Notebook 02 and later methodology writing | Main citation for spatial/block cross-validation and avoiding optimistic random cross-validation under spatial autocorrelation | Revisit before defining spatial blocks, folds, and the held-out region |
 | Valavi et al. 2019 — blockCV | Journal article / software paper | Important | Available for Notebook 02 | Practical spatial and environmental blocking reference, especially from species-distribution modelling | Revisit when translating the spatial-validation principle into an implementable split design |
 | Wadoux et al. 2021 — spatial CV caveat for map accuracy | Journal article | Important caveat / Supporting | Available for Notebook 02 and Results/Discussion | Balancing source: spatial CV assesses spatial generalization but does not provide independent final map-accuracy validation | Revisit when writing validation limitations and interpreting the final map |
-| Savrič et al. — area and volume computation of longitude-latitude grids | Technical / geospatial source | Supporting | Relevant limitation already reflected in the drafted spatial-framework text | Supports the limitation that longitude-latitude grid cells are not equal-area | Verify exact citation metadata and page reference if retained |
+|Kelly and Šavrič 2020 — area and volume computation of longitude-latitude grids | Technical / geospatial source | Supporting | Relevant limitation already reflected in the drafted spatial-framework text | Supports the limitation that longitude-latitude grid cells are not equal-area | Verify exact citation metadata and page reference if retained |
 | Buzzelli 2019 — Modifiable Areal Unit Problem | Article / review | Supporting / Optional | Available as an optional limitation source | Supports general caution that spatial aggregation units can affect results | Use only if MAUP is explicitly discussed in the final thesis |
 
 ---
@@ -190,7 +191,8 @@ This table is a working source-use overview, not the final bibliography. The fin
 | scikit-learn paper / library citation, if used | Software citation | Core for implementation | Software citation for the scikit-learn package | 3, References | Add the official citation and exact version once the modelling environment is frozen |
 | Python package documentation for geospatial/data libraries | Online / software documentation | Supporting | Exact implementation details for pandas, NumPy, GeoPandas, and related packages if cited | 3, Appendix | Cite only where needed; record exact package versions for reproducibility |
 | PBDB Occurrences List Endpoint Docs — `https://paleobiodb.org/data1.2/occs/list` | Online reference | Core for query and response parameters | Current PBDB occurrence-query parameters and response fields | 3, Appendix | Used during Notebook 01; record access date and exact query URL |
-| Macrostrat `get_map_outcrop` docs — `https://rmacrostrat.palaeoverse.org/reference/get_map_outcrop.html` | Online reference | Supporting / Important for field interpretation | Evidence that `liths` contains standardized lithology identifiers | 3.3.3, Appendix | Used in revised Notebook 01; cite as rmacrostrat documentation with access date |
+| Macrostrat `get_map_outcrop` docs - `https://rmacrostrat.palaeoverse.org/reference/get_map_outcrop.html` | Online reference | Supporting / Important for field interpretation | Evidence that `liths` contains standardized lithology identifiers | 3.3.3, Appendix | Used in revised Notebook 01; cite as rmacrostrat documentation with access date |
+| Website to use for Figure 1 - https://bounding.online/?minLat=%2233%22&maxLat=%2249%22&minLng=%22-125%22&maxLng=%22-102%22 | Online reference | Important, but only used to visualize the study area in Figure 1 | Visualization | 1.5 | Used in thesis, cite as online reference with access date |
 
 ---
 
@@ -205,9 +207,8 @@ This table is a working source-use overview, not the final bibliography. The fin
 | Atterholt et al. 2018 — Mirarce and Avisauridae | Journal article | Supporting / Important for audit | Used in drafted Chapter 3.3.1 | Supports Avisauridae and enantiornithine bird context | Verify final bibliographic metadata and cited pages |
 | Martin et al. 2012 — Brodavidae | Journal article | Supporting | Used in drafted Chapter 3.3.1 | Supports Brodavidae as a Late Cretaceous diving-bird family | Verify final bibliographic metadata and cited pages |
 
-# Audit term list defined in Notebook 01
+## Audit term list defined in Notebook 01
 
-```python
 avian_search_terms = [
     "Aves",
     "Avialae",
@@ -221,4 +222,3 @@ avian_search_terms = [
     "Ichthyornithes",
     "Brodavidae",
 ]
-```
