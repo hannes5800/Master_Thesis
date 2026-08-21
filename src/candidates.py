@@ -27,9 +27,9 @@ def get_top_cell_ids(
 def summarize_candidate_group(
     data: pd.DataFrame,
     group_name: str,
-    production_score_column: str,
+    final_score_column: str,
     diagnostic_score_column: str,
-    production_percentile_column: str,
+    final_percentile_column: str,
     diagnostic_percentile_column: str,
     absolute_percentile_difference_column: str,
 ) -> dict:
@@ -37,11 +37,11 @@ def summarize_candidate_group(
     return {
         "group": group_name,
         "cells": len(data),
-        "median_production_score": data[production_score_column].median(),
+        "median_final_score": data[final_score_column].median(),
         "median_diagnostic_score": data[diagnostic_score_column].median(),
-        "median_production_percentile": data[production_percentile_column].median(),
+        "median_final_percentile": data[final_percentile_column].median(),
         "median_diagnostic_percentile": data[diagnostic_percentile_column].median(),
-        "minimum_production_percentile": data[production_percentile_column].min(),
+        "minimum_final_percentile": data[final_percentile_column].min(),
         "minimum_diagnostic_percentile": data[diagnostic_percentile_column].min(),
         "median_absolute_percentile_difference": data[absolute_percentile_difference_column].median(),
         "mean_absolute_percentile_difference": data[absolute_percentile_difference_column].mean(),

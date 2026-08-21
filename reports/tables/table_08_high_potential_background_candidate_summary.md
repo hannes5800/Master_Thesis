@@ -9,29 +9,29 @@
 | Candidate counts | Robust top 5% overlap | Background-candidate cells retained | 558 |
 | Candidate counts | Robust top 5% overlap | Share of modeled background-candidate cells | 1.70% |
 | Score and rank summary | All modeled background-candidate cells | Cells | 32,755 |
-| Score and rank summary | All modeled background-candidate cells | Median production score | 0.069668 |
+| Score and rank summary | All modeled background-candidate cells | Median final score | 0.069668 |
 | Score and rank summary | All modeled background-candidate cells | Median diagnostic score | 0.078097 |
-| Score and rank summary | All modeled background-candidate cells | Median production percentile | 0.488356 |
+| Score and rank summary | All modeled background-candidate cells | Median final percentile | 0.488356 |
 | Score and rank summary | All modeled background-candidate cells | Median diagnostic percentile | 0.489325 |
-| Score and rank summary | All modeled background-candidate cells | Minimum production percentile | 0.000060 |
+| Score and rank summary | All modeled background-candidate cells | Minimum final percentile | 0.000060 |
 | Score and rank summary | All modeled background-candidate cells | Minimum diagnostic percentile | 0.000089 |
 | Score and rank summary | All modeled background-candidate cells | Median absolute percentile-rank difference | 0.055761 |
 | Score and rank summary | All modeled background-candidate cells | Mean absolute percentile-rank difference | 0.079394 |
 | Score and rank summary | Robust top 10% background candidates | Cells | 1,920 |
-| Score and rank summary | Robust top 10% background candidates | Median production score | 0.651210 |
+| Score and rank summary | Robust top 10% background candidates | Median final score | 0.651210 |
 | Score and rank summary | Robust top 10% background candidates | Median diagnostic score | 0.604983 |
-| Score and rank summary | Robust top 10% background candidates | Median production percentile | 0.945745 |
+| Score and rank summary | Robust top 10% background candidates | Median final percentile | 0.945745 |
 | Score and rank summary | Robust top 10% background candidates | Median diagnostic percentile | 0.959707 |
-| Score and rank summary | Robust top 10% background candidates | Minimum production percentile | 0.900048 |
+| Score and rank summary | Robust top 10% background candidates | Minimum final percentile | 0.900048 |
 | Score and rank summary | Robust top 10% background candidates | Minimum diagnostic percentile | 0.900107 |
 | Score and rank summary | Robust top 10% background candidates | Median absolute percentile-rank difference | 0.026524 |
 | Score and rank summary | Robust top 10% background candidates | Mean absolute percentile-rank difference | 0.029982 |
 | Score and rank summary | Robust top 5% background candidates | Cells | 558 |
-| Score and rank summary | Robust top 5% background candidates | Median production score | 0.748085 |
+| Score and rank summary | Robust top 5% background candidates | Median final score | 0.748085 |
 | Score and rank summary | Robust top 5% background candidates | Median diagnostic score | 0.678017 |
-| Score and rank summary | Robust top 5% background candidates | Median production percentile | 0.971523 |
+| Score and rank summary | Robust top 5% background candidates | Median final percentile | 0.971523 |
 | Score and rank summary | Robust top 5% background candidates | Median diagnostic percentile | 0.981020 |
-| Score and rank summary | Robust top 5% background candidates | Minimum production percentile | 0.950024 |
+| Score and rank summary | Robust top 5% background candidates | Minimum final percentile | 0.950024 |
 | Score and rank summary | Robust top 5% background candidates | Minimum diagnostic percentile | 0.950411 |
 | Score and rank summary | Robust top 5% background candidates | Median absolute percentile-rank difference | 0.013426 |
 | Score and rank summary | Robust top 5% background candidates | Mean absolute percentile-rank difference | 0.015586 |

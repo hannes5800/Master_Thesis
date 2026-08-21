@@ -23,6 +23,9 @@
 - CHapter 5.3: add citations/references?
 - Appendix -> if ALL images in text, still add them in appendix?
 - Final language check: simple wording, removing repetition, fixing grammar, making transitions smoother, keeping cautious claims, keeping tone consistent
+- All lists (figures, tables, abbreviations) complete?
+- Remove from all documents: production, diagnostic, surface, robust, modeling domain, primary, prediction, calibrated probabilities
+- fossil potential or fossil-potential -> other words with or without hyphen
 
 This should be done after the full-thesis audit, not before, because otherwise we may polish sentences that later need to be changed.
 
@@ -32,3 +35,13 @@ This should be done after the full-thesis audit, not before, because otherwise w
 4. Final language pass.
 5. Final Word formatting and cross-reference check.
 6. Notebook cleanup/refactoring, only after the thesis text is stable.
+---
+1. Assemble the full Word document.
+2. Insert figures and tables with captions.
+3. Add the abbreviation list.
+4. Add the reproducibility appendix.
+5. Build the final formatted reference list.
+6. Update TOC, list of figures, and list of tables.
+7. Do the notebook ValueError/refactoring cleanup.
+8. Re-run notebooks and confirm outputs did not change.
+9. Final language, formatting, and consistency pass.

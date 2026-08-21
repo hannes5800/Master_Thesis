@@ -22,15 +22,15 @@
 
 - Table 6: Production score distribution summary
   - Mentioned in: Section 4.5
-  - File: table_06_production_score_distribution_summary.md
+  - File: table_06_final_score_distribution_summary.md
 
 - Table 7: Production-diagnostic stability comparison
   - Mentioned in: Section 4.6
-  - File: table_07_production_diagnostic_stability_comparison.md
+  - File: table_07_final_diagnostic_stability_comparison.md
 
 - Table 8: Summary of robust high-potential background candidates
   - Mentioned in: Section 4.7
-  - File: table_08_robust_high_potential_background_candidate_summary.md
+  - File: table_08_high_potential_background_candidate_summary.md
 
 ## Figures
 
@@ -64,8 +64,8 @@
 
 - Figure 8: Production-diagnostic percentile-rank difference map
   - Mentioned in: Section 4.6
-  - File: production_vs_diagnostic_percentile_difference_map.svg
+  - File: final_vs_diagnostic_percentile_difference_map.svg
 
 - Figure 9: Spatial distribution of the robust high-potential background candidates
   - Mentioned in: Section 4.7
-  - File: robust_high_potential_background_candidates.svg
+  - File: high_potential_background_candidates.svg
