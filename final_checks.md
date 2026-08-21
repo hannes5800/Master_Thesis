@@ -17,7 +17,7 @@
 - Notebook 02: apply set_aspect to figures 
 - Notebook 03: "svg" set in the beginning 
 
-
+- Chapter 1.6, paragraph 2: "...documented query parameters..." -> is this done?
 - Chapter 3.1: cite a GIS/cartography source for geographic-coordinate grids not being equal-area []
 - Chapter 3.2.1: foot note for PBDB URL used (maybe also for MAcrostrat in 3.2.2)
 - CHapter 5.3: add citations/references?
