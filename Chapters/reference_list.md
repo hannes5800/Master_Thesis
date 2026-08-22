@@ -35,5 +35,5 @@ Wills et al. 2018
 Wisz and Guisan 2009
 Wu et al. 2025
 
-Figure 1: https://bounding.online/?minLat=%2233%22&maxLat=%2249%22&minLng=%22-125%22&maxLng=%22-102%22
+Figure 1 (Bounding Box Map): https://bounding.online/?minLat=%2233%22&maxLat=%2249%22&minLng=%22-125%22&maxLng=%22-102%22
 Python: The computational workflow was implemented in Python. The Python packages used by the scripts and notebooks are documented in the accompanying `requirements.txt` file in the project repository. Individual package documentation is only listed in the references where it is explicitly cited in the thesis text, captions, or appendix.
