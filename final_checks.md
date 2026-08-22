@@ -18,6 +18,8 @@
 - Notebook 03: "svg" set in the beginning 
 
 - Chapter 1.6, paragraph 2: "...documented query parameters..." -> is this done?
+- Chapter 2.1.4 -> remove last paragraph because sampling-related predictor are not used...?
+- Chapter 2.1.5 -> last paragraph includes content related to spatial performance -> remove/update that?
 - Chapter 3.1: cite a GIS/cartography source for geographic-coordinate grids not being equal-area []
 - Chapter 3.2.1: foot note for PBDB URL used (maybe also for MAcrostrat in 3.2.2)
 - CHapter 5.3: add citations/references?
@@ -26,6 +28,7 @@
 - All lists (figures, tables, abbreviations) complete?
 - Remove from all documents: production, diagnostic, surface, robust, modeling domain, primary, prediction, calibrated probabilities
 - fossil potential or fossil-potential -> other words with or without hyphen
+- "...no only..." always before the verb...?
 
 This should be done after the full-thesis audit, not before, because otherwise we may polish sentences that later need to be changed.
 
