@@ -18,6 +18,7 @@
 - Notebook 03: "svg" set in the beginning 
 
 - Chapter 1.6, paragraph 2: "...documented query parameters..." -> is this done?
+Chapter 2 in general: check whether some things should be explained in footbotes (MaxEnt modeling, climate-enevelope,...)
 - Chapter 2.1.4 -> remove last paragraph because sampling-related predictor are not used...?
 - Chapter 2.1.5 -> last paragraph includes content related to spatial performance -> remove/update that?
 - Chapter 3.1: cite a GIS/cartography source for geographic-coordinate grids not being equal-area []
