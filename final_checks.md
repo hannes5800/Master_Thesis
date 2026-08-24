@@ -22,6 +22,7 @@ Chapter 2 in general: check whether some things should be explained in footbotes
 - Chapter 2.1.4 -> remove last paragraph because sampling-related predictor are not used...?
 - Chapter 2.1.5 -> last paragraph includes content related to spatial performance -> remove/update that?
 - Chapter 3.1: cite a GIS/cartography source for geographic-coordinate grids not being equal-area []
+- Chapter 3.4.1: Including why no broader group background was used.
 - Chapter 3.2.1: foot note for PBDB URL used (maybe also for MAcrostrat in 3.2.2)
 - CHapter 5.3: add citations/references?
 - Appendix -> if ALL images in text, still add them in appendix?
