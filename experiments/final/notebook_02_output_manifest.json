@@ -1,6 +1,6 @@
 {
   "artifact_version": 1,
-  "created_at_utc": "2026-08-20T14:28:42.977408+00:00",
+  "created_at_utc": "2026-08-25T19:11:06.751895+00:00",
   "source_notebook": "notebooks/02_modeling_and_validation.ipynb",
   "workflow_status": "saved_after_independent_held_out_evaluation",
   "selected_configuration_id": "random_forest_06",
@@ -22,7 +22,7 @@
     {
       "output": "selected_model_pipeline_blueprint",
       "relative_path": "experiments/final/selected_model_pipeline_blueprint.joblib",
-      "description": "Unfitted frozen workflow used for fitting the main map and spatial cross-fitting in Notebook 03.",
+      "description": "Unfitted frozen workflow used for fitting the final fossil-potential map and spatial cross-fitting in Notebook 03.",
       "role": "required Notebook 03 input",
       "size_bytes": 1234
     },

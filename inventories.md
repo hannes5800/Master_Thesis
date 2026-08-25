@@ -20,15 +20,15 @@
   - Mentioned in: Section 4.4
   - File: table_05_held_out_permutation_importance_predictors.md
 
-- Table 6: Production score distribution summary
+- Table 6: Final score distribution summary
   - Mentioned in: Section 4.5
   - File: table_06_final_score_distribution_summary.md
 
-- Table 7: Production-diagnostic stability comparison
+- Table 7: Final-comparison stability overview
   - Mentioned in: Section 4.6
-  - File: table_07_final_diagnostic_stability_comparison.md
+  - File: table_07_final_vs_comparison_stability_overview.md
 
-- Table 8: Summary of robust high-potential background candidates
+- Table 8: Summary of high-potential background candidates
   - Mentioned in: Section 4.7
   - File: table_08_high_potential_background_candidate_summary.md
 
@@ -62,10 +62,10 @@
   - Mentioned in: Section 4.5
   - File: final_fossil_potential_map_with_occurrences.svg
 
-- Figure 8: Production-diagnostic percentile-rank difference map
+- Figure 8: Final-comparison percentile-rank difference map
   - Mentioned in: Section 4.6
-  - File: final_vs_diagnostic_percentile_difference_map.svg
+  - File: final_vs_comparison_percentile_difference_map.svg
 
-- Figure 9: Spatial distribution of the robust high-potential background candidates
+- Figure 9: Spatial distribution of the high-potential background candidates
   - Mentioned in: Section 4.7
   - File: high_potential_background_candidates.svg

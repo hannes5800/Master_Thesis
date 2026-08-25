@@ -1,21 +1,21 @@
 {
   "artifact_version": 1,
-  "created_utc": "2026-08-21T11:42:58.440717+00:00",
+  "created_utc": "2026-08-25T19:46:14.884526+00:00",
   "project_root_when_created": "C:\\Users\\Admin\\Documents\\Hannes_Baehr\\Github\\Master_Thesis",
   "model_file": "experiments\\final_mapping\\fitted_final_pipeline.joblib",
   "core_table_files": {
     "final_score_table": "experiments\\final_mapping\\final_score_table.parquet",
     "full_study_area_surface": "experiments\\final_mapping\\full_study_area_final_surface.parquet",
-    "diagnostic_score_table": "experiments\\final_mapping\\diagnostic_score_table.parquet",
-    "final_diagnostic_comparison_surface": "experiments\\final_mapping\\final_diagnostic_comparison_surface.parquet",
+    "comparison_score_table": "experiments\\final_mapping\\comparison_score_table.parquet",
+    "final_vs_comparison_surface": "experiments\\final_mapping\\final_vs_comparison_surface.parquet",
     "candidate_selection_table": "experiments\\final_mapping\\candidate_selection_table.parquet",
     "candidate_map_surface": "experiments\\final_mapping\\candidate_map_surface.parquet",
-    "robust_background_candidates": "experiments\\final_mapping\\robust_background_candidates.parquet"
+    "high_potential_background_candidates": "experiments\\final_mapping\\high_potential_background_candidates.parquet"
   },
   "figure_files": {
-    "primary_map_without_occurrences": "reports\\figures\\final_fossil_potential_map_without_occurrences.svg",
-    "primary_map_with_occurrences": "reports\\figures\\final_fossil_potential_map_with_occurrences.svg",
-    "final_diagnostic_percentile_difference_map": "reports\\figures\\final_vs_diagnostic_percentile_difference_map.svg",
+    "final_map_without_occurrences": "reports\\figures\\final_fossil_potential_map_without_occurrences.svg",
+    "final_map_with_occurrences": "reports\\figures\\final_fossil_potential_map_with_occurrences.svg",
+    "final_vs_comparison_percentile_difference_map": "reports\\figures\\final_vs_comparison_percentile_difference_map.svg",
     "high_potential_background_candidates_map": "reports\\figures\\high_potential_background_candidates.svg"
   },
   "metadata_file": "experiments\\final_mapping\\notebook_03_mapping_metadata.json",

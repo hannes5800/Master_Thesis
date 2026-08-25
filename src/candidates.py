@@ -28,9 +28,9 @@ def summarize_candidate_group(
     data: pd.DataFrame,
     group_name: str,
     final_score_column: str,
-    diagnostic_score_column: str,
+    comparison_score_column: str,
     final_percentile_column: str,
-    diagnostic_percentile_column: str,
+    comparison_percentile_column: str,
     absolute_percentile_difference_column: str,
 ) -> dict:
     """Summarize scores and ranks for one candidate group."""
@@ -38,11 +38,11 @@ def summarize_candidate_group(
         "group": group_name,
         "cells": len(data),
         "median_final_score": data[final_score_column].median(),
-        "median_diagnostic_score": data[diagnostic_score_column].median(),
+        "median_comparison_score": data[comparison_score_column].median(),
         "median_final_percentile": data[final_percentile_column].median(),
-        "median_diagnostic_percentile": data[diagnostic_percentile_column].median(),
+        "median_comparison_percentile": data[comparison_percentile_column].median(),
         "minimum_final_percentile": data[final_percentile_column].min(),
-        "minimum_diagnostic_percentile": data[diagnostic_percentile_column].min(),
+        "minimum_comparison_percentile": data[comparison_percentile_column].min(),
         "median_absolute_percentile_difference": data[absolute_percentile_difference_column].median(),
         "mean_absolute_percentile_difference": data[absolute_percentile_difference_column].mean(),
     }
