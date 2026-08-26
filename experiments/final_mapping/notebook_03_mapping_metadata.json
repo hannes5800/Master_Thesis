@@ -1,6 +1,6 @@
 {
   "artifact_version": 1,
-  "created_utc": "2026-08-25T19:46:14.869869+00:00",
+  "created_utc": "2026-08-26T11:03:27.905299+00:00",
   "notebook": "03_mapping_and_interpretation.ipynb",
   "random_seed": 42,
   "software": {
@@ -47,7 +47,7 @@
   "score_columns": {
     "final_score": "final_fossil_potential_score",
     "final_percentile": "final_fossil_potential_percentile",
-    "comparison_score": "compariosn_fossil_potential_score",
+    "comparison_score": "comparison_fossil_potential_score",
     "comparison_percentile": "comparison_fossil_potential_percentile",
     "final_minus_comparison_score": "final_minus_comparison_score",
     "final_minus_comparison_percentile": "final_minus_comparison_percentile"
@@ -72,7 +72,7 @@
     "sorting_rule": "High-potential candidates sorted by top-5 status, minimum surface percentile, and mean surface percentile"
   },
   "interpretation_cautions": [
-    "Scores are relative fossil-potential scores, not calibrated probabilities.",
+    "Scores are relative fossil potential scores, not absolute probabilities.",
     "Background candidate cells are not confirmed absences.",
     "Cells without Macrostrat support are not modeled and should not be interpreted as low-potential cells.",
     "High-potential background candidates are prospectivity targets, not confirmed fossil localities.",

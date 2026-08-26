@@ -28,6 +28,6 @@ The 0.1° resolution was chosen as a compromise between spatial detail and compu
 
 Because the grid is defined in geographic coordinates, all cells have the same angular dimensions but not the same physical area. The physical width of a longitude degree decreases with latitude as meridians converge toward the poles. As a result, all cells within one grid row have the same physical area, while cell area decreases toward the north. This limitation is considered when interpreting the results later in this thesis. 
 
-The grid boundary rule was defined so that the study-area boundary is included. Points on internal boundaries are consistently assigned to the cell to the east or north, while points on the maximum longitude or latitude boundary are assigned to the final column or row. This avoids unclear assignments for occurrences located exactly on grid boundaries.
+The grid boundary rule was defined so that the study area boundary is included. Points on internal boundaries are consistently assigned to the cell to the east or north, while points on the maximum longitude or latitude boundary are assigned to the final column or row. This avoids unclear assignments for occurrences located exactly on grid boundaries.
 
 The grid forms the basis of the later presence-background dataset. A cell is labeled as positive if it contains at least one retained target PBDB occurrence after the audit and grid assignment described in Sections 3.3.1 and 3.3.2. Cells without retained target records are background-candidate cells, not confirmed absences.

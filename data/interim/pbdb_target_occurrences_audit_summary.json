@@ -69,7 +69,7 @@
       {
         "check": "records_inside_study_bbox",
         "count": 5053,
-        "notes": "Records inside the inclusive study-area bbox."
+        "notes": "Records inside the inclusive study area bbox."
       },
       {
         "check": "records_outside_study_bbox",
@@ -94,7 +94,7 @@
         "audit_flag": "has_uncertain_modifier",
         "n_records": 568,
         "audit_role": "documentation",
-        "description": "Records with cf., aff., or question-mark uncertainty markers."
+        "description": "Records with cf., aff., or question mark uncertainty markers."
       },
       {
         "audit_flag": "has_informal_modifier",

@@ -10,10 +10,10 @@
 | Class weighting | balanced_subsample |
 | No-skill Average Precision reference | 0.0227 |
 | Selected AP multiple of no-skill reference | 5.35x |
-| Mean spatial-CV Average Precision | 0.1216 |
-| Spatial-CV Average Precision standard deviation | 0.0424 |
-| Mean spatial-CV ROC-AUC | 0.8498 |
-| Spatial-CV ROC-AUC standard deviation | 0.0306 |
+| Mean spatial CV Average Precision | 0.1216 |
+| Spatial CV Average Precision standard deviation | 0.0424 |
+| Mean spatial CV ROC-AUC | 0.8498 |
+| Spatial CV ROC-AUC standard deviation | 0.0306 |
 | Strict highest-AP configuration | random_forest_17 |
 | Average Precision gap to strict winner | 0.0004 |
 | Practical-tie tolerance | 0.0010 |

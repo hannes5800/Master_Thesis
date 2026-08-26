@@ -1,6 +1,6 @@
 {
   "notebook": "01_dataset_construction_and_eda.ipynb",
-  "created_at_utc": "2026-08-10T11:48:02.140836+00:00",
+  "created_at_utc": "2026-08-26T09:18:10.740905+00:00",
   "outputs": {
     "macrostrat_units_parsed": "data\\interim\\macrostrat_units_parsed.parquet",
     "macrostrat_grid_features": "data\\interim\\macrostrat_grid_features.parquet",
@@ -94,7 +94,7 @@
         "macrostrat_lith",
         "macrostrat_liths"
       ],
-      "reason": "The raw unit-name, stratigraphic-name, lithology-text, and lithology-ID-array fields remain in the intermediate Macrostrat table but are excluded from the processed modeling dataset."
+      "reason": "The raw unit-name, stratigraphic-name, lithology text, and lithology ID array fields remain in the intermediate Macrostrat table but are excluded from the processed modeling dataset."
     }
   },
   "macrostrat_feature_construction": {
@@ -148,7 +148,7 @@
       "first_unit_overlaps_jurassic",
       "first_unit_overlaps_triassic"
     ],
-    "lithology_selection": "Three class indicators and thirteen type indicators were retained. Individual lithology-ID or name indicators and group-level indicators were not retained.",
+    "lithology_selection": "Three class indicators and thirteen type indicators were retained. Individual lithology ID or name indicators and group-level indicators were not retained.",
     "non_exclusive_indicators": "Class and type indicators are not mutually exclusive because one first returned unit can contain several standardized lithology IDs."
   },
   "geologic_time_scale": {

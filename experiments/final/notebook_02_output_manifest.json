@@ -1,6 +1,6 @@
 {
   "artifact_version": 1,
-  "created_at_utc": "2026-08-25T19:11:06.751895+00:00",
+  "created_at_utc": "2026-08-26T09:19:38.292526+00:00",
   "source_notebook": "notebooks/02_modeling_and_validation.ipynb",
   "workflow_status": "saved_after_independent_held_out_evaluation",
   "selected_configuration_id": "random_forest_06",
@@ -8,7 +8,7 @@
     {
       "output": "final_modeling_sample",
       "relative_path": "data/processed/modeling_sample_final.parquet",
-      "description": "Complete eligible modeling sample with the official development/test partition and development-fold assignments.",
+      "description": "Complete eligible modeling sample with the official development/test partition and development fold assignments.",
       "role": "required Notebook 03 input",
       "size_bytes": 412058
     },
@@ -17,12 +17,12 @@
       "relative_path": "experiments/final/selected_model_specification.json",
       "description": "Human-readable specification of the frozen preprocessing, predictors, model parameters, validation design, and results.",
       "role": "required Notebook 03 input",
-      "size_bytes": 7569
+      "size_bytes": 7563
     },
     {
       "output": "selected_model_pipeline_blueprint",
       "relative_path": "experiments/final/selected_model_pipeline_blueprint.joblib",
-      "description": "Unfitted frozen workflow used for fitting the final fossil-potential map and spatial cross-fitting in Notebook 03.",
+      "description": "Unfitted frozen workflow used for fitting the final fossil potential map and spatial cross-fitting in Notebook 03.",
       "role": "required Notebook 03 input",
       "size_bytes": 1234
     },
@@ -50,7 +50,7 @@
     {
       "output": "selected_model_cv_fold_results",
       "relative_path": "experiments/final/selected_model_cv_fold_results.parquet",
-      "description": "Official five-fold spatial-validation results for the selected configuration.",
+      "description": "Official five-fold spatial validation results for the selected configuration.",
       "role": "Notebook 03 comparison reference",
       "size_bytes": 2486
     },
@@ -78,7 +78,7 @@
     {
       "output": "selected_model_spatial_evaluation_comparison",
       "relative_path": "experiments/final/selected_model_spatial_evaluation_comparison.parquet",
-      "description": "Comparison of the official development-fold and held-out regional evaluation results.",
+      "description": "Comparison of the official development fold and held-out regional evaluation results.",
       "role": "official evaluation result",
       "size_bytes": 7155
     }
