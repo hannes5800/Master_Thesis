@@ -38,7 +38,7 @@ Chapter 2 in general: check whether some things should be explained in footbotes
     - primary -> done
     - prediction
     - calibrated probabilities -> done
-    - fossil-xxx ->
+    - removing hyphen for fossil-xxx when it is not used as a adjective -> done
     - production-diagnostic comparison to map stability comparison
 - fossil potential or fossil-potential -> other words with or without hyphen
 - "...no only..." always before the verb...?

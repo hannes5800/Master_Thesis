@@ -50,7 +50,7 @@ These questions focus on relative fossil potential rather than true fossil prese
 
 The spatial scope of the thesis is limited to an area in the Western United States, shown in Figure 1. This region is useful because it combines scientific relevance, available data, manageable size, and clear interpretation. It includes several dinosaur-bearing regions with a comparatively rich public fossil record, including the Western Interior Basin and the Cedar Mountain Formation in Utah (Burk 2023: 4-5; Dean et al. 2025: 1973-1974). At the same time, focusing on the Western United States keeps the study area more manageable than a continental or global analysis.
 
-<Figure 1: Study area>
+<Figure 1: Full_study_area.png>
 
 The taxonomic scope is limited to Mesozoic non-avian dinosaurs. This follows a common distinction in dinosaur paleontology. Studies such as Upchurch and Chiarenza (2024) and Dean et al. (2025) explicitly focus on non-avian dinosaurs when discussing the traditional Mesozoic dinosaur fossil record. Oschmann (2026: 352–353) uses the same distinction and explains that birds are part of Dinosauria, while dinosaurs are often separated into avian and non-avian dinosaurs. Excluding Aves therefore keeps the target group aligned with the intended study object and prevents bird records from being treated as positive examples. In PBDB queries, this can be implemented with Dinosauria^Aves when selecting results by taxonomy (Uhen et al. 2026: 9).
 
@@ -451,7 +451,7 @@ As mentioned in the previous section, the raw Macrostrat unit name, stratigraphi
 
 A compact overview of all columns in the initial modeling dataset is provided in Table 1. The complete column-level dictionary, including definitions and documentation references, is also recorded in Notebook 01.
 
-<Table 1>
+<Table 1: table_01_initial_modeling_dataset_structure>
 
 The initial modeling dataset is not yet the final training dataset. It is the grid-level dataset from which the modeling data are derived. The final predictor matrix, treatment of missing geological values, background strategy, preprocessing, and spatial validation design are defined in Notebook 02. This separation ensures that the processed dataset remains independent of later model-family and validation decisions.
 
@@ -513,17 +513,17 @@ The modeling sample consists of spatially arranged grid cells. Neighboring cells
 
 The first validation level was a contiguous spatial test region. This region was kept separate from preprocessing decisions, model-family comparison, hyperparameter tuning, targeted refinement, and final configuration selection. It was used only once, after the final model configuration had already been selected.
 
-Several possible held-out regions were inspected before the final test region was chosen. The decision considered the region's position, size, number of positive cells, number of background-candidate cells, and the remaining development data. The final held-out region was placed along the southern part of the modeled area. It contains 4,900 cells, including 131 positive cells and 4,769 background-candidate cells. In contrast, the remaining development region contains 28,636 cells, including 650 positive cells. The final spatial split into development region and held-out southern test region is illustrated in Figure 2.
+Several possible held-out regions were inspected before the final test region was chosen. The decision considered the region's position, size, number of positive cells, number of background-candidate cells, and the remaining development data. The final held-out region was placed along the southern part of the modeled area. It contains 4,900 cells, including 131 positive cells and 4,769 background-candidate cells. In contrast, the remaining development region contains 28,636 cells, including 650 positive cells. The final spatial split into development region and held-out southern test region is illustrated in Figure 3.
 
-<Figure 2: final_held_out_spatial_test_region.svg>
+<Figure 3: final_held_out_spatial_test_region.svg>
 
 This design creates a stricter test than a random split because the test cells form a coherent spatial region. The held-out region is therefore used to examine whether the selected workflow can transfer to a part of the study area that was not used during model development. At the same time, it is still only one spatial test region. Its results should therefore be interpreted as performance in this specific held-out region, not as a complete guarantee of transferability to every possible part of the Western United States.
 
 ### 3.5.2 Spatial cross-validation within the development region
 
-The second validation level was spatial cross-validation within the development region. This level was used for model comparison, hyperparameter tuning, and targeted refinement. The development cells were grouped into square spatial blocks based on their grid row and column indices. All cells in the same block were kept together in the same validation fold. This prevents neighboring cells inside one block from being split between training and validation data. The logic of dividing the development region into blocks and assigning the blocks to the validation folds is shown in Figure 3.
+The second validation level was spatial cross-validation within the development region. This level was used for model comparison, hyperparameter tuning, and targeted refinement. The development cells were grouped into square spatial blocks based on their grid row and column indices. All cells in the same block were kept together in the same validation fold. This prevents neighboring cells inside one block from being split between training and validation data. The logic of dividing the development region into blocks and assigning the blocks to the validation folds is shown in Figure 4.
 
-<Figure 3: final_spatial_cross_validation_folds.svg>
+<Figure 4: final_spatial_cross_validation_folds.svg>
 
 Several block sizes were inspected before the final size was selected. The block-size choice had to balance two goals. Small blocks provide many groups, but they allow validation cells to remain close to training cells. Large blocks provide stronger regional separation, but they reduce the number of groups and can make the fold composition depend too strongly on a few positive-rich blocks. The selected block width was 25 grid cells, corresponding to approximately 2.5° in each direction. No model performance was used to select the block size. 
 
@@ -537,13 +537,13 @@ The evaluation metrics were fixed before model fitting. Average Precision was us
 
 ROC-AUC was used as a secondary metric. It measures how often positive cells receive higher scores than background-candidate cells across possible score thresholds. However, it was not used as the primary criterion because the large background class can make ROC-based performance appear more favorable even when precision among the highest-scoring cells remains limited. The dummy classifier provided a no-skill reference, but it was not eligible for final selection. 
 
-Candidate configurations were ranked primarily by mean spatial-cross-validation Average Precision across the five development folds. The workflow also considered fold-to-fold variation and ROC-AUC as supporting information. Differences smaller than 0.001 Average Precision were not treated as strong evidence that the numerically higher configuration was practically better. Configurations within this tolerance were treated as a practical-tie set, allowing a simpler configuration to be preferred when predictive performance was nearly identical. 
+Candidate configurations were ranked primarily by mean spatial cross-validation Average Precision across the five development folds. The workflow also considered fold-to-fold variation and ROC-AUC as supporting information. Differences smaller than 0.001 Average Precision were not treated as strong evidence that the numerically higher configuration was practically better. Configurations within this tolerance were treated as a practical-tie set, allowing a simpler configuration to be preferred when predictive performance was nearly identical. 
 
 ### 3.5.4 Model comparison and targeted refinement
 
 The model-comparison workflow was staged. First, the predefined initial configurations were evaluated with the fixed spatial cross-validation folds. The initial stage compared the model families and their main hyperparameter settings under the same predictor set, preprocessing design, modeling sample, and validation structure.
 
-After the initial search, the development-region results were inspected to decide whether a targeted refinement was needed. Refinement was not performed simply to increase the number of model fits. It was only allowed when the initial search showed a specific methodological reason, such as a strong result at the boundary of a tested range or limited coverage around a promising configuration. The held-out test region remained unused during both the initial search and the refinement stage. 
+After the initial search, the development region results were inspected to decide whether a targeted refinement was needed. Refinement was not performed simply to increase the number of model fits. It was only allowed when the initial search showed a specific methodological reason, such as a strong result at the boundary of a tested range or limited coverage around a promising configuration. The held-out test region remained unused during both the initial search and the refinement stage. 
 
 The targeted refinement was model-specific. Logistic Regression received a small extension beyond one tested regularization boundary. Random Forest completed the previously unevaluated combinations from its predefined grid. Histogram-based gradient boosting received a compact local refinement around its strongest initial configuration. All refined configurations were new, valid, and distinct from the initial search. 
 
@@ -551,11 +551,11 @@ The final selected configuration was a Random Forest model. The strict highest A
 
 ### 3.5.5 Held-out evaluation and predictor-importance analysis
 
-After the final configuration was selected, a new copy of the complete selected pipeline was fitted on all development-region cells. This fit learned the preprocessing steps and the Random Forest model from the complete development region. The fitted pipeline was then applied unchanged to the held-out southern test region. No preprocessing rule, predictor, model family, or hyperparameter was revised after the held-out results were inspected. 
+After the final configuration was selected, a new copy of the complete selected pipeline was fitted on all development region cells. This fit learned the preprocessing steps and the Random Forest model from the complete development region. The fitted pipeline was then applied unchanged to the held-out southern test region. No preprocessing rule, predictor, model family, or hyperparameter was revised after the held-out results were inspected. 
 
-The held-out evaluation used the same main metrics as the development-region comparison: Average Precision and ROC-AUC. The held-out scores were also used for threshold-based curves and regional interpretation. These results are reported in Chapter 4, where they are interpreted as evidence about the selected workflow's ranking performance in the held-out southern region.
+The held-out evaluation used the same main metrics as the development region comparison: Average Precision and ROC-AUC. The held-out scores were also used for threshold-based curves and regional interpretation. These results are reported in Chapter 4, where they are interpreted as evidence about the selected workflow's ranking performance in the held-out southern region.
 
-Permutation importance was calculated on the held-out region to examine which original predictors contributed most strongly to Average Precision. Each original predictor was shuffled while the fitted development-region pipeline remained unchanged. This was repeated 20 times per predictor. The procedure was applied at the original-predictor level rather than to all transformed model-input columns, so that categorical interval information was assessed as one predictor rather than as many separate one-hot-encoded columns. The resulting values describe predictive reliance in the held-out region. They are not causal effects and should not be interpreted as general measures of geological importance.
+Permutation importance was calculated on the held-out region to examine which original predictors contributed most strongly to Average Precision. Each original predictor was shuffled while the fitted development region pipeline remained unchanged. This was repeated 20 times per predictor. The procedure was applied at the original predictor level rather than to all transformed model input columns, so that categorical interval information was assessed as one predictor rather than as many separate one-hot-encoded columns. The resulting values describe predictive reliance in the held-out region. They are not causal effects and should not be interpreted as general measures of geological importance.
 
 ## 3.6 Production mapping and diagnostic interpretation workflow
 
@@ -629,15 +629,15 @@ The 3,264 cells without Macrostrat records are handled separately. They include 
 
 The eligible modeling sample was divided into a development region and the held-out southern test region. The development region contains 28,636 cells, including 650 positive cells. It was used for spatial cross-validation, model comparison, hyperparameter refinement, and final configuration selection. The held-out test region contains 4,900 cells, including 131 positive cells. It was kept separate until the final selected workflow was evaluated.
 
-This structure affects how the following results should be read. The development-region results show how candidate configurations performed during spatial cross-validation and model selection. The test region results provide a separate regional evaluation of the selected workflow. The production map later uses a final model fitted on all eligible cells, but that map is not itself an independent evaluation result. This distinction between model evaluation and map production is central for interpreting the fossil potential surface in the later sections.
+This structure affects how the following results should be read. The development region results show how candidate configurations performed during spatial cross-validation and model selection. The test region results provide a separate regional evaluation of the selected workflow. The production map later uses a final model fitted on all eligible cells, but that map is not itself an independent evaluation result. This distinction between model evaluation and map production is central for interpreting the fossil potential surface in the later sections.
 
 ## 4.2 Model comparison and selected workflow
 
-The model-comparison process resulted in a Random Forest workflow as the final selected model. Table 3 summarizes the selected configuration and its development-region spatial cross-validation performance.
+The model-comparison process resulted in a Random Forest workflow as the final selected model. Table 3 summarizes the selected configuration and its development region spatial cross-validation performance.
 
 <Table 3: table_03_selected_model_and_spatial_cv_summary.md>
 
-The selected configuration was `random_forest_06` from the initial search stage. It used 400 trees, a maximum tree depth of 24, a minimum leaf size of five, square-root predictor sampling at each split, and balanced class weights within bootstrap samples. Its mean spatial-cross-validation Average Precision was 0.1216, and its mean spatial-cross-validation ROC-AUC was 0.8498.
+The selected configuration was `random_forest_06` from the initial search stage. It used 400 trees, a maximum tree depth of 24, a minimum leaf size of five, square-root predictor sampling at each split, and balanced class weights within bootstrap samples. Its mean spatial cross-validation Average Precision was 0.1216, and its mean spatial cross-validation ROC-AUC was 0.8498.
 
 The strict highest Average Precision was achieved by another Random Forest configuration, `random_forest_17`. This configuration used the same number of trees, minimum leaf size, predictor-sampling rule, and class-weight setting, but it left tree depth unrestricted. Its mean Average Precision was only 0.0004 higher than the selected configuration. This difference was below the predefined practical-tie tolerance of 0.001 Average Precision.
 
@@ -657,18 +657,18 @@ The held-out performance is summarized in Table 4. The selected workflow achieve
 
 The held-out ROC-AUC was 0.8666. This value is also well above the no-skill reference of 0.5. It indicates that positive cells tended to receive higher fossil potential scores than background-candidate cells across the held-out region. Together, Average Precision and ROC-AUC show that the selected workflow transferred successfully to the separate southern test region under the chosen validation design.
 
-Figure 4 compares the held-out Average Precision with the development-fold results and their no-skill references. This comparison is important because the test result should not be interpreted only as one isolated number. The held-out Average Precision is higher than the development cross-validation mean, but this does not mean that model performance generally improves on unseen data. Spatial difficulty varies between regions, and the test region has its own fossil occurrence density and geological structure. The held-out positive share is also slightly higher than the development-region positive share, which raises the Average Precision reference level.
+Figure 5 compares the held-out Average Precision with the development fold results and their no-skill references. This comparison is important because the test result should not be interpreted only as one isolated number. The held-out Average Precision is higher than the development cross-validation mean, but this does not mean that model performance generally improves on unseen data. Spatial difficulty varies between regions, and the test region has its own fossil occurrence density and geological structure. The held-out positive share is also slightly higher than the development region positive share, which raises the Average Precision reference level.
 
-<Figure 4: average_precision_against_baseline_for_regions.svg>
+<Figure 5: average_precision_against_baseline_for_regions.svg>
 
 The result therefore supports the selected workflow, but it should still be interpreted with caution. It provides evidence that the model can rank recorded positive cells above background-candidate cells in one spatially separate test region. It does not prove that the final fossil potential map is field-accurate, and it does not validate all high-scoring background cells as fossil-bearing. As discussed in the methodological background, spatial validation evaluates transfer within the available dataset and validation design, but it is not the same as independent map accuracy assessment. The held-out result is therefore best interpreted as regional predictive evidence for the selected workflow, not as direct confirmation of fossil presence in the mapped high-potential areas.
 
 ## 4.4 Predictor contribution in the held-out region
 
-Permutation importance was used to examine which original predictors contributed most strongly to the selected workflow's Average Precision in the held-out southern test region. The results are summarized in Table 5 and shown for all predictors in Figure 5.
+Permutation importance was used to examine which original predictors contributed most strongly to the selected workflow's Average Precision in the held-out southern test region. The results are summarized in Table 5 and shown for all predictors in Figure 6.
 
 <Table 5: table_05_held_out_permutation_importance_predictors.md>
-<Figure 5: permutation_importance_test_region.svg>
+<Figure 6: permutation_importance_test_region.svg>
 
 The strongest permutation-importance values were found for longitude, Macrostrat top age, and the categorical Macrostrat interval-name predictor. Permuting `centroid_lng` reduced held-out Average Precision by 0.0454 on average. The corresponding decreases were 0.0448 for `macrostrat_t_age` and 0.0392 for `macrostrat_best_int_name`. These three predictors therefore formed the clearest leading group in the held-out importance analysis. The next highest values were found for `type_organic`, with a mean decrease of 0.0242, and `centroid_lat`, with a mean decrease of 0.0225.
 
@@ -678,7 +678,7 @@ The importance of `macrostrat_t_age` and `macrostrat_best_int_name` shows that g
 
 The lithology indicator `type_organic` also contributed to held-out ranking performance. This should be interpreted cautiously. The result means that the fitted model used this predictor when ranking cells in the held-out region, not that organic lithology is a direct cause of dinosaur fossil occurrence. Lithology indicators may correlate with particular mapped units, depositional settings, spatial regions, or sampling histories. The same caution applies to the other geological predictors with smaller positive importance values, such as Mesozoic and Cretaceous interval overlap, siliciclastic lithology, lithology-identifier count, and Macrostrat bottom age.
 
-Figure 5 also shows that many predictors had small, near-zero, or slightly negative mean importance values. These values do not prove that the corresponding predictors are geologically irrelevant. In a correlated predictor set, one variable may appear weak because another variable contains similar information. In addition, the values describe the behavior of one fitted workflow in one held-out spatial region. They should therefore not be interpreted as universal geological importance scores.
+Figure 6 also shows that many predictors had small, near-zero, or slightly negative mean importance values. These values do not prove that the corresponding predictors are geologically irrelevant. In a correlated predictor set, one variable may appear weak because another variable contains similar information. In addition, the values describe the behavior of one fitted workflow in one held-out spatial region. They should therefore not be interpreted as universal geological importance scores.
 
 Overall, the permutation-importance result supports a cautious interpretation of the final fossil potential map. The model's ranking performance in the held-out region depended most strongly on broad spatial structure and Macrostrat-derived age information, with additional contribution from selected lithological indicators. This helps explain how the selected workflow achieved its held-out performance, but it does not establish causal relationships or validate individual high-scoring cells as fossil-bearing.
 
@@ -686,32 +686,32 @@ Overall, the permutation-importance result supports a cautious interpretation of
 
 The final production workflow generated fossil potential scores for all 33,536 eligible modeling cells. These are the cells for which Macrostrat returned the geological information required by the selected workflow. The score distribution is summarized in Table 6.
 
-<Table 6: table_06_production_score_distribution_summary.md>
+<Table 6: table_06_final_score_distribution_summary.md>
 
 The production scores cover a wide range. The minimum score is 0.0017, the median score is 0.0710, and the maximum score is 0.9632. The mean score is 0.1681, which is higher than the median. This indicates a right-skewed distribution in which many cells receive relatively low scores, while a smaller group of cells receives substantially higher scores. The quantiles support this interpretation: the highest 10% of modeled cells begin at a score of about 0.5193, and the highest 1% begin at about 0.8420. No modeled cell receives an exact score of zero or one.
 
-Figure 6 shows the final fossil potential surface without recorded occurrence markers. This is the main production map. The map shows a strongly structured spatial pattern rather than an even distribution of fossil potential scores across the study area. Higher scores occur mainly in bands and clusters in the interior and eastern part of the Western United States study area. In contrast, much of the western and coastal part of the grid receives lower scores or is not modeled.
+Figure 7 shows the final fossil potential surface without recorded occurrence markers. This is the main production map. The map shows a strongly structured spatial pattern rather than an even distribution of fossil potential scores across the study area. Higher scores occur mainly in bands and clusters in the interior and eastern part of the Western United States study area. In contrast, much of the western and coastal part of the grid receives lower scores or is not modeled.
 
-<Figure 6: final_fossil_potential_map_without_occurrences.svg>
+<Figure 7: final_fossil_potential_map_without_occurrences.svg>
 
 The not-modeled areas must be interpreted separately from low-scoring areas. Low-scoring cells are cells that received a production score and were ranked relatively low by the fitted workflow. Not-modeled cells did not receive a score because they lacked Macrostrat support in the modeling workflow. They should therefore not be read as areas of low fossil potential. They are outside the supported modeling domain of the final model.
 
-The spatial structure of Figure 6 is important for interpretation. The map does not show an independently measured probability that fossils are present in each grid cell. It shows how the final fitted workflow ranks Macrostrat-supported cells using the selected spatial and geological predictors. The regional pattern may therefore reflect geological age and lithology information, but it may also reflect broad spatial structure learned through the coordinate predictors. This is consistent with the held-out permutation-importance result, where both coordinate variables and Macrostrat-derived geological age information contributed to ranking performance.
+The spatial structure of Figure 7 is important for interpretation. The map does not show an independently measured probability that fossils are present in each grid cell. It shows how the final fitted workflow ranks Macrostrat-supported cells using the selected spatial and geological predictors. The regional pattern may therefore reflect geological age and lithology information, but it may also reflect broad spatial structure learned through the coordinate predictors. This is consistent with the held-out permutation-importance result, where both coordinate variables and Macrostrat-derived geological age information contributed to ranking performance.
 
-Figure 7 shows the same production surface with recorded positive cells added as spatial reference markers. Many retained positive cells occur within or near higher-scoring regions. This is expected because the production workflow was fitted on all eligible modeling cells, including the modeled positive cells shown in the overlay. The overlay is therefore not an additional validation result. Its purpose is to show how the final score surface relates spatially to the PBDB-derived occurrence structure.
+Figure 8 shows the same production surface with recorded positive cells added as spatial reference markers. Many retained positive cells occur within or near higher-scoring regions. This is expected because the production workflow was fitted on all eligible modeling cells, including the modeled positive cells shown in the overlay. The overlay is therefore not an additional validation result. Its purpose is to show how the final score surface relates spatially to the PBDB-derived occurrence structure.
 
-<Figure 7: final_fossil_potential_map_with_occurrences.svg>
+<Figure 8: final_fossil_potential_map_with_occurrences.svg>
 
-The two positive cells without Macrostrat support are shown separately in Figure 7. They remain part of the complete target-label surface, but they were outside the eligible modeling sample and therefore did not receive production scores. This reinforces the distinction between the complete study grid, the modeled domain, and the not-modeled cells.
+The two positive cells without Macrostrat support are shown separately in Figure 8. They remain part of the complete target-label surface, but they were outside the eligible modeling sample and therefore did not receive production scores. This reinforces the distinction between the complete study grid, the modeled domain, and the not-modeled cells.
 
 Overall, the final fossil potential surface identifies a structured relative ranking of Macrostrat-supported grid cells. The map is useful for identifying areas that the fitted workflow considers more similar to recorded non-avian dinosaur occurrence cells. However, the scores should not be interpreted as calibrated fossil presence probabilities, and the map should not be treated as a field-validated fossil locality map. Its interpretation remains tied to the presence-background design, the public PBDB and Macrostrat data sources, the 0.1° grid, and the selected spatial and geological predictors.
 
 ## 4.6 Production-diagnostic stability comparison
 
-The final production surface was compared with the diagnostic surface to examine whether the main fossil potential ranking was broadly stable. This comparison is summarized in Table 7 and shown spatially in Figure 8.
+The final production surface was compared with the diagnostic surface to examine whether the main fossil potential ranking was broadly stable. This comparison is summarized in Table 7 and shown spatially in Figure 9.
 
-<Table 7: table_07_production_diagnostic_stability_comparison.md>
-<Figure 8: production_vs_diagnostic_percentile_difference_map.svg>
+<Table 7: table_07_final_vs_comparison_stability_overview.md>
+<Figure 9: final_vs_comparison_percentile_difference_map.svg>
 
 The production and diagnostic surfaces agreed strongly at the overall rank level. The Spearman rank correlation was 0.9229, and the percentile-rank correlation was also 0.9229. This indicates that cells ranked highly in the production surface generally also tended to rank highly in the diagnostic surface. The raw-score Pearson correlation was slightly lower, at 0.8694, which is expected because the production and diagnostic scores were generated by different fitted models and are therefore not required to have identical raw score scales.
 
@@ -719,7 +719,7 @@ The absolute percentile-rank differences show how far apart the two rankings are
 
 The highest-ranked cells were compared by selecting the same number of top-ranked cells from each surface and then calculating their overlap. Because the modeled surface contains 33,536 cells, the top 10% corresponds to 3,354 cells and the top 5% corresponds to 1,677 cells. For the top 10% comparison, the 3,354 highest-ranked cells in the production surface were compared with the 3,354 highest-ranked cells in the diagnostic surface. Of these, 2,322 cells occurred in both groups. This corresponds to an overlap share of 69.2% and a Jaccard similarity of 0.529. For the stricter top 5% comparison, 759 of 1,677 cells overlapped, corresponding to an overlap share of 45.3% and a Jaccard similarity of 0.292. The higher overlap in the top 10% comparison suggests that agreement is stronger for broader high-potential areas than for the stricter top 5% group. Thus the broader high-potential pattern is more stable than the cells that fall into the very highest-ranked group.
 
-Figure 8 maps the percentile-rank difference between the two surfaces. Most modeled cells are close to the center of the diverging scale, which is consistent with the table-based result that most cells differ by no more than ten percentile points. However, the differences are spatially structured. They appear as distributed patches rather than as one simple regional pattern.
+Figure 9 maps the percentile-rank difference between the two surfaces. Most modeled cells are close to the center of the diverging scale, which is consistent with the table-based result that most cells differ by no more than ten percentile points. However, the differences are spatially structured. They appear as distributed patches rather than as one simple regional pattern.
 
 This patch structure is plausible because the diagnostic surface is partly based on fold-specific out-of-fold predictions. In the development region, each diagnostic score comes from a model that did not train on the cell's own validation fold. In the held-out southern test region, the diagnostic scores are the saved held-out predictions from Notebook 02. The production surface, by contrast, comes from one final workflow fitted on all eligible cells. Therefore, differences between production and diagnostic ranks can reflect fold composition, regional geology, coordinate effects, and uneven fossil occurrence structure.
 
@@ -731,7 +731,7 @@ The final result step identified robust high-potential background candidates. Th
 
 The candidate counts are summarized in Table 8. For the robust top 10% definition, 2,322 cells occurred in the overlap between the production and diagnostic top 10% groups. Of these, 402 were already positive cells, leaving 1,920 robust background candidates. This corresponds to approximately 5.9% of all modeled background-candidate cells. For the stricter robust top 5% definition, 759 cells occurred in the overlap between the two top 5% groups. Of these, 201 were already positive cells, leaving 558 robust background candidates, or approximately 1.7% of all modeled background-candidate cells.
 
-<Table 8: table_08_robust_high_potential_background_candidate_summary.md>
+<Table 8: table_08_high_potential_background_candidate_summary.md>
 
 These candidate sets therefore represent a reduced group of high-ranking background cells. They are not simply the highest-scoring cells in the production map. A cell must be a background-candidate cell and must be ranked highly by both scoring approaches. This distinction is important because the production-diagnostic comparison showed that the broader high-potential pattern is more stable than the stricter top-ranked cell group.
 
@@ -739,9 +739,9 @@ The robust candidates also have much higher scores and ranks than the overall mo
 
 The robust candidates are not only high-ranking, but also comparatively stable between the two surfaces. The median absolute percentile-rank difference is 0.0558 for all modeled background-candidate cells. It decreases to 0.0265 for robust top 10% candidates and to 0.0134 for robust top 5% candidates. This means that the robust sets focus on cells where production and diagnostic rankings agree more closely than they do for the background-candidate set as a whole.
 
-Figure 9 shows the spatial distribution of the robust high-potential background candidates. The map distinguishes the stricter robust top 5% subset from the remaining robust top 10% candidates. Retained positive cells are shown as spatial reference points, but they are not part of the candidate sets. The map therefore shows where the workflow identifies high-ranking background cells, not where it confirms new fossil localities.
+Figure 10 shows the spatial distribution of the robust high-potential background candidates. The map distinguishes the stricter robust top 5% subset from the remaining robust top 10% candidates. Retained positive cells are shown as spatial reference points, but they are not part of the candidate sets. The map therefore shows where the workflow identifies high-ranking background cells, not where it confirms new fossil localities.
 
-<Figure 9: robust_high_potential_background_candidates.svg>
+<Figure 10: high_potential_background_candidates.svg>
 
 The nearest-positive-distance diagnostic further clarifies this interpretation. All modeled background-candidate cells have a median nearest-positive distance of 78.23 km. In contrast, the robust top 10% candidates have a median distance of 15.79 km, and the robust top 5% candidates have a median distance of 13.83 km. More than 71% of robust top 10% candidates and more than 80% of robust top 5% candidates lie within 25 km of a retained positive cell.
 
@@ -771,7 +771,7 @@ At the same time, the integration remains a simplification. PBDB occurrence reco
 
 The second research question asked how well selected spatial machine-learning models can distinguish grid cells with recorded non-avian dinosaur occurrences from background-candidate cells under the chosen presence-background design. The model comparison showed that the selected Random Forest workflow performed better than the no-skill baseline under spatial cross-validation and in the held-out southern test region.
 
-In the development region, the selected Random Forest achieved a mean spatial-cross-validation Average Precision of 0.1216 and a mean ROC-AUC of 0.8498. Its Average Precision was clearly above the no-skill reference, but it was not close to perfect. This result indicates that the model learned useful structure from the available spatial and geological predictors, while also showing that the task remained difficult.
+In the development region, the selected Random Forest achieved a mean spatial cross-validation Average Precision of 0.1216 and a mean ROC-AUC of 0.8498. Its Average Precision was clearly above the no-skill reference, but it was not close to perfect. This result indicates that the model learned useful structure from the available spatial and geological predictors, while also showing that the task remained difficult.
 
 The held-out test result gave stronger evidence for spatial transfer because the southern test region was not used for preprocessing decisions, model comparison, hyperparameter refinement, or final configuration selection. In this region, the selected workflow achieved an Average Precision of 0.1988 and a ROC-AUC of 0.8666. The held-out Average Precision was about 7.44 times the regional no-skill reference. This shows that the model ranked recorded positive cells substantially higher than a non-informative model in this separate region.
 

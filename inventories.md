@@ -38,34 +38,38 @@
   - Mentioned in: Section 1.5
   - File: N/A (saved locally later)
 
-- Figure 2: Final spatial split into development region and held-out southern test region
+- Figure 2: Spatial distribution of modeling sample
+  - Mentioned in: TBD
+  - File: spatial_distribution_modeling_and_excluded_cells.svg
+
+- Figure 3: Final spatial split into development region and held-out southern test region
   - Mentioned in: Section 3.5.1
   - File: final_held_out_spatial_test_region.svg
 
-- Figure 3: Division of development region in blocks
+- Figure 4: Division of development region in blocks
   - Mentioned in: Section 3.5.2
   - File: final_spatial_cross_validation_folds.svg
 
-- Figure 4: Comparison of held-out Average Precision with development-fold results and their no-skill references
+- Figure 5: Comparison of held-out Average Precision with development-fold results and their no-skill references
   - Mentioned in: Section 4.3
   - File: average_precision_against_baseline_for_regions.svg
 
-- Figure 5: Permutation importance results for the held-out test region
+- Figure 6: Permutation importance results for the held-out test region
   - Mentioned in: Section 4.4
   - File: permutation_importance_test_region.svg
 
-- Figure 6: Final fossil-potential surface without recorded occurrence markers
+- Figure 7: Final fossil-potential surface without recorded occurrence markers
   - Mentioned in: Section 4.5
   - File: final_fossil_potential_map_without_occurrences.svg
 
-- Figure 7: Final fossil-potential surface with recorded occurrence markers
+- Figure 8: Final fossil-potential surface with recorded occurrence markers
   - Mentioned in: Section 4.5
   - File: final_fossil_potential_map_with_occurrences.svg
 
-- Figure 8: Final-comparison percentile-rank difference map
+- Figure 9: Final-comparison percentile-rank difference map
   - Mentioned in: Section 4.6
   - File: final_vs_comparison_percentile_difference_map.svg
 
-- Figure 9: Spatial distribution of the high-potential background candidates
+- Figure 10: Spatial distribution of the high-potential background candidates
   - Mentioned in: Section 4.7
   - File: high_potential_background_candidates.svg
