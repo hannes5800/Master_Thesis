@@ -4,7 +4,7 @@ This section describes how the PBDB and Macrostrat source data were transformed 
 
 The output of this step is not the final training dataset. The background strategy, final predictor set, preprocessing, and validation design are defined later in Notebook 02. More detailed Macrostrat descriptors are retained in a separate intermediate table.
 
-### 3.3.1 PBDB audit and target-record definition
+### 3.3.1 PBDB target definition and audits
 
 The raw PBDB snapshot contained 5,053 occurrence records. Initial checks confirmed that all records had unique PBDB occurrence identifiers, that the coordinates were valid numeric values, and that all records were located within the study-area bounding box. No duplicate occurrence identifiers or records outside the study area were found.
 
@@ -16,11 +16,11 @@ These terms were searched in the identified name, accepted name, primary name, c
 
 The second audit step identified ichnotaxa and form taxa. Ichnotaxa are taxonomic names applied to trace fossils, such as tracks or other biological traces. Form taxa are based on particular forms, parts, life-history stages, or preservational states. PBDB identifies these categories through the structured `flags` field, where `I` indicates an ichnotaxon, `F` a form taxon, and `IF` a combination of both (Uhen et al. 2026: 30-31). Records containing `I` and/or `F` were marked for exclusion from the primary target set. This affected 472 records.
 
-The third audit step documented taxonomic uncertainty and broad taxonomic resolution. Records were flagged when they contained uncertainty markers such as `cf.`, `aff.`, or `?`, informal or `indet.` markers, or accepted classifications broader than genus level (Uhen et al. 2026: 9, 42). These flags were retained for documentation but were not used as automatic exclusion criteria. Broad or uncertain records can still provide evidence of a recorded non-avian dinosaur occurrence, especially when the accepted classification remains inside the target group. Excluding all such records would have removed many records only because their taxonomic resolution was broad or uncertain. However, records were still excluded if one of the other two exclusion criteria applied.
+The third audit step documented taxonomic uncertainty and broad taxonomic resolution. Records were flagged when they contained uncertainty markers such as `cf.`, `aff.`, or `?`, `informal` or `indet.` markers, or accepted classifications broader than genus level (Uhen et al. 2026: 9, 42). These flags were retained for documentation but were not used as automatic exclusion criteria. Broad or uncertain records can still provide evidence of a recorded non-avian dinosaur occurrence, especially when the accepted classification remains inside the target group. Excluding all such records would have removed many records only because their taxonomic resolution was broad or uncertain. However, records were still excluded if one of the other two exclusion criteria applied.
 
 The final retention rule excluded records that were either avian-related or marked by PBDB as ichnotaxa or form taxa. All other records were retained, including records with documented taxonomic uncertainty or broad resolution. This led to 4,560 retained target records and 493 excluded records. The excluded records consisted of 21 avian-related records and 472 ichnotaxon or form-taxon records, with no overlap between the two exclusion categories.
 
-The complete audit table was saved as `data/interim/pbdb_target_occurrences_audited.parquet`. It documents the original PBDB information together with the audit flags, matched avian terms, retention decision, and audit reason, so both retained and excluded records remain traceable.
+The audited table was saved as `data/interim/pbdb_target_occurrences_audited.parquet`. It documents the original PBDB information together with the audit flags, matched avian terms, retention decision, and audit reason, so both retained and excluded records remain traceable.
 
 ### 3.3.2 Grid-based target-label construction
 
@@ -58,7 +58,7 @@ The complete Macrostrat feature table was saved as `data/interim/macrostrat_grid
 
 The final construction step in Notebook 01 merged the grid-level PBDB target-label table with the selected Macrostrat features by `cell_id`. Both tables contained one row per grid cell, and no additional Macrostrat feature selection was performed during the merge.
 
-The resulting dataset was saved as `data/processed/modeling_dataset_initial.parquet`. It contains 36,800 rows and 38 columns, retaining the complete study grid. The 38 dataset columns include one identifier, eight grid metadata fields, the response and target-derived fields, four geological numeric candidates, 21 geological binary candidates, and one geological categorical candidate. A compact overview of all columns in the initial modeling dataset is provided in Table 1. The complete column-level dictionary, including definitions and documentation references, is also recorded in Notebook 01. Out of all cells, 783 have a positive target label, indicating at least one recorded non-avian dinosaur fossil occurrence. 36,017 cells are background-candidate cells with no recorded target fossil occurrence. Finally, 33,536 cells have a Macrostrat record and 3,264 do not.
+The resulting dataset was saved as `data/processed/modeling_dataset_initial.parquet`. It contains 36,800 rows and 38 columns, retaining the complete study grid. The 38 dataset columns include one identifier, eight grid metadata fields, the response and target-derived fields, four geological numeric candidates, 21 geological binary candidates, and one geological categorical candidate. A compact overview of all features in the initial modeling dataset is provided in Table 1. The complete column-level dictionary, including definitions and documentation references, is also recorded in Notebook 01. Out of all cells, 783 have a positive target label, indicating at least one recorded non-avian dinosaur fossil occurrence. 36,017 cells are background-candidate cells with no recorded target fossil occurrence. Finally, 33,536 cells have a Macrostrat record and 3,264 do not.
 
 <Table 1: table_01_initial_modeling_dataset_structure>
 
