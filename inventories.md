@@ -44,11 +44,11 @@
 
 - Figure 3: Final spatial split into development region and held-out southern test region
   - Mentioned in: Section 3.5.1
-  - File: final_held_out_spatial_test_region.svg
+  - File: held_out_spatial_test_region.svg
 
 - Figure 4: Division of development region in blocks
   - Mentioned in: Section 3.5.2
-  - File: final_spatial_cross_validation_folds.svg
+  - File: spatial_cross_validation_folds.svg
 
 - Figure 5: Comparison of held-out Average Precision with development-fold results and their no-skill references
   - Mentioned in: Section 4.3
