@@ -379,7 +379,7 @@ The output of this step is not the final training dataset. The background strate
 
 ### 3.3.1 PBDB target definition and audits
 
-The raw PBDB snapshot contained 5,053 occurrence records. Initial checks confirmed that all records had unique PBDB occurrence identifiers, that the coordinates were valid numeric values, and that all records were located within the study-area bounding box. No duplicate occurrence identifiers or records outside the study area were found.
+The raw PBDB snapshot contained 5,053 occurrence records. Initial checks confirmed that all records had unique PBDB occurrence identifiers, that the coordinates were valid numeric values, and that all records were located within the study area bounding box. No duplicate occurrence identifiers or records outside the study area were found.
 
 Although the PBDB query was designed to target Mesozoic non-avian dinosaurs, the returned records required further review before target-label construction. Three audit steps were considered: avian-related records, ichnotaxa or form taxa, and records with taxonomic uncertainty or broad taxonomic resolution.
 
@@ -477,7 +477,7 @@ Binary predictors were passed through without scaling or encoding because they c
 
 ### 3.4.4 Candidate model families and configuration design
 
-The methodological motivation for the three model families is described in Section 2.3.7. Notebook 02 implemented Logistic Regression, Random Forest, and Histogram-based Gradient Boosting as candidate model families. A `DummyClassifier` was evaluated on the same spatial folds as a no-skill baseline but was not eligible for final model selection.
+The methodological motivation for the three model families is described in Section 2.3.7. Notebook 02 implemented Logistic Regression, Random Forest, and Histogram-Based Gradient Boosting as candidate model families. A `DummyClassifier` was evaluated on the same spatial folds as a no-skill baseline but was not eligible for final model selection.
 
 The candidate models were evaluated through predefined configuration spaces rather than through one default setting per model family. For Logistic Regression, the regularization strength and class-weight option were varied. For Random Forest, the number of trees was fixed at 400, while maximum tree depth, minimum leaf size, the number of predictors considered at each split, and class weighting were varied. For Histogram-Based Gradient Boosting, the search varied the learning rate, number of boosting iterations, tree size, minimum leaf size, L2 regularization, and class weighting.
 
@@ -535,95 +535,91 @@ After model selection, a new copy of the selected pipeline was fitted on the com
 
 Permutation importance was then calculated on the test region using Average Precision as the scoring metric. Each of the 27 original predictors was shuffled 20 times while the fitted pipeline remained unchanged. Importance was calculated before preprocessing at the original-predictor level, so the categorical interval predictor was evaluated as one predictor rather than as separate encoded columns. The resulting values describe how strongly the fitted model relied on each predictor in the southern test region. They do not represent general geological importance.
 
-## 3.6 Production mapping and diagnostic interpretation workflow
+## 3.6 Final mapping and stability comparison workflow
 
-Notebook 03 used the selected workflow from Notebook 02 to construct the final fossil potential mapping outputs. At this stage, the predictor set, preprocessing steps, selected model family, hyperparameter configuration, and evaluation strategy were treated as fixed. No further model selection or hyperparameter tuning was performed.
+Notebook 03 used the selected workflow and model from Notebook 02 to create the final fossil potential map and additional comparison outputs. The predictor set, preprocessing, selected model, and hyperparameters were treated as fixed, and no further model selection or tuning was performed.
 
-The purpose of this notebook was therefore different from Notebook 02. Notebook 02 selected and evaluated the model workflow, while Notebook 03 used the frozen workflow to create the final production surface and additional diagnostic outputs. The production surface is the main fossil potential map. The diagnostic surface is not a second final map, but a comparison surface used to check whether the production ranking is broadly stable.
+Notebook 03 had two main purposes. First, the selected workflow was fitted on all eligible modeling cells to create the final fossil potential map. Second, a comparison surface based on out-of-sample scores was created to examine the stability of the final ranking.
 
-### 3.6.1 Final production fit and fossil potential scores
+### 3.6.1 Final fit and fossil potential scores
 
-The final production workflow was fitted on all 33,536 eligible modeling cells, meaning all cells for which Macrostrat returned at least one mapped geological unit. This includes cells from the development region and cells that had previously formed the held-out test region in Notebook 02.
+The final workflow included the preprocessing pipeline and the selected model from Notebook 02. It was fitted on all 33,536 eligible modeling cells that were previously part of the development region or the southern test region. This final fit was performed only after model selection and evaluation on the test region had been completed.
 
-This all-cell fit was used only after model selection and held-out evaluation had been completed. In Notebook 02, the held-out test region was kept separate from preprocessing decisions, model-family comparison, hyperparameter tuning, targeted refinement, and final configuration selection. Once these decisions were fixed, Notebook 03 could refit the selected workflow on all eligible cells to create the final map.
+Using all eligible cells for the final fit means that the complete available dataset could contribute to the final fossil potential map. But it also means that the resulting scores cannot be used as an additional evaluation of model performance because all cells were used for fitting. Model performance is therefore assessed using the spatial cross-validation and held-out test results from Notebook 02, while the scores from Notebook 03 are used to create the final ranking and map.
 
-The production surface is therefore a fitted mapping output, not an independent validation surface. The scores for both former development cells and former held-out cells were produced by a model that had learned from all eligible cells. Independent performance evidence remains the held-out evaluation from Notebook 02, while the all-cell production fit is used only to create the final fossil potential surface.
+For each modeled cell, the final workflow generated a positive-class score. This score is interpreted as relative fossil potential, not as an absolute probability of fossil occurrence. The model was trained with presence-background labels, so a background-candidate cell is a cell without a retained target record rather than a confirmed absence.
 
-For each eligible cell, the fitted production workflow generated a positive-class score. In this thesis, this score is interpreted as a relative fossil potential value. It is not interpreted as a calibrated probability of fossil occurrence. This distinction is important because the model was trained with presence-background labels. A background-candidate cell has no retained PBDB target occurrence in the snapshot used here, but it is not a confirmed absence.
+Each modeled cell also received a percentile rank among all 33,536 modeled cells. These ranks were used later to compare the final map with the comparison surface because it focuses on relative position within the score distribution. This is useful when comparing the final surface with comparison scores generated by different fitted models.
 
-In addition to the raw score, each modeled cell received a percentile rank within the modeled surface. The percentile ranking supports later comparisons because it focuses on relative position within the score distribution. This is especially useful when comparing the production surface with diagnostic scores generated by different fitted models.
+Each modeled cell also received a percentile rank among all 33,536 modeled cells. These ranks were used for the later stability comparison because they describe relative position within each score distribution. This is useful when comparing the scores because they were generated by different fitted models.
 
-### 3.6.2 Complete study area surface and map construction
+### 3.6.2 Complete map construction
 
-The production scores were joined back to the complete study area grid. This restored the full grid structure of 36,800 cells while keeping a clear distinction between modeled and not-modeled cells. Cells without Macrostrat support remained part of the study area surface, but they did not receive a production score. Missing score values therefore indicate that a cell was not modeled, not that it has low fossil potential.
+The final scores were joined back to the complete study area grid with its 36,800 cells. The 33,536 modeled cells retained their fossil potential scores, while the 3,264 cells without Macrostrat support remained unscored. A missing score therefore means that a cell was not modeled, not that it has low fossil potential.
 
-The complete surface was then converted into a two-dimensional grid for mapping. Each grid position was checked to occur exactly once, and the same score grid was used for the map without recorded occurrences and the map with occurrence markers. This ensures that both map versions use the same spatial extent, score scale, and not-modeled areas. 
+The resulting score grid was used to create two map versions. The main map shows the fossil potential scores without occurrence markers. A second version adds the recorded positive cells as spatial reference points. The 781 modeled positive cells were shown on the score map, while the two positive cells without Macrostrat support were displayed separately because they have no fossil potential score.
 
-The occurrence overlay was used only for spatial context. Modeled positive cells were shown as reference points on top of the score surface, and the two positive cells without Macrostrat support were displayed separately because they had no production score. This overlay does not provide another performance estimate, because the production workflow was fitted on all eligible cells before the map was created.
+The occurrence overlay is used only for spatial context. It does not provide another performance evaluation because the final model was fitted on all eligible cells before the map was created.
 
-### 3.6.3 Cross-fitted diagnostic surface
+### 3.6.3 Comparison surface from out-of-sample scores
 
-The production surface is useful as the final map, but it is not an independent evaluation surface. It was produced by fitting one workflow on all eligible cells. For this reason, Notebook 03 also constructed a diagnostic surface based on out-of-sample scores where possible.
+A separate comparison surface was created to examine whether the final ranking was stable when compared with out-of-sample scores. For the 28,636 development cells, the saved five-fold spatial cross-validation design from Notebook 02 was repeated. In each fold, the selected pipeline was fitted on all cells of the other four folds and used to score the excluded fold. This produced one out-of-fold score for every cell that was part of the development region. The reproduced fold metrics were checked against the saved Notebook 02 results to verify that the same validation results were reconstructed.
 
-For the development region, diagnostic scores were generated through the saved five-fold spatial validation design from Notebook 02. For each fold, the frozen pipeline blueprint was cloned, fitted on the other four development folds, and used to score the excluded fold. This produced one out-of-fold score for every development cell. The reproduced fold metrics were compared with the saved Notebook 02 fold metrics to confirm that the diagnostic reconstruction matched the official selected-model validation results. 
+The 4,900 southern test cells already had held-out scores from Notebook 02, so these scores were reused instead of being recalculated. Combining the development out-of-fold scores with the saved test-region scores produced one comparison score for each of the 33,536 modeled cells.
 
-The held-out southern test region was handled differently. These cells already had saved out-of-sample scores from Notebook 02, generated by the development-fitted evaluation pipeline. Notebook 03 therefore reused those saved held-out scores instead of recalculating them. The final diagnostic surface combined development out-of-fold scores and saved held-out scores.
+A percentile rank was also calculated across all modeled cells. The comparison surface is not a second final fossil potential map. Its purpose is to provide an alternative ranking based on out-of-sample scores for the later stability comparison.
 
-This diagnostic surface is not the final fossil potential map. Its purpose is to provide a comparison surface for evaluating whether the production ranking is broadly stable. It helps identify whether cells that rank highly in the final production map also tend to rank highly when scored out of sample or through the saved held-out evaluation workflow.
+### 3.6.4 Stability comparison
 
-### 3.6.4 Production-diagnostic comparison
+The final and comparison surfaces were compared mainly through their rankings rather than through raw score differences. The final scores come from one model fitted on all eligible cells, while the comparison scores come from several fold-specific models and the saved held-out evaluation. Their raw score scales can therefore differ even when they rank cells similarly.
 
-The production and diagnostic surfaces were compared mainly through ranks rather than raw score differences. This is because the production surface comes from one model fitted on all eligible cells, while the diagnostic surface combines scores from several fold-specific development models and the saved held-out test predictions. Their raw score scales can therefore differ even when their spatial rankings are similar.
+The main question was whether the two surfaces ranked similar cells and regions highly. Strong agreement would support the interpretation that the final ranking is broadly stable under this comparison. Weak agreement would indicate that a score is more sensitive to the fitted model that was used. The comparison included raw-score and rank correlations, percentile-rank differences, and overlap among the highest-ranked cells. 
 
-The main question was whether the two surfaces ranked similar cells and regions highly. Strong agreement would support the interpretation that the final production map is broadly stable. Weak agreement would indicate that the final map should be interpreted more cautiously. Notebook 03 therefore compared raw scores, percentile ranks, absolute percentile differences, and overlap among the highest-ranked cells. 
+This stability comparison does not replace the held-out evaluation from Notebook 02. Its purpose is only to examine how similar the final ranking is to a ranking based on out-of-sample scores.
 
-The comparison is used as a stability diagnostic, not as a replacement for the held-out evaluation from Notebook 02. The held-out test evaluation remains the independent performance assessment of the selected workflow. The production-diagnostic comparison instead helps interpret how much the final production map changes when compared with a surface built from out-of-sample diagnostic scores.
+### 3.6.5 High-potential background candidates
 
-### 3.6.5 Robust high-potential background candidates
+The final step identified high-potential background candidates among the modeled cells. These were cells with `target_label == 0` that ranked highly in both the final surface and the comparison surface. The top 10% and top 5% groups were first selected separately from all 33,536 modeled cells in each ranking. The corresponding final and comparison groups were then intersected, after which positive cells were removed.
 
-The final methodological step identified robust high-potential background candidates. These are modeled cells with `target_label == 0` that ranked highly in both the production surface and the diagnostic surface. Two thresholds were used, a robust top 10% set and a stricter robust top 5% set. The top 5% set is a subset of the top 10% set. 
+The resulting top 10% candidate set therefore contains background-candidate cells that fall within the top 10% of all modeled cells in both rankings. The stricter top 5% set applies the same rule at the 5% level and is a subset of the top 10% set.
 
-This definition is intentionally conservative. A cell is not selected only because the final production model assigns it a high score. It must also rank highly in the diagnostic surface. This reduces dependence on one final model fit and focuses attention on background-candidate cells whose high ranking is more stable across the two surfaces.
+These cells are interpreted as high-potential background candidates, not as newly discovered fossil localities. Their selection indicates that they rank highly under both scoring approaches despite having no retained target occurrence in the PBDB snapshot.
 
-These cells are not interpreted as newly discovered fossil localities. They are grid cells without retained PBDB target records that the workflow ranks highly under both scoring approaches. Their interpretation remains limited by the presence-background design, fossil record bias, Macrostrat representation, the use of coordinate predictors, and the coarse grid resolution.
+For additional interpretation, the centroid-to-centroid distance from each modeled background-candidate cell to the nearest of all 783 positive cells was calculated using haversine distance. This included the two positive cells without model support. This distance was not used as a predictor and did not affect the fossil potential scores or candidate definition. It was calculated only to examine whether high-potential candidates mainly occur close to recorded positive cells or also occur farther away.
 
-Notebook 03 also calculated the distance from each robust background candidate to the nearest retained positive cell. This distance was used only as an interpretation diagnostic. It was not used as a model predictor and did not influence the production scores or candidate definition. The purpose was to check whether robust candidates mainly occur near known fossil record clusters or whether some are farther away from currently retained positive cells.
-
-The resulting production maps, diagnostic comparison, and robust candidate summaries are reported in Chapter 4. Chapter 5 then discusses their interpretation, limitations, and implications for fossil potential mapping.
+The final maps, stability comparison, and high-potential candidate results are reported in Chapter 4 and interpreted further in Chapter 5.
 
 # 4 Results
 
-This chapter presents the results of the spatial fossil potential modeling workflow. The results are interpreted in relation to the presence-background design, the spatial validation strategy, and the limitations of the fossil occurrence and geological data sources. The chapter first summarizes the final modeling and evaluation basis. It then reports model comparison, held-out test performance, predictor contributions, the final fossil potential surface, the production-diagnostic stability comparison, and the robust high-potential background candidates.
+This chapter presents the results of the spatial fossil potential modeling workflow. It first summarizes the modeling and evaluation sample and then presents the model comparison, held-out test performance, predictor contributions, final fossil potential map, stability comparison, and high-potential background candidates.
 
-## 4.1 Final modeling and evaluation basis
+## 4.1 Modeling and evaluation sample
 
-The final modeling and evaluation basis is summarized in Table 2. This table is important because the results in this chapter do not refer to all grid cells in the same way. The complete study grid contains 36,800 cells, but only cells with at least one Macrostrat record are used for the modeling workflow. Cells without Macrostrat records remain part of the study area, but they are not modeled and do not receive fossil potential scores.
+Table 2 summarizes the grid cells used for modeling and evaluation. The complete study grid contains 36,800 cells, of which 33,536 had Macrostrat support and were eligible for modeling. The remaining 3,264 cells stayed part of the study area but were not modeled and did not receive fossil potential scores.
 
 <Table 2: table_02_final_modeling_and_evaluation_sample_summary.md>
 
-The eligible modeling sample contains 33,536 cells. Of these, 781 are positive cells and 32,755 are background-candidate cells. The positive share of 2.33% is therefore low, which confirms that the modeling task is strongly imbalanced. This imbalance is important for interpreting all later model results. A model can rank many background-candidate cells below positive cells and still achieve only moderate precision among the highest-ranked cells, because positive cells are rare in the modeled domain.
+The eligible modeling sample contained 781 positive cells and 32,755 background-candidate cells. Positive cells therefore represented about 2.33% of the modeled sample, which shows the strong class imbalance that was considered when the evaluation metrics were chosen.
 
-The 3,264 cells without Macrostrat records are handled separately. They include two positive cells and 3,262 background-candidate cells. These cells are not interpreted as low-potential cells. Instead, they are outside the supported modeling domain because the selected geological data source did not provide the minimum unit-level information. In the final maps, these cells should therefore be read as not modeled rather than as areas with low predicted fossil potential.
+The 3,264 cells without Macrostrat support included two positive cells and 3,262 cells without retained target occurrences. These cells were outside the modeled area because the required geological information was unavailable. Therefore, they did not receive a fossil potential score and should not be interpreted as low-potential areas.
 
-The eligible modeling sample was divided into a development region and the held-out southern test region. The development region contains 28,636 cells, including 650 positive cells. It was used for spatial cross-validation, model comparison, hyperparameter refinement, and final configuration selection. The held-out test region contains 4,900 cells, including 131 positive cells. It was kept separate until the final selected workflow was evaluated.
+The 33,536 eligible cells were divided into a development region and the southern test region. The development region contained 28,636 cells, including 650 positive and 27,986 background-candidate cells. The test region contained 4,900 cells, including 131 positive and 4,769 background-candidate cells. Model comparison and configuration selection used only the development region, while the southern region was used after model selection for the held-out evaluation.
 
-This structure affects how the following results should be read. The development region results show how candidate configurations performed during spatial cross-validation and model selection. The test region results provide a separate regional evaluation of the selected workflow. The production map later uses a final model fitted on all eligible cells, but that map is not itself an independent evaluation result. This distinction between model evaluation and map production is central for interpreting the fossil potential surface in the later sections.
+These two data partitions have different roles in the following results. Development-region results describe model comparison and selection, while the southern test region provides the separate regional evaluation of the selected workflow. The final fossil potential map presented later is based on a workflow fitted on all eligible cells. It is therefore a mapping output rather than another performance evaluation.
 
 ## 4.2 Model comparison and selected workflow
 
-The model-comparison process resulted in a Random Forest workflow as the final selected model. Table 3 summarizes the selected configuration and its development region spatial cross-validation performance.
+The formal model comparison included 91 candidate configurations across Logistic Regression, Random Forest, and Histogram-Based Gradient Boosting. The highest mean spatial cross-validation Average Precision within each family was 0.1086 for Logistic Regression, 0.1220 for Random Forest, and 0.1190 for Histogram-Based Gradient Boosting. The targeted refinements did not improve the best result within any of the three model families. Random Forest therefore produced the highest mean Average Precision in the complete formal comparison.
+
+The highest overall mean Average Precision was achieved by `random_forest_17` of the initial search stage, which left tree depth unrestricted. The second-ranked configuration was `random_forest_06` of the initial search stage, which achieved a mean Average Precision only 0.0004 lower. This difference was within the predefined practical-tie tolerance of 0.001. The two configurations used the same number of trees, minimum leaf size, predictor-sampling rule, and class weighting. However, they differed in maximum tree depth as `random_forest_17` was unrestricted and `random_forest_06` used `max_depth=24`.
+
+The depth-limited configuration of `random_forest_06` was therefore selected because it sets a restriction on model complexity while achieving almost the same cross-validation performance. This selected model used 400 trees, a maximum depth of 24, a minimum leaf size of five, square-root predictor sampling at each split, and balanced class weights within each bootstrap sample. Table 3 summarizes the selected configuration and its spatial cross-validation performance within the development region.
 
 <Table 3: table_03_selected_model_and_spatial_cv_summary.md>
 
-The selected configuration was `random_forest_06` from the initial search stage. It used 400 trees, a maximum tree depth of 24, a minimum leaf size of five, square-root predictor sampling at each split, and balanced class weights within bootstrap samples. Its mean spatial cross-validation Average Precision was 0.1216, and its mean spatial cross-validation ROC-AUC was 0.8498.
+The selected Random Forest achieved a mean spatial cross-validation Average Precision of 0.1216, with a standard deviation of 0.0424 across the five folds. This was about 5.35 times the no-skill Average Precision reference of 0.0227. Its mean ROC-AUC was 0.8498, with a standard deviation of 0.0306. The results therefore show better-than-baseline ranking of positive cells within the development-region spatial cross-validation, while the fold variation shows that performance differed across the spatial validation folds.
 
-The strict highest Average Precision was achieved by another Random Forest configuration, `random_forest_17`. This configuration used the same number of trees, minimum leaf size, predictor-sampling rule, and class-weight setting, but it left tree depth unrestricted. Its mean Average Precision was only 0.0004 higher than the selected configuration. This difference was below the predefined practical-tie tolerance of 0.001 Average Precision.
-
-For this reason, the depth-limited Random Forest was selected instead of the strict numerical winner. This is an important result because the selection was not based only on the largest value in the ranking table. The difference between the two leading configurations was very small compared with the fold-to-fold variation in spatial cross-validation. Selecting the depth-limited configuration therefore avoids treating a very small numerical difference as stronger evidence than it is. It also keeps a clearer restriction on model complexity.
-
-The selected Random Forest performance shows that the workflow learned useful spatial and geological structure from the development region. The ROC-AUC value indicates that positive cells generally received higher scores than background-candidate cells across the spatial validation folds. The Average Precision value is more important for this thesis because positive cells are rare and the main interest lies in the upper part of the score ranking. The value is clearly above the no-skill Average Precision reference of 0.0227, by a factor of about 5.35, but it is not close to perfect. This is expected for a presence-background fossil potential task, where background-candidate cells are not confirmed absences and where the fossil record is shaped by preservation, exposure, sampling, and database coverage.
-
-The result should therefore be interpreted cautiously. The selected model can distinguish recorded positive cells from background-candidate cells better than a no-skill model under the spatial validation design, but it does not prove that the final map identifies true fossil-bearing cells. It supports the use of the selected workflow for relative fossil potential mapping, while the independent held-out evaluation in the next section provides the stronger test of transfer to a separate spatial region.
+These results describe model comparison and selection within the development region. The southern test region was not used during this process. Its separate held-out evaluation is reported in Section 4.3.
 
 ## 4.3 Held-out test performance
 

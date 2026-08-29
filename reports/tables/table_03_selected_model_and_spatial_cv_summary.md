@@ -17,4 +17,4 @@
 | Strict highest-AP configuration | random_forest_17 |
 | Average Precision gap to strict winner | 0.0004 |
 | Practical-tie tolerance | 0.0010 |
-| Selection reason | Practically tied with the highest Average Precision. The depth-limited forest is preferred for lower complexity. |
+| Selection reason | Practically tied with the highest Average Precision. The depth-limited Random Forest was preferred because it sets a clearer restriction on model complexity. |
