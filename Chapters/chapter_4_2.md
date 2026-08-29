@@ -6,8 +6,8 @@ The highest overall mean Average Precision was achieved by `random_forest_17` of
 
 The depth-limited configuration of `random_forest_06` was therefore selected because it sets a restriction on model complexity while achieving almost the same cross-validation performance. This selected model used 400 trees, a maximum depth of 24, a minimum leaf size of five, square-root predictor sampling at each split, and balanced class weights within each bootstrap sample. Table 3 summarizes the selected configuration and its spatial cross-validation performance within the development region.
 
-<Table 3: table_03_selected_model_and_spatial_cv_summary.md>
-
 The selected Random Forest achieved a mean spatial cross-validation Average Precision of 0.1216, with a standard deviation of 0.0424 across the five folds. This was about 5.35 times the no-skill Average Precision reference of 0.0227. Its mean ROC-AUC was 0.8498, with a standard deviation of 0.0306. The results therefore show better-than-baseline ranking of positive cells within the development-region spatial cross-validation, while the fold variation shows that performance differed across the spatial validation folds.
 
 These results describe model comparison and selection within the development region. The southern test region was not used during this process. Its separate held-out evaluation is reported in Section 4.3.
+
+<Table 3: table_03_selected_model_and_spatial_cv_summary.md>
