@@ -55,21 +55,25 @@
   - File: average_precision_against_baseline_for_regions.svg
 
 - Figure 6: Permutation importance results for the held-out test region
+  - Mentioned in: Section 4.3
+  - File: precision_recall_curve_test_region.svg
+
+- Figure 7: Permutation importance results for the held-out test region
   - Mentioned in: Section 4.4
   - File: permutation_importance_test_region.svg
 
-- Figure 7: Final fossil-potential surface without recorded occurrence markers
+- Figure 8: Final fossil-potential surface without recorded occurrence markers
   - Mentioned in: Section 4.5
   - File: final_fossil_potential_map_without_occurrences.svg
 
-- Figure 8: Final fossil-potential surface with recorded occurrence markers
+- Figure 9: Final fossil-potential surface with recorded occurrence markers
   - Mentioned in: Section 4.5
   - File: final_fossil_potential_map_with_occurrences.svg
 
-- Figure 9: Final-comparison percentile-rank difference map
+- Figure 10: Final-comparison percentile-rank difference map
   - Mentioned in: Section 4.6
   - File: final_vs_comparison_percentile_difference_map.svg
 
-- Figure 10: Spatial distribution of the high-potential background candidates
+- Figure 11: Spatial distribution of the high-potential background candidates
   - Mentioned in: Section 4.7
   - File: high_potential_background_candidates.svg
