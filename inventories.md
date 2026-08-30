@@ -28,9 +28,13 @@
   - Mentioned in: Section 4.6
   - File: table_07_final_vs_comparison_stability_overview.md
 
-- Table 8: Summary of high-potential background candidates
+- Table 8: Score and rank summary of high-potential background candidates
   - Mentioned in: Section 4.7
-  - File: table_08_high_potential_background_candidate_summary.md
+  - File: table_08_candidate_score_rank_summary.md
+
+- Table 8: Distance to psitive cells summary of high-potential background candidates
+  - Mentioned in: Section 4.7
+  - File: table_09_distance_to_positive_summary.md
 
 ## Figures
 
