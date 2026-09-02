@@ -23,7 +23,7 @@ Martin et al. 2012
 O’Connor 2022
 Oschmann 2026
 PBDB Data Service Documentation. List of fossil occurrences (n.d.): https://paleobiodb.org/data1.2/occs/list
-PBDB Occurrence Data Service (n.d.): https://paleobiodb.org/data1.2/occs/list.json?base_name=Dinosauria%5EAves&interval=Mesozoic&timerule=major&lngmin=-125.0&lngmax=-102.0&latmin=33.0&latmax=49.0&cc=US&show=coords%2Cclassext%2Cident%2Cloc%2Ctime%2Cstrat%2Clith%2Cenv%2Cref%2Ccoll&vocab=pbdb&order=id -> Table 1
+PBDB Data Service (n.d.): https://paleobiodb.org/data1.2/occs/list.json?base_name=Dinosauria%5EAves&interval=Mesozoic&timerule=major&lngmin=-125.0&lngmax=-102.0&latmin=33.0&latmax=49.0&cc=US&show=coords%2Cclassext%2Cident%2Cloc%2Ctime%2Cstrat%2Clith%2Cenv%2Cref%2Ccoll&vocab=pbdb&order=id -> Table 1
 Peters and McClennen 2016
 Peters et al. 2018
 Phillips et al. 2009
