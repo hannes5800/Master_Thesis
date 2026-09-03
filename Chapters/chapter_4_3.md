@@ -20,7 +20,7 @@ Figure 6 shows the precision–recall curve for the southern test region. Precis
 
 <Figure 6: precision_recall_curve_test_region.svg>
 
-However, precision drops quickly as recall increased, because more background-candidate cells are included. The curve nevertheless remains above the positive-share reference of 0.0267 for almost the entire recall range, which is consistent with the held-out Average Precision of 0.1988. At very high recall, precision moves closer to the reference level. This means that identifying nearly all recorded positive cells also requires including many background-candidate cells. The ranking is useful overall, but it does not clearly separate positive from background-candidate cells across the entire test region.  
+However, precision drops quickly as recall increases, because more background-candidate cells are included. The curve nevertheless remains above the positive-share reference of 0.0267 for almost the entire recall range, which is consistent with the held-out Average Precision of 0.1988. At very high recall, precision moves closer to the reference level. This means that identifying nearly all recorded positive cells also requires including many background-candidate cells. The ranking is useful overall, but it does not clearly separate positive from background-candidate cells across the entire test region.  
 
 Because background-candidate cells are not confirmed fossil absences, this decline in precision does not show that all highly ranked background cells are incorrect predictions.
 

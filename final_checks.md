@@ -19,6 +19,7 @@
 - Check Word document for `...` which was used in the markdown version
 - Check Word + all files for background-candidate cells WITH hyphen
 
+- describe/described that ; explain/s that ; showed ; states
 - Check temus form
 - Chapter 1.6, paragraph 2: "...documented query parameters..." -> is this done?
 Chapter 2 in general: check whether some things should be explained in footbotes (MaxEnt modeling, climate-enevelope,...)

@@ -1,12 +1,10 @@
 | Statistic | Value |
 | --- | --- |
-| Eligible scored cells | 33,536 |
 | Minimum score | 0.001730 |
 | Mean score | 0.168061 |
 | Median score | 0.070981 |
 | Maximum score | 0.963248 |
 | Standard deviation | 0.211429 |
-| Unique score values | 16,779 |
 | Exact zero scores | 0 |
 | Exact one scores | 0 |
 | 0% quantile | 0.001730 |

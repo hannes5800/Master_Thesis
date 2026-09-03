@@ -12,7 +12,7 @@ This led to 781 positive cells and 32,755 background-candidate cells that could 
 
 All 32,755 eligible background-candidate cells were retained, so no random background subsampling was applied. This keeps the modeling sample deterministic and preserves the complete Macrostrat-supported modeling area. The background was also not restricted to cells with predefined geological properties. Such a restriction would use some of the same geological information that the models are intended to learn and would therefore define part of the expected geological favorability before model fitting. Using the same complete background sample for all model families also keeps their comparison based on the same cells.
 
-A target-group background was not used either. Target-group approaches require records from a broader group that can represent comparable sampling effort and collection processes (Barber et al. 2022: 138-139; Phillips et al. 2009: 183, 193). No information about these processes were found, which is why no target-group background was used for this thesis. 
+A target-group background was not used either. Target-group approaches require records from a broader group that can represent comparable sampling effort and collection processes (Barber et al. 2022: 138-139; Phillips et al. 2009: 183, 193). No information about these processes was found, which is why no target-group background was used for this thesis. 
 
 Positive cells represent about 2.3% of the eligible modeling sample. The resulting class imbalance is addressed through the evaluation metrics and through weighted and unweighted model configurations described below.
 
