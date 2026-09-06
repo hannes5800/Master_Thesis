@@ -1,6 +1,9 @@
 # Checks to be done 
+- Mention query_macrostrat_lithology_definitions.py in thesis
+- Clean scr and scripts files
 - After completing Chapter 4: updating Chapter 1 thesis structure section and wording
 - Adding last execution to each Notebook
+- Remove unneeded imports
 - Typos and spelling error 
 - Capitalizing major nouns + headers + family names
 - Notebook 02: interpretation for plots
@@ -14,13 +17,13 @@
 - Doubled citaion, e.g. (Kaur et al. 2024: x) after paragraph was already introduced with Kaur (2024) []
 - Simple but academic wording 
 - Notebook 02: "svg" set in the beginning 
-- Notebook 02: apply set_aspect to figures 
 - Notebook 03: "svg" set in the beginning 
-- Check Word document for `...` which was used in the markdown version
+- Check Word document for `...` which was used in the markdown version -> done
+- Remove unused abbreviations from abbreviations list
 - Check Word + all files for background-candidate cells WITH hyphen
 
 - describe/described that ; explain/s that ; showed ; states
-- Check temus form
+- Check tempus form
 - Chapter 1.6, paragraph 2: "...documented query parameters..." -> is this done?
 Chapter 2 in general: check whether some things should be explained in footbotes (MaxEnt modeling, climate-enevelope,...)
 - Chapter 2.1.4 -> remove last paragraph because sampling-related predictor are not used...?
@@ -47,41 +50,54 @@ Chapter 2 in general: check whether some things should be explained in footbotes
 - fossil potential or fossil-potential -> other words with or without hyphen
 - "...no only..." always before the verb...?
 
-This should be done after the full-thesis audit, not before, because otherwise we may polish sentences that later need to be changed.
-
-1. Table and figure numbering/caption audit.
-2. Bibliography and citation audit.
-3. Front matter / appendix / reproducibility statement decisions.
-4. Final language pass.
-5. Final Word formatting and cross-reference check.
-6. Notebook cleanup/refactoring, only after the thesis text is stable.
 ---
-1. Assemble the full Word document.
-2. Insert figures and tables with captions.
-3. Add the abbreviation list.
-4. Add the reproducibility appendix.
-5. Build the final formatted reference list.
-6. Update TOC, list of figures, and list of tables.
-7. Do the notebook ValueError/refactoring cleanup.
-8. Re-run notebooks and confirm outputs did not change.
-9. Final language, formatting, and consistency pass.
 
-Okay I can show you everything but before upload the documents I want to mention a few very important aspects:
-1. The notebooks use some helper functions that I defined and I did put them in modules in a separate src folder. This was just for convenience and as I'm not discussing these helper finctions and modules in my thesis, this may not be relevant for revising the text, but if you still need to seem them, please let me know.
+General:
+- Structure: Notebook 01 has 22 headings, Notebook 02 has 70, and Notebook 03 has 36. Notebook 02 is clearly the most heavily structured, especially Sections 8 and 9. The 8.6.1/8.6.2 hierarchy is not inherently wrong, but some fourth-level headings are unnecessary. Notebook 01 has the opposite small inconsistency: Section 12 contains an unnumbered ### Selection of lithology features subsection. We should normalize this intentionally rather than force all three notebooks to have the same depth.
 
-2. Initially the notebooks contained some words or phrases that I didn't like. I therefore updated the wording already but the thesis still contains some of the initial wording. Here are the changes I made in the notebooks, further possible refinements are placed in parentheses:
-- replace/avoid word "production" (e.g. production surface), use "final" or "main" instead (e.g. final map)
-- remove word "diagnostic" (e.g. diagnostic surface), use "comparison" instead (e.g. comparison surface)
-- remove the word "robust", so just use "high-potential"
-- replace "calibrated probabilities" by "real probabilities"
-- removing hyphen for "fossil-..." when the word is not used as a adjective 
-- "production-diagnostic comparison" to "stability comparison"
-- "fossil-potential" to fossil potential (maybe other nouns without hyphen as well for consistency)
-- (check that the word "prediction" is used carefully)
-- ("surface" -> currently still used to avoid reusing "map" always but not sure if "surface" is too abstract)
+- Validation checks: your concern about raise ValueError(...) is justified. Notebook 01 contains 26 ValueError raises plus 13 assertions; Notebook 02 contains 302 ValueError raises; Notebook 03 contains 132. Many are valuable safeguards, but some sections clearly over-check information that was already established. For example, Notebook 02's final output-verification section alone contains a large number of repeated exact checks, and Notebook 03 has one handover-validation cell with 38 raises. We can reduce this substantially without weakening reproducibility.
 
-It could also be the case that I missed something when I revised the notebooks, so if you discover anything, please let me know. For the remaining thesis text revision, I also want to adapt these revisions. Also, if you find ay wording in the notebook that you don't understand or don't know what it means, please let me know. 
+- Redundant code: Notebook 02 contains several highly similar model-evaluation blocks between the initial and refinement stages. I do not want to refactor these automatically, because a large rewrite could create risk without changing the science, but we should decide whether some repetition can be safely reduced. Notebook 01 and Notebook 03 contain much less code duplication.
 
-3. I also would like to make a final overall revision for the notebooks, especially to simplify the wording, remove repetitions, and of course to revise any hard errors or mistake. But the question is when we should do that. Should we do it after we completely finished the thesis text revision or should we do everything in parallel?
+- Unused imports: at least two are clearly unnecessary already: numpy as np in Notebook 01 and spearmanr in Notebook 03.
 
-Finally, I want to mention that it is crucial that you inspect all files very thoroughly as these files are the basis for the remaining thesis text. So plese take your time to understand everything.
+- Thesis consistency: several notebook markdown references still use the old figure numbers from before the precision–recall figure was added. For example, Notebook 02 still calls the held-out map Figure 2 and the permutation-importance plot Figure 5, while they are now Figures 3 and 7. Notebook 03 still calls its maps Figures 6–9 instead of the finalized Figures 8–11. These definitely need correction.
+
+- Terminology: Notebook 03 still repeatedly calls the final surface the “main surface” or “main model.” The finalized thesis consistently uses final surface/final map and comparison surface, so Notebook 03 should be aligned.
+
+- One substantive reproducibility point in Notebook 02: the markdown after formal model selection says that additional exploratory Random Forest and HistGradientBoosting checks were conducted, but the actual code/results for those additional checks are not present in the notebook. Because the thesis also mentions those checks, we need to decide later whether to include their implementation/results or change how they are documented. I would not leave a final notebook claiming a computational check that the notebook itself cannot reproduce.
+
+
+- Potentially optional cells: I already see candidates we should evaluate rather than automatically keep—for example the ROC-curve figure in Notebook 02, which is not used in the thesis, and the top-ranked candidate preview in Notebook 03, which is useful for inspection but is not an official thesis result. We will decide based on whether they add genuine audit/interpretive value.
+
+---
+Proposed final structure for Notebook 01
+1. Imports and project paths
+2. Load and verify setup outputs
+3. Inspect raw PBDB occurrence records
+    3.1 Raw table structure
+    3.2 Basic consistency and spatial checks
+4. PBDB audit
+    4.1 Avian-related records
+    4.2 Ichnotaxa and form taxa
+    4.3 Identification uncertainty and taxonomic resolution
+    4.4 Audit summary
+5. PBDB retention decision
+6. Grid assignment and target-label construction
+7. Save PBDB audit and target-label outputs
+8. Macrostrat responses
+    8.1 Load and verify raw responses
+    8.2 Parse geologic-unit responses
+9. Geological feature construction and selection
+    9.1 First-unit and age features
+    9.2 Lithology identifiers and definitions
+    9.3 Select the lithology representation
+    9.4 Build the grid-level Macrostrat feature table
+10. Combine PBDB labels and geological features
+11. Initial EDA
+    11.1 Dataset structure and missing values
+    11.2 Geological feature summaries by target label
+12. Final dataset documentation and outputs
+    12.1 Initial modeling dataset overview
+    12.2 Save data and metadata
+    12.3 Verify saved outputs

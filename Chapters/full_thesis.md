@@ -339,7 +339,7 @@ The grid forms the basis of the later presence-background dataset. A cell is lab
 
 This thesis uses two main public data sources. The Paleobiology Database (PBDB) was queried for fossil occurrence records, and Macrostrat was queried for geological information at the grid-cell centroids. PBDB provides the records used to construct the target labels, while Macrostrat provides geological data used to construct geological predictor candidates. Both sources were accessed through public APIs, and the downloaded source data and query metadata were saved before later processing.
 
-Using public data sources supports reproducibility. However, both databases are updated over time, so their current contents may differ from the data used in this thesis. This thesis is based on a specific data snapshot, and the corresponding query parameters, request URLs, retrieval dates, and source files were saved as part of the workflow. The PBDB and Macrostrat data used in this thesis were retrieved on 8 July 2026.
+Using public data sources supports reproducibility. However, both databases are updated over time, so their current contents may differ from the data used in this thesis. This thesis is based on a specific data snapshot, and the corresponding query parameters, request URLs, retrieval dates, and source files were saved as part of the workflow. The PBDB and Macrostrat data used in this thesis were retrieved on 8 July 2026. The Macrostrat lithology definitions used to resolve standardized lithology identifiers were saved separately together with their metadata.
 
 ### 3.2.1 Paleobiology Database
 
@@ -415,7 +415,7 @@ Several geological predictor candidates were constructed from the first returned
 
 Boolean age-overlap features were created for the Mesozoic and its periods Cretaceous, Jurassic, and Triassic. These features indicate whether the geological unit overlaps any of the time intervals. The boundary values follow the International Chronostratigraphic Chart v2026/06. The Mesozoic is defined as 66.0 to 251.902 Ma, the Cretaceous as 66.0 to 143.1 Ma, the Jurassic as 143.1 to 201.4 Ma, and the Triassic as 201.4 to 251.902 Ma (International Commission on Stratigraphy 2026). The overlap check used a strict rule because a unit had to overlap an interval rather than only touch its boundary. For example, a unit that only touched the Mesozoic boundary at 66 Ma was not classified as overlapping the Mesozoic.
 
-Lithology features were constructed from the standardized identifiers in the selected unit's `macrostrat_liths` field. The identifiers were resolved through the Macrostrat lithology definitions, which provide name, group, type, and broad class information. The data contained 96 lithology IDs and names, 13 types, eight non-empty groups, and three classes.
+Lithology features were constructed from the standardized identifiers in the selected unit's macrostrat_liths field. The identifiers were resolved through a separately saved snapshot of the Macrostrat lithology definitions, which provide name, group, type, and broad class information. The data contained 96 lithology IDs and names, 13 types, eight non-empty groups, and three classes.
 
 Name-level indicators were not retained because the name frequencies had a long-tail distribution. This means common names such as sandstone and shale occurred in many grid cells, whereas several specific names occurred in only one or a few cells. The group level was also not retained because it contained missing values and combined different classification concepts. 
 

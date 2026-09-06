@@ -1,6 +1,6 @@
 {
   "notebook": "01_dataset_construction_and_eda.ipynb",
-  "created_at_utc": "2026-08-26T09:18:10.740905+00:00",
+  "created_at_utc": "2026-09-06T19:49:32.828480+00:00",
   "outputs": {
     "macrostrat_units_parsed": "data\\interim\\macrostrat_units_parsed.parquet",
     "macrostrat_grid_features": "data\\interim\\macrostrat_grid_features.parquet",
@@ -25,11 +25,13 @@
     "n_positive_cells": 783,
     "n_background_candidate_cells": 36017,
     "n_cells_with_macrostrat_record": 33536,
-    "n_cells_without_macrostrat_record": 3264
+    "n_cells_without_macrostrat_record": 3264,
+    "n_positive_cells_with_macrostrat_record": 781,
+    "n_background_candidate_cells_with_macrostrat_record": 32755
   },
   "target_label_interpretation": {
     "target_label_1": "The grid cell contains at least one retained PBDB target occurrence.",
-    "target_label_0": "The grid cell contains no retained PBDB target occurrence record. This is a background label, not a confirmed absence."
+    "target_label_0": "The grid cell contains no retained PBDB target occurrence record. This is not a confirmed absence."
   },
   "column_groups": {
     "identifier": [
@@ -45,8 +47,10 @@
       "centroid_lng",
       "centroid_lat"
     ],
+    "response": [
+      "target_label"
+    ],
     "target_derived": [
-      "target_label",
       "has_target_record",
       "n_target_occurrences"
     ],
@@ -102,6 +106,7 @@
     "n_macrostrat_units": "Number of Macrostrat unit records returned at the grid-cell centroid.",
     "n_lith_ids": "Number of unique standardized Macrostrat lithology IDs associated with the first returned unit.",
     "lithology_definitions_endpoint": "https://macrostrat.org/api/v2/defs/lithologies?all",
+    "lithology_definitions_snapshot": "data/raw/macrostrat_lithology_definitions_raw.json",
     "selected_lithology_classes": [
       "sedimentary",
       "igneous",
@@ -177,23 +182,23 @@
     {
       "column": "macrostrat_best_int_name",
       "n_missing": 4119,
-      "n_missing_for_cells_with_macrostrat_record": 855,
-      "n_missing_for_cells_without_macrostrat_record": 3264,
-      "share_missing_in_total": 0.11192934782608696
+      "n_missing_with_macrostrat_record": 855,
+      "n_missing_without_macrostrat_record": 3264,
+      "share_missing": 0.11192934782608696
     },
     {
       "column": "macrostrat_t_age",
       "n_missing": 3523,
-      "n_missing_for_cells_with_macrostrat_record": 259,
-      "n_missing_for_cells_without_macrostrat_record": 3264,
-      "share_missing_in_total": 0.09573369565217392
+      "n_missing_with_macrostrat_record": 259,
+      "n_missing_without_macrostrat_record": 3264,
+      "share_missing": 0.09573369565217392
     },
     {
       "column": "macrostrat_b_age",
       "n_missing": 3523,
-      "n_missing_for_cells_with_macrostrat_record": 259,
-      "n_missing_for_cells_without_macrostrat_record": 3264,
-      "share_missing_in_total": 0.09573369565217392
+      "n_missing_with_macrostrat_record": 259,
+      "n_missing_without_macrostrat_record": 3264,
+      "share_missing": 0.09573369565217392
     }
   ],
   "summary_tables": {
@@ -207,14 +212,6 @@
         "value": 38
       },
       {
-        "property": "unique_cell_ids",
-        "value": 36800
-      },
-      {
-        "property": "duplicated_cell_ids",
-        "value": 0
-      },
-      {
         "property": "positive_cells",
         "value": 783
       },
@@ -223,12 +220,28 @@
         "value": 36017
       },
       {
-        "property": "has_macrostrat_record",
+        "property": "cells_with_macrostrat_record",
         "value": 33536
       },
       {
-        "property": "has_no_macrostrat_record",
+        "property": "positive_cells_with_macrostrat_record",
+        "value": 781
+      },
+      {
+        "property": "background_candidate_cells_with_macrostrat_record",
+        "value": 32755
+      },
+      {
+        "property": "cells_without_macrostrat_record",
         "value": 3264
+      },
+      {
+        "property": "positive_cells_without_macrostrat_record",
+        "value": 2
+      },
+      {
+        "property": "background_candidate_cells_without_macrostrat_record",
+        "value": 3262
       }
     ],
     "combined_dataset_summary": [

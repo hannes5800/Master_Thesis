@@ -13,7 +13,7 @@ from src.pbdb import (  # noqa: E402
     fetch_pbdb_occurrences,
     print_download_summary,
     write_json_snapshot,
-    write_records_parquet,
+    write_records_parquet
 )
 
 # Query parameters for PBDB Data Service: List of fossil occurrences
@@ -29,7 +29,7 @@ PBDB_TARGET_PARAMS = {
     "cc": "US",
     "show": "coords,classext,ident,loc,time,strat,lith,env,ref,coll",
     "vocab": "pbdb",
-    "order": "id",
+    "order": "id"
 }
 
 DEFAULT_JSON_PATH = PROJECT_ROOT / "data" / "raw" / "pbdb_target_occurrences_raw.json"
@@ -44,27 +44,27 @@ def parse_args() -> argparse.Namespace:
         "--out-json",
         type=Path,
         default=DEFAULT_JSON_PATH,
-        help="Output path for the raw PBDB JSON snapshot",
+        help="Output path for the raw PBDB JSON snapshot"
     )
 
     parser.add_argument(
         "--out-parquet",
         type=Path,
         default=DEFAULT_PARQUET_PATH,
-        help="Output path for the raw PBDB Parquet convenience table",
+        help="Output path for the raw PBDB Parquet convenience table"
     )
 
     parser.add_argument(
         "--no-parquet",
         action="store_true",
-        help="Skip writing the Parquet convenience table",
+        help="Skip writing the Parquet convenience table"
     )
 
     parser.add_argument(
         "--timeout",
         type=int,
         default=120,
-        help="PBDB request timeout in seconds",
+        help="PBDB request timeout in seconds"
     )
 
     return parser.parse_args()
@@ -76,7 +76,7 @@ def main() -> None:
 
     records, metadata = fetch_pbdb_occurrences(
         params=PBDB_TARGET_PARAMS,
-        timeout=args.timeout,
+        timeout=args.timeout
     )
 
     snapshot = build_snapshot(records=records, metadata=metadata)
@@ -92,7 +92,7 @@ def main() -> None:
     print_download_summary(
         snapshot=written_snapshot,
         json_path=args.out_json,
-        parquet_path=parquet_path,
+        parquet_path=parquet_path
     )
 
 

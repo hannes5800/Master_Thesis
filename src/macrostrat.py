@@ -9,6 +9,7 @@ import requests
 
 MACROSTRAT_MAP_UNITS_URL = "https://macrostrat.org/api/v2/geologic_units/map"
 MACROSTRAT_API_DOC_URL = "https://macrostrat.org/api"
+MACROSTRAT_LITHOLOGY_DEFINITIONS_URL = "https://macrostrat.org/api/v2/defs/lithologies?all"
 
 REQUIRED_GRID_COLUMNS = [
     "cell_id",
@@ -265,4 +266,19 @@ def write_metadata_json(path: Path, metadata: dict[str, Any]) -> None:
 
     with path.open("w", encoding="utf-8") as file:
         json.dump(metadata, file, indent=2, ensure_ascii=False)
-        
+
+def fetch_macrostrat_lithology_definitions(session: requests.Session, timeout: int = 30) -> dict[str, Any]:
+    """Query the Macrostrat lithology-definitions endpoint."""
+    response = session.get(MACROSTRAT_LITHOLOGY_DEFINITIONS_URL, timeout=timeout)
+    response.raise_for_status()
+    response_json = response.json()
+
+    if not isinstance(response_json, dict):
+        raise ValueError("Macrostrat lithology definitions response is not a JSON object.")
+
+    definition_records = response_json.get("success", {}).get("data")
+
+    if not isinstance(definition_records, list):
+        raise ValueError("Macrostrat lithology definitions response does not contain 'success.data' as a list.")
+
+    return response_json

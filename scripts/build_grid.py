@@ -14,7 +14,7 @@ from src.grid import (  # noqa: E402
     build_degree_grid,
     compute_grid_shape,
     write_grid_parquet,
-    write_metadata_json,
+    write_metadata_json
 )
 
 DEFAULT_GRID_PATH = PROJECT_ROOT / "data" / "interim" / "grid_cells.parquet"
@@ -29,49 +29,49 @@ def parse_args() -> argparse.Namespace:
         "--lng-min",
         type=float,
         default=DEFAULT_BBOX[0],
-        help="Minimum longitude of the study area.",
+        help="Minimum longitude of the study area."
     )
 
     parser.add_argument(
         "--lng-max",
         type=float,
         default=DEFAULT_BBOX[1],
-        help="Maximum longitude of the study area.",
+        help="Maximum longitude of the study area."
     )
 
     parser.add_argument(
         "--lat-min",
         type=float,
         default=DEFAULT_BBOX[2],
-        help="Minimum latitude of the study area.",
+        help="Minimum latitude of the study area."
     )
 
     parser.add_argument(
         "--lat-max",
         type=float,
         default=DEFAULT_BBOX[3],
-        help="Maximum latitude of the study area.",
+        help="Maximum latitude of the study area."
     )
 
     parser.add_argument(
         "--resolution",
         type=float,
         default=DEFAULT_RESOLUTION,
-        help="Grid resolution in decimal degrees.",
+        help="Grid resolution in decimal degrees."
     )
 
     parser.add_argument(
         "--out-grid",
         type=Path,
         default=DEFAULT_GRID_PATH,
-        help="Output path for the grid Parquet file.",
+        help="Output path for the grid Parquet file."
     )
 
     parser.add_argument(
         "--out-metadata",
         type=Path,
         default=DEFAULT_METADATA_PATH,
-        help="Output path for the grid metadata JSON file.",
+        help="Output path for the grid metadata JSON file."
     )
 
     return parser.parse_args()
@@ -98,7 +98,7 @@ def main() -> None:
         lng_max=args.lng_max,
         lat_min=args.lat_min,
         lat_max=args.lat_max,
-        resolution=args.resolution,
+        resolution=args.resolution
     )
 
     write_grid_parquet(args.out_grid, grid)
@@ -112,7 +112,7 @@ def main() -> None:
             "lng_min": args.lng_min,
             "lng_max": args.lng_max,
             "lat_min": args.lat_min,
-            "lat_max": args.lat_max,
+            "lat_max": args.lat_max
         },
         "resolution_degrees": args.resolution,
         "crs": DEFAULT_CRS,
@@ -144,7 +144,7 @@ def main() -> None:
             "The grid is a regular longitude-latitude grid in EPSG:4326. "
             "Grid cells are measured in decimal degrees and are not equal-area "
             "cells in kilometres. Centroids are used as Macrostrat query points."
-        ),
+        )
     }
 
     write_metadata_json(args.out_metadata, metadata)

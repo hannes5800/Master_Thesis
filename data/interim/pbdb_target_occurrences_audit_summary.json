@@ -37,44 +37,29 @@
   },
   "label_interpretation": {
     "target_label_1": "Grid cell contains at least one retained PBDB target occurrence.",
-    "target_label_0": "Grid cell has no retained PBDB target occurrence record. This is a background label, not a confirmed absence."
+    "target_label_0": "Grid cell has no retained PBDB target occurrence record. This is not a confirmed absence."
   },
   "audit_tables": {
     "input_check_summary": [
       {
-        "check": "raw_records",
-        "count": 5053,
-        "notes": "Total records loaded from the raw PBDB Parquet file."
+        "check": "total_records",
+        "count": 5053
       },
       {
-        "check": "unique_occurrence_no",
-        "count": 5053,
-        "notes": "Unique PBDB occurrence identifiers."
-      },
-      {
-        "check": "duplicate_occurrence_no",
-        "count": 0,
-        "notes": "Duplicate occurrence identifiers. Expected value is usually 0."
-      },
-      {
-        "check": "records_with_numeric_coordinates",
-        "count": 5053,
-        "notes": "Records with valid numeric longitude and latitude."
+        "check": "duplicate_occurrence_ids",
+        "count": 0
       },
       {
         "check": "records_without_numeric_coordinates",
-        "count": 0,
-        "notes": "Records without valid numeric longitude or latitude."
-      },
-      {
-        "check": "records_inside_study_bbox",
-        "count": 5053,
-        "notes": "Records inside the inclusive study area bbox."
+        "count": 0
       },
       {
         "check": "records_outside_study_bbox",
-        "count": 0,
-        "notes": "Records outside the bbox or without valid coordinates."
+        "count": 0
+      },
+      {
+        "check": "records_without_US_country_code",
+        "count": 0
       }
     ],
     "pbdb_audit_summary": [
@@ -132,32 +117,10 @@
         "n_records": 4560
       }
     ],
-    "retained_excluded_summary": [
-      {
-        "category": "raw_records",
-        "n_records": 5053
-      },
-      {
-        "category": "retained_primary_target_records",
-        "n_records": 4560
-      },
-      {
-        "category": "excluded_records",
-        "n_records": 493
-      }
-    ],
     "assignment_summary": [
       {
         "category": "retained_primary_target_records",
         "n_records": 4560
-      },
-      {
-        "category": "assigned_inside_grid",
-        "n_records": 4560
-      },
-      {
-        "category": "not_assigned_to_grid",
-        "n_records": 0
       },
       {
         "category": "unique_positive_grid_cells",

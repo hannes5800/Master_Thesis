@@ -1,0 +1,9 @@
+{
+  "source": "Macrostrat",
+  "endpoint": "https://macrostrat.org/api/v2/defs/lithologies?all",
+  "retrieved_at_utc": "2026-09-06T11:07:15+00:00",
+  "output_json_path": "data/raw/macrostrat_lithology_definitions_raw.json",
+  "n_definition_records": 214,
+  "script": "scripts/query_macrostrat_lithology_definitions.py",
+  "snapshot_role": "raw_macrostrat_lithology_definitions_snapshot"
+}

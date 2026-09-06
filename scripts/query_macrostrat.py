@@ -44,62 +44,62 @@ def parse_args() -> argparse.Namespace:
         "--grid",
         type=Path,
         default=DEFAULT_GRID_PATH,
-        help="Input grid Parquet file.",
+        help="Input grid Parquet file."
     )
 
     parser.add_argument(
         "--out-jsonl",
         type=Path,
         default=DEFAULT_JSONL_PATH,
-        help="Output JSONL path for raw Macrostrat responses.",
+        help="Output JSONL path for raw Macrostrat responses."
     )
 
     parser.add_argument(
         "--out-metadata",
         type=Path,
         default=DEFAULT_METADATA_PATH,
-        help="Output JSON path for Macrostrat query metadata.",
+        help="Output JSON path for Macrostrat query metadata."
     )
 
     parser.add_argument(
         "--scale",
         default="medium",
-        help="Macrostrat map scale parameter.",
+        help="Macrostrat map scale parameter."
     )
 
     parser.add_argument(
         "--timeout",
         type=int,
         default=60,
-        help="Request timeout in seconds.",
+        help="Request timeout in seconds."
     )
 
     parser.add_argument(
         "--max-retries",
         type=int,
         default=3,
-        help="Number of retries after the first request attempt.",
+        help="Number of retries after the first request attempt."
     )
 
     parser.add_argument(
         "--retry-sleep-seconds",
         type=float,
         default=2.0,
-        help="Seconds to wait between retry attempts.",
+        help="Seconds to wait between retry attempts."
     )
 
     parser.add_argument(
         "--sleep-seconds",
         type=float,
         default=0.05,
-        help="Seconds to wait between cell queries.",
+        help="Seconds to wait between cell queries."
     )
 
     parser.add_argument(
         "--progress-every",
         type=int,
         default=250,
-        help="Print progress after this many queried cells.",
+        help="Print progress after this many queried cells."
     )
 
     parser.add_argument(
@@ -107,20 +107,20 @@ def parse_args() -> argparse.Namespace:
         type=int,
         nargs="+",
         default=None,
-        help="Optional list of specific cell IDs to query.",
+        help="Optional list of specific cell IDs to query."
     )
 
     parser.add_argument(
         "--max-cells",
         type=int,
         default=None,
-        help="Optional maximum number of cells to query in this run.",
+        help="Optional maximum number of cells to query in this run."
     )
 
     parser.add_argument(
         "--overwrite",
         action="store_true",
-        help="Delete existing output files before querying.",
+        help="Delete existing output files before querying."
     )
 
     return parser.parse_args()
@@ -231,14 +231,14 @@ def main() -> None:
         "completed_statuses": sorted(COMPLETED_STATUSES),
         "query_parameters_fixed": {
             "scale": args.scale,
-            "format": "json",
+            "format": "json"
         },
         "grid_columns_used": [
             "cell_id",
             "row",
             "col",
             "centroid_lng",
-            "centroid_lat",
+            "centroid_lat"
         ],
         "script": "scripts/query_macrostrat.py",
         "snapshot_role": "raw_macrostrat_grid_cell_response_snapshot",
@@ -247,7 +247,7 @@ def main() -> None:
             "geologic-unit parsing, age-overlap calculation, or feature engineering. "
             "The JSONL file is append-based. If a cell is retried after an earlier error, "
             "the latest record for that cell should be used during parsing."
-        ),
+        )
     }
 
     write_metadata_json(args.out_metadata, metadata)

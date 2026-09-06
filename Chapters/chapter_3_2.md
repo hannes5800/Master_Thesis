@@ -2,7 +2,7 @@
 
 This thesis uses two main public data sources. The Paleobiology Database (PBDB) was queried for fossil occurrence records, and Macrostrat was queried for geological information at the grid-cell centroids. PBDB provides the records used to construct the target labels, while Macrostrat provides geological data used to construct geological predictor candidates. Both sources were accessed through public APIs, and the downloaded source data and query metadata were saved before later processing.
 
-Using public data sources supports reproducibility. However, both databases are updated over time, so their current contents may differ from the data used in this thesis. This thesis is based on a specific data snapshot, and the corresponding query parameters, request URLs, retrieval dates, and source files were saved as part of the workflow. The PBDB and Macrostrat data used in this thesis were retrieved on 8 July 2026.
+Using public data sources supports reproducibility. However, both databases are updated over time, so their current contents may differ from the data used in this thesis. This thesis is based on a specific data snapshot, and the corresponding query parameters, request URLs, retrieval dates, and source files were saved as part of the workflow. The PBDB and Macrostrat data used in this thesis were retrieved on 8 July 2026. The Macrostrat lithology definitions used to resolve standardized lithology identifiers were saved separately together with their metadata.
 
 ### 3.2.1 Paleobiology Database
 
