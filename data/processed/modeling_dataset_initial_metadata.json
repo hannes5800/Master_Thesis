@@ -1,11 +1,21 @@
 {
   "notebook": "01_dataset_construction_and_eda.ipynb",
-  "created_at_utc": "2026-09-06T19:49:32.828480+00:00",
+  "created_at_utc": "2026-09-07T10:10:06.145525+00:00",
+  "inputs": {
+    "pbdb_raw_json": "data/raw/pbdb_target_occurrences_raw.json",
+    "pbdb_raw_parquet": "data/raw/pbdb_target_occurrences_raw.parquet",
+    "grid": "data/interim/grid_cells.parquet",
+    "grid_metadata": "data/interim/grid_cells_metadata.json",
+    "macrostrat_raw_responses": "data/raw/macrostrat_grid_cell_responses_raw.jsonl",
+    "macrostrat_query_metadata": "data/raw/macrostrat_grid_cell_responses_metadata.json",
+    "macrostrat_lithology_definitions": "data/raw/macrostrat_lithology_definitions_raw.json",
+    "macrostrat_lithology_definitions_metadata": "data/raw/macrostrat_lithology_definitions_metadata.json"
+  },
   "outputs": {
-    "macrostrat_units_parsed": "data\\interim\\macrostrat_units_parsed.parquet",
-    "macrostrat_grid_features": "data\\interim\\macrostrat_grid_features.parquet",
-    "modeling_dataset_initial": "data\\processed\\modeling_dataset_initial.parquet",
-    "modeling_dataset_initial_metadata": "data\\processed\\modeling_dataset_initial_metadata.json"
+    "macrostrat_units_parsed": "data/interim/macrostrat_units_parsed.parquet",
+    "macrostrat_grid_features": "data/interim/macrostrat_grid_features.parquet",
+    "modeling_dataset_initial": "data/processed/modeling_dataset_initial.parquet",
+    "modeling_dataset_initial_metadata": "data/processed/modeling_dataset_initial_metadata.json"
   },
   "grid": {
     "n_cells": 36800,

@@ -1,4 +1,5 @@
 # Checks to be done 
+- All text in thesis black -> cgeck for red marked text
 - Mention query_macrostrat_lithology_definitions.py in thesis
 - Clean scr and scripts files
 - After completing Chapter 4: updating Chapter 1 thesis structure section and wording
@@ -69,35 +70,3 @@ General:
 
 
 - Potentially optional cells: I already see candidates we should evaluate rather than automatically keep—for example the ROC-curve figure in Notebook 02, which is not used in the thesis, and the top-ranked candidate preview in Notebook 03, which is useful for inspection but is not an official thesis result. We will decide based on whether they add genuine audit/interpretive value.
-
----
-Proposed final structure for Notebook 01
-1. Imports and project paths
-2. Load and verify setup outputs
-3. Inspect raw PBDB occurrence records
-    3.1 Raw table structure
-    3.2 Basic consistency and spatial checks
-4. PBDB audit
-    4.1 Avian-related records
-    4.2 Ichnotaxa and form taxa
-    4.3 Identification uncertainty and taxonomic resolution
-    4.4 Audit summary
-5. PBDB retention decision
-6. Grid assignment and target-label construction
-7. Save PBDB audit and target-label outputs
-8. Macrostrat responses
-    8.1 Load and verify raw responses
-    8.2 Parse geologic-unit responses
-9. Geological feature construction and selection
-    9.1 First-unit and age features
-    9.2 Lithology identifiers and definitions
-    9.3 Select the lithology representation
-    9.4 Build the grid-level Macrostrat feature table
-10. Combine PBDB labels and geological features
-11. Initial EDA
-    11.1 Dataset structure and missing values
-    11.2 Geological feature summaries by target label
-12. Final dataset documentation and outputs
-    12.1 Initial modeling dataset overview
-    12.2 Save data and metadata
-    12.3 Verify saved outputs
