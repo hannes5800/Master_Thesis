@@ -1,5 +1,5 @@
 {
-  "signature": "1f6dcf932343be10fbbd84d599635628e6ec9d1484db9edc5827f0e981153bd1",
+  "signature": "a0e721fb7db3472a99b2308ebd02856695406209ea68ef1c44b2b7a7e720d6ff",
   "settings": {
     "binary_predictor_columns": [
       "first_unit_overlaps_mesozoic",
@@ -88,7 +88,7 @@
     "categorical_predictor_columns": [
       "macrostrat_best_int_name"
     ],
-    "checkpoint_schema_version": 1,
+    "development_data_signature": "e305a898b3885f955fa32dd5396061a67b96b621e73e3a950cb1933106403f54",
     "development_fold_signature": "073c04d438a0fc74bc81d4db61fc6cb881938f37deb4e1b730a4d175efdafffd",
     "notebook": "02_modeling_and_validation.ipynb",
     "numeric_predictor_columns": [
@@ -99,6 +99,7 @@
       "macrostrat_t_age",
       "macrostrat_b_age"
     ],
+    "pandas_version": "3.0.4",
     "parameter_configurations": {
       "hist_gradient_boosting": [
         {

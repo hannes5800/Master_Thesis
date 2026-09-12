@@ -1,5 +1,5 @@
 {
-  "signature": "6d5f9afbc0d1295ae4e80730dfc101772ea6d63a69853b46235d72b3e5d90f41",
+  "signature": "caae61b2d3c4c21044c9ec6e4532595da1a2b5de784f433935f00ba366ebd94d",
   "settings": {
     "analysis_stage": "held_out_permutation_importance",
     "binary_predictor_columns": [
@@ -27,10 +27,9 @@
     "categorical_predictor_columns": [
       "macrostrat_best_int_name"
     ],
-    "checkpoint_schema_version": 1,
-    "development_data_signature": "0342291f48646afa529e63aa419a3e0bba58fbb6ffa0e4fe3d5b301cdfa8b33f",
+    "development_data_signature": "e305a898b3885f955fa32dd5396061a67b96b621e73e3a950cb1933106403f54",
     "evaluation_partition": "held_out_test",
-    "held_out_data_signature": "5a0464b84922f39daf6ab2fbf9414036264a9eeba8314869849fd7d0f578dd17",
+    "held_out_data_signature": "298959bbe6cbe4be41098c513ca5bfa3d03465b64fdcd1e52274cd112bde5fe4",
     "n_repeats": 20,
     "notebook": "02_modeling_and_validation.ipynb",
     "numeric_predictor_columns": [
@@ -41,6 +40,7 @@
       "macrostrat_t_age",
       "macrostrat_b_age"
     ],
+    "pandas_version": "3.0.4",
     "permutation_level": "original predictor columns before preprocessing",
     "predictor_columns": [
       "centroid_lng",
@@ -83,6 +83,7 @@
     "scikit_learn_version": "1.9.0",
     "scoring_metric": "average_precision",
     "selected_configuration_id": "random_forest_06",
+    "selected_configuration_stage": "initial_search",
     "selected_model_family": "Random Forest",
     "selected_model_parameters": {
       "bootstrap": true,

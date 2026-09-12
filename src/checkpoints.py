@@ -38,30 +38,19 @@ def _normalize_for_json(value: Any) -> Any:
 
         return value
 
-    raise TypeError(
-        f"Unsupported checkpoint-metadata type: {type(value).__name__}"
-    )
+    raise TypeError(f"Unsupported checkpoint-metadata type: {type(value).__name__}")
 
 
 def make_signature(value: Any) -> str:
     """Create a reproducible SHA-256 signature from JSON-compatible content."""
 
     normalized_value = _normalize_for_json(value)
-
-    serialized_value = json.dumps(
-        normalized_value,
-        sort_keys=True,
-        separators=(",", ":"),
-        ensure_ascii=False
-    )
+    serialized_value = json.dumps(normalized_value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 
     return hashlib.sha256(serialized_value.encode("utf-8")).hexdigest()
 
 
-def prepare_checkpoint_stage(
-    checkpoint_directory: Path,
-    settings: dict[str, Any]
-) -> str:
+def prepare_checkpoint_stage(checkpoint_directory: Path, settings: dict[str, Any]) -> str:
     """Create or validate the metadata for one checkpoint stage."""
 
     checkpoint_directory.mkdir(parents=True, exist_ok=True)
@@ -83,17 +72,23 @@ def prepare_checkpoint_stage(
         if existing_signature != expected_signature:
             raise ValueError(
                 "The checkpoint metadata does not match the current experiment. "
-                "Use a new checkpoint directory or remove the old checkpoint "
-                "before rerunning the changed setup."
+                "Use a new checkpoint directory or remove the old checkpoint before rerunning the changed setup."
             )
     else:
+        existing_checkpoint_files = [
+            path
+            for path in checkpoint_directory.iterdir()
+            if path.is_file()
+        ]
+
+        if existing_checkpoint_files:
+            raise ValueError(
+                "Checkpoint result files exist without checkpoint metadata. "
+                "Remove the complete checkpoint stage or use a new checkpoint directory before rerunning."
+            )
+        
         temporary_path = metadata_path.with_name(metadata_path.name + ".tmp")
-
-        temporary_path.write_text(
-            json.dumps(metadata, indent=2, ensure_ascii=False),
-            encoding="utf-8"
-        )
-
+        temporary_path.write_text(json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8")
         os.replace(temporary_path, metadata_path)
 
     return expected_signature
@@ -126,66 +121,37 @@ def load_fold_results(
     results = results[columns].copy()
 
     if results.duplicated(["configuration_id", "fold"]).any():
-        raise ValueError(
-            f"Duplicate configuration-fold rows occur in {checkpoint_path.name}."
-        )
+        raise ValueError(f"Duplicate configuration-fold rows occur in {checkpoint_path.name}.")
 
     if not results["search_stage"].eq(search_stage).all():
-        raise ValueError(
-            f"Unexpected search-stage values occur in {checkpoint_path.name}."
-        )
+        raise ValueError(f"Unexpected search-stage values occur in {checkpoint_path.name}.")
 
     if not results["model_key"].eq(model_key).all():
-        raise ValueError(
-            f"Unexpected model keys occur in {checkpoint_path.name}."
-        )
+        raise ValueError(f"Unexpected model keys occur in {checkpoint_path.name}.")
 
     saved_configuration_ids = set(results["configuration_id"])
 
     if not saved_configuration_ids.issubset(valid_configuration_ids):
-        raise ValueError(
-            f"Unknown configuration identifiers occur in {checkpoint_path.name}."
-        )
+        raise ValueError(f"Unknown configuration identifiers occur in {checkpoint_path.name}.")
 
     saved_folds = set(results["fold"].astype(int))
 
     if not saved_folds.issubset(valid_folds):
-        raise ValueError(
-            f"Unknown spatial folds occur in {checkpoint_path.name}."
-        )
+        raise ValueError(f"Unknown spatial folds occur in {checkpoint_path.name}.")
 
-    for column in [
-        "average_precision",
-        "roc_auc",
-        "fit_seconds",
-        "prediction_seconds"
-    ]:
+    for column in ["average_precision", "roc_auc", "fit_seconds", "prediction_seconds"]:
         if column in results and not np.isfinite(results[column]).all():
-            raise ValueError(
-                f"Non-finite values occur in {column} in "
-                f"{checkpoint_path.name}."
-            )
+            raise ValueError(f"Non-finite values occur in {column} in {checkpoint_path.name}.")
 
     if "average_precision" in results:
-        if ((results["average_precision"] < 0) | (
-            results["average_precision"] > 1
-        )).any():
-            raise ValueError(
-                f"Invalid Average Precision values occur in "
-                f"{checkpoint_path.name}."
-            )
+        if ((results["average_precision"] < 0) | (results["average_precision"] > 1)).any():
+            raise ValueError(f"Invalid Average Precision values occur in {checkpoint_path.name}.")
 
     if "roc_auc" in results:
         if ((results["roc_auc"] < 0) | (results["roc_auc"] > 1)).any():
-            raise ValueError(
-                f"Invalid ROC-AUC values occur in {checkpoint_path.name}."
-            )
+            raise ValueError(f"Invalid ROC-AUC values occur in {checkpoint_path.name}.")
 
-    return (
-        results
-        .sort_values(["configuration_id", "fold"])
-        .reset_index(drop=True)
-    )
+    return results.sort_values(["configuration_id", "fold"]).reset_index(drop=True)
 
 
 def append_fold_result(
@@ -214,11 +180,7 @@ def append_fold_result(
     if updated_results.duplicated(["configuration_id", "fold"]).any():
         raise ValueError("The checkpoint update would create a duplicate configuration-fold row.")
 
-    updated_results = (
-        updated_results
-        .sort_values(["configuration_id", "fold"])
-        .reset_index(drop=True)
-    )
+    updated_results = updated_results.sort_values(["configuration_id", "fold"]).reset_index(drop=True)
 
     checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = checkpoint_path.with_name(checkpoint_path.name + ".tmp")

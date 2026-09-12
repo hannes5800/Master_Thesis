@@ -6,4 +6,4 @@
 | Held-out test value | 0.1988 | 0.8666 |
 | Held-out minus CV mean | 0.0773 | 0.0168 |
 | Held-out gain over reference | 0.1721 | 0.3666 |
-| Held-out multiple of reference | 7.44× | Not applicable |
+| Held-out multiple of reference | 7.44x | Not applicable |

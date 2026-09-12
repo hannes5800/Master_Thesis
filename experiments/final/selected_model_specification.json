@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "created_at_utc": "2026-09-04T16:41:19.095973+00:00",
+  "created_at_utc": "2026-09-12T14:02:31.882870+00:00",
   "workflow_status": "saved_after_independent_held_out_evaluation",
   "source_notebook": "notebooks/02_modeling_and_validation.ipynb",
   "source_modeling_dataset": "data/processed/modeling_dataset_initial.parquet",
@@ -12,7 +12,7 @@
     "positive": "At least one retained target occurrence is recorded.",
     "background": "No retained target occurrence is recorded. This does not mean confirmed absence."
   },
-  "score_interpretation": "Relative fossil potential ranking, not a real occurrence probability.",
+  "score_interpretation": "Relative fossil potential ranking, not an absolute occurrence probability.",
   "predictor_columns": [
     "centroid_lng",
     "centroid_lat",
@@ -101,6 +101,7 @@
     "family": "Random Forest",
     "model_key": "random_forest",
     "configuration_id": "random_forest_06",
+    "search_stage": "initial_search",
     "parameters": {
       "bootstrap": true,
       "ccp_alpha": 0.0,
@@ -201,10 +202,10 @@
     "modeling_decisions_revised": false
   },
   "notebook_03_usage": {
-    "main_map": "Clone the unfitted pipeline blueprint, fit it on all rows of the final modeling sample, and generate one positive-class score per eligible cell.",
+    "main_map": "Fit the pipeline blueprint on all rows of the final modeling sample, and generate a score for all eligible cells.",
     "main_scores_are": "Fitted all-data scores used for map construction, not an independent performance estimate.",
     "cross_fitted_comparison_map": "Clone the unfitted pipeline blueprint for each saved development fold, combine development out-of-fold scores with the saved held-out scores.",
-    "official_generalization_evidence": "The held-out southern test region evaluation saved by Notebook 02."
+    "generalization_evidence": "The held-out southern test region evaluation saved by Notebook 02."
   },
   "software_versions": {
     "python": "3.12.10",

@@ -6,7 +6,7 @@
 | Number of trees | 400 |
 | Maximum tree depth | 24 |
 | Minimum samples per leaf | 5 |
-| Predictors considered at each split | sqrt |
+| Model inputs considered at each split | sqrt |
 | Class weighting | balanced_subsample |
 | No-skill Average Precision reference | 0.0227 |
 | Selected AP multiple of no-skill reference | 5.35x |

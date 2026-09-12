@@ -1,5 +1,5 @@
 {
-  "signature": "296af8453481840af5a97cf99f3759200be642b0076b1e50e7c6fb30b73f81fe",
+  "signature": "2b521b0e10bbb597780b1197b41bafc2d75d35376619dcf5ae4e79a6b29911e8",
   "settings": {
     "candidate_estimator_parameters": {
       "hist_gradient_boosting": {
@@ -63,10 +63,11 @@
         "warm_start": false
       }
     },
-    "checkpoint_schema_version": 1,
+    "development_data_signature": "e305a898b3885f955fa32dd5396061a67b96b621e73e3a950cb1933106403f54",
     "development_fold_signature": "073c04d438a0fc74bc81d4db61fc6cb881938f37deb4e1b730a4d175efdafffd",
     "notebook": "02_modeling_and_validation.ipynb",
-    "parent_initial_search_signature": "1f6dcf932343be10fbbd84d599635628e6ec9d1484db9edc5827f0e981153bd1",
+    "pandas_version": "3.0.4",
+    "parent_initial_search_signature": "a0e721fb7db3472a99b2308ebd02856695406209ea68ef1c44b2b7a7e720d6ff",
     "predictor_columns": [
       "centroid_lng",
       "centroid_lat",

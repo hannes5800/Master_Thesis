@@ -1,4 +1,6 @@
 # Checks to be done 
+- check all enumerates
+- Notebook 02: Later in Section 9, when the permutation-importance checkpoint is prepared, remove the duplicate definition of development_data_signature; simply reuse the one established here. The held-out-data signature still has to be defined there because the held-out modeling inputs are intentionally not prepared until after model selection. Currently both signatures are defined together much later. -> Result from Section 8 Intro
 - All text in thesis black -> cgeck for red marked text
 - Mention query_macrostrat_lithology_definitions.py in thesis
 - Clean scr and scripts files
