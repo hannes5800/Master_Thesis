@@ -8,13 +8,13 @@ def unit_overlaps_interval(
     unit_young_ma: float,
     unit_old_ma: float,
     interval_young_ma: float,
-    interval_old_ma: float,
+    interval_old_ma: float
 ) -> bool:
     """Return True if a geologic unit overlaps a target interval.
-
     Ages are given in Ma. The function uses strict overlap, so a unit that only
     touches an interval boundary is not counted as overlapping.
     """
+
     if pd.isna(unit_young_ma) or pd.isna(unit_old_ma):
         return False
 
@@ -26,8 +26,9 @@ def unit_overlaps_interval(
         and unit_young_ma < interval_old_ma
     )
 
-def extract_lith_ids(value):
+def extract_lith_ids(value) -> list[int]:
     """Return unique Macrostrat lithology IDs from a list-like field."""
+
     if value is None or value is pd.NA:
         return []
 
@@ -69,38 +70,27 @@ def create_lithology_frequency_summary(
     cell_lithology_long: pd.DataFrame,
     column: str,
     n_macrostrat_cells: int,
-    n_all_cells: int,
+    n_all_cells: int
 ) -> pd.DataFrame:
     """
     Summarize how many unique grid cells contain each lithology value.
-
     Each value is counted at most once per cell.
     """
+
     required_columns = {"cell_id", column}
-    missing_columns = required_columns.difference(
-        cell_lithology_long.columns
-    )
+    missing_columns = required_columns.difference(cell_lithology_long.columns)
 
     if missing_columns:
-        raise ValueError(
-            "cell_lithology_long is missing required columns: "
-            f"{sorted(missing_columns)}"
-        )
+        raise ValueError(f"cell_lithology_long is missing required columns: {sorted(missing_columns)}")
 
     if n_macrostrat_cells <= 0:
-        raise ValueError(
-            "n_macrostrat_cells must be greater than zero."
-        )
+        raise ValueError("n_macrostrat_cells must be greater than zero.")
 
     if n_all_cells <= 0:
-        raise ValueError(
-            "n_all_cells must be greater than zero."
-        )
+        raise ValueError("n_all_cells must be greater than zero.")
 
     if n_macrostrat_cells > n_all_cells:
-        raise ValueError(
-            "n_macrostrat_cells cannot exceed n_all_cells."
-        )
+        raise ValueError("n_macrostrat_cells cannot exceed n_all_cells.")
 
     values = (
         cell_lithology_long[["cell_id", column]]
@@ -121,20 +111,12 @@ def create_lithology_frequency_summary(
         .agg(n_cells=("cell_id", "nunique"))
     )
 
-    summary["share_macrostrat_cells"] = (
-        summary["n_cells"] / n_macrostrat_cells
-    )
-
-    summary["share_all_cells"] = (
-        summary["n_cells"] / n_all_cells
-    )
+    summary["share_macrostrat_cells"] = summary["n_cells"] / n_macrostrat_cells
+    summary["share_all_cells"] = summary["n_cells"] / n_all_cells
 
     return (
         summary
-        .sort_values(
-            ["n_cells", column],
-            ascending=[False, True],
-        )
+        .sort_values(["n_cells", column], ascending=[False, True])
         .reset_index(drop=True)
     )
 
@@ -147,8 +129,8 @@ def assign_column_role(
     spatial_predictor_candidate_columns,
     geological_numeric_columns,
     geological_binary_columns,
-    geological_categorical_columns,
-):
+    geological_categorical_columns
+) -> str:
     """Return the primary modeling role assigned to a dataset column."""
 
     if column_name == identifier_column:

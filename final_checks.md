@@ -1,5 +1,6 @@
 # Checks to be done 
 - check all enumerates
+- remove all comas at the end of tuple, list, dict etc.
 - Notebook 02: Later in Section 9, when the permutation-importance checkpoint is prepared, remove the duplicate definition of development_data_signature; simply reuse the one established here. The held-out-data signature still has to be defined there because the held-out modeling inputs are intentionally not prepared until after model selection. Currently both signatures are defined together much later. -> Result from Section 8 Intro
 - All text in thesis black -> cgeck for red marked text
 - Mention query_macrostrat_lithology_definitions.py in thesis
@@ -72,3 +73,13 @@ General:
 
 
 - Potentially optional cells: I already see candidates we should evaluate rather than automatically keep—for example the ROC-curve figure in Notebook 02, which is not used in the thesis, and the top-ranked candidate preview in Notebook 03, which is useful for inspection but is not an official thesis result. We will decide based on whether they add genuine audit/interpretive value.
+
+---
+I need your help with a task that's very crucial and must be done thoroughly. I am a Data Science master's degree student and can currently writing my thesis. In fact, I am already done with the thesis text. The text/results are based on code that consists of three Jupyter Notebooks, which also use rely on Python files from a scripts/ folder and a src/ folder. After completing the thesis test, I already revised it, and I also already revised Notebook 01 and Notebook 02. I did all of this in another chat, that helped me to simplify the wording so the language is natural, simplify the code and remove unnecessary code parts, and generally revise everything so no mistakes remain in the end. Unfortunately the other chat is now too long to continue there, which is why I want to do the revision of Notebook 03 here with. For doing this it is crucial that you really understand the entire thesis in full detail, and therefore I would like to upload all files you need to see first.
+
+##
+with open(MAPPING_METADATA_PATH, "r", encoding="utf-8") as metadata_file:
+    reloaded_metadata = json.load(metadata_file)
+
+with open(OUTPUT_MANIFEST_PATH, "r", encoding="utf-8") as manifest_file:
+    reloaded_manifest = json.load(manifest_file)

@@ -19,9 +19,7 @@ DEFAULT_OUTPUT_PATH = PROJECT_ROOT / "data" / "raw" / "macrostrat_lithology_defi
 DEFAULT_METADATA_PATH = PROJECT_ROOT / "data" / "raw" / "macrostrat_lithology_definitions_metadata.json"
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Query and save the Macrostrat lithology definitions."
-    )
+    parser = argparse.ArgumentParser(description="Query and save the Macrostrat lithology definitions.")
 
     parser.add_argument(
         "--out-json",
@@ -54,6 +52,7 @@ def parse_args() -> argparse.Namespace:
 
 def path_for_metadata(path: Path) -> str:
     """Return a project-relative path when possible."""
+
     try:
         return path.resolve().relative_to(PROJECT_ROOT).as_posix()
     except ValueError:
@@ -80,7 +79,6 @@ def main() -> None:
     retrieved_at_utc = now_utc_iso()
     definition_records = response_json.get("success", {}).get("data")
 
-    # The fetch function already validates this structure.
     n_definition_records = len(definition_records)
 
     args.out_json.parent.mkdir(parents=True, exist_ok=True)

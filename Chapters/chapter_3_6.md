@@ -40,7 +40,7 @@ This stability comparison does not replace the held-out evaluation from Notebook
 
 ### 3.6.5 High-potential background candidates
 
-The final step identified high-potential background candidates among the modeled cells. These were cells with `target_label == 0` that ranked highly in both the final surface and the comparison surface. The top 10% and top 5% groups were first selected separately from all 33,536 modeled cells in each ranking. The corresponding final and comparison groups were then intersected, after which positive cells were removed.
+The final step identified high-potential background candidates among the modeled cells. These were cells with no retained target occurrence that ranked highly in both the final surface and the comparison surface. The top 10% and top 5% groups were first selected separately from all 33,536 modeled cells in each ranking. The corresponding final and comparison groups were then intersected, after which positive cells were removed.
 
 The resulting top 10% candidate set therefore contains background-candidate cells that fall within the top 10% of all modeled cells in both rankings. The stricter top 5% set applies the same rule at the 5% level and is a subset of the top 10% set.
 

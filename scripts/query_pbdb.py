@@ -36,9 +36,7 @@ DEFAULT_JSON_PATH = PROJECT_ROOT / "data" / "raw" / "pbdb_target_occurrences_raw
 DEFAULT_PARQUET_PATH = PROJECT_ROOT /"data" / "raw" / "pbdb_target_occurrences_raw.parquet"
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Download the raw PBDB target occurrence snapshot for the thesis."
-    )
+    parser = argparse.ArgumentParser(description="Download the raw PBDB target occurrence snapshot for the thesis.")
 
     parser.add_argument(
         "--out-json",
@@ -74,11 +72,7 @@ def main() -> None:
 
     print("Querying PBDB target occurrences...")
 
-    records, metadata = fetch_pbdb_occurrences(
-        params=PBDB_TARGET_PARAMS,
-        timeout=args.timeout
-    )
-
+    records, metadata = fetch_pbdb_occurrences(params=PBDB_TARGET_PARAMS, timeout=args.timeout)
     snapshot = build_snapshot(records=records, metadata=metadata)
 
     parquet_path = None
@@ -94,7 +88,6 @@ def main() -> None:
         json_path=args.out_json,
         parquet_path=parquet_path
     )
-
 
 if __name__ == "__main__":
     main()

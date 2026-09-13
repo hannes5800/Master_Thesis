@@ -11,20 +11,16 @@ MACROSTRAT_MAP_UNITS_URL = "https://macrostrat.org/api/v2/geologic_units/map"
 MACROSTRAT_API_DOC_URL = "https://macrostrat.org/api"
 MACROSTRAT_LITHOLOGY_DEFINITIONS_URL = "https://macrostrat.org/api/v2/defs/lithologies?all"
 
-REQUIRED_GRID_COLUMNS = [
-    "cell_id",
-    "row",
-    "col",
-    "centroid_lng",
-    "centroid_lat",
-]
+REQUIRED_GRID_COLUMNS = ["cell_id", "row", "col", "centroid_lng", "centroid_lat"]
 
 def now_utc_iso() -> str:
     """Return the current UTC time as an ISO 8601 timestamp."""
+
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 def read_grid_cells(path: Path) -> pd.DataFrame:
     """Read the saved thesis grid from a Parquet file."""
+
     if not path.exists():
         raise FileNotFoundError(f"Grid file not found: {path}")
 
@@ -35,6 +31,7 @@ def read_grid_cells(path: Path) -> pd.DataFrame:
 
 def validate_grid_cells(grid: pd.DataFrame) -> pd.DataFrame:
     """Validate the grid columns needed for Macrostrat centroid queries."""
+
     missing_columns = [col for col in REQUIRED_GRID_COLUMNS if col not in grid.columns]
 
     if missing_columns:
@@ -61,18 +58,20 @@ def validate_grid_cells(grid: pd.DataFrame) -> pd.DataFrame:
 def build_query_params(
     lng: float,
     lat: float,
-    scale: str,
+    scale: str
 ) -> dict[str, Any]:
     """Build query parameters for one Macrostrat map-unit point query."""
+
     return {
         "lat": float(lat),
         "lng": float(lng),
         "scale": scale,
-        "format": "json",
+        "format": "json"
     }
 
 def extract_macrostrat_units(response_json: dict[str, Any]) -> list[dict[str, Any]]:
     """Extract geologic-unit records from known Macrostrat response shapes."""
+
     if not isinstance(response_json, dict):
         return []
 
@@ -121,14 +120,11 @@ def fetch_macrostrat_cell(
     scale: str = "medium",
     timeout: int = 60,
     max_retries: int = 3,
-    retry_sleep_seconds: float = 2.0,
+    retry_sleep_seconds: float = 2.0
 ) -> dict[str, Any]:
     """Query Macrostrat for one grid-cell centroid."""
-    params = build_query_params(
-        lng=centroid_lng,
-        lat=centroid_lat,
-        scale=scale,
-    )
+
+    params = build_query_params(lng=centroid_lng, lat=centroid_lat, scale=scale)
 
     query_started_at_utc = now_utc_iso()
 
@@ -139,11 +135,7 @@ def fetch_macrostrat_cell(
 
     for attempt in range(1, max_retries + 2):
         try:
-            response = session.get(
-                MACROSTRAT_MAP_UNITS_URL,
-                params=params,
-                timeout=timeout,
-            )
+            response = session.get(MACROSTRAT_MAP_UNITS_URL, params=params, timeout=timeout)
 
             last_http_status = response.status_code
             last_request_url = response.url
@@ -179,10 +171,10 @@ def fetch_macrostrat_cell(
                     "request": {
                         "endpoint": MACROSTRAT_MAP_UNITS_URL,
                         "url": last_request_url,
-                        "parameters": params,
+                        "parameters": params
                     },
                     "error": None,
-                    "response_json": response_json,
+                    "response_json": response_json
                 }
 
         except requests.RequestException as exc:
@@ -208,14 +200,15 @@ def fetch_macrostrat_cell(
         "request": {
             "endpoint": MACROSTRAT_MAP_UNITS_URL,
             "url": last_request_url,
-            "parameters": params,
+            "parameters": params
         },
         "error": last_error,
-        "response_json": last_response_json,
+        "response_json": last_response_json
     }
 
 def append_jsonl_record(path: Path, record: dict[str, Any]) -> None:
     """Append one record to a JSONL file."""
+
     path.parent.mkdir(parents=True, exist_ok=True)
 
     with path.open("a", encoding="utf-8") as file:
@@ -224,6 +217,7 @@ def append_jsonl_record(path: Path, record: dict[str, Any]) -> None:
 
 def read_latest_cell_statuses(path: Path) -> dict[str, str]:
     """Read the latest recorded status for each cell ID in an existing JSONL file."""
+
     if not path.exists():
         return {}
 
@@ -253,6 +247,7 @@ def read_latest_cell_statuses(path: Path) -> dict[str, str]:
 
 def count_statuses(statuses: dict[str, str]) -> dict[str, int]:
     """Count status values in a cell-status dictionary."""
+
     counts = {}
 
     for status in statuses.values():
@@ -262,6 +257,7 @@ def count_statuses(statuses: dict[str, str]) -> dict[str, int]:
 
 def write_metadata_json(path: Path, metadata: dict[str, Any]) -> None:
     """Write Macrostrat query metadata as JSON."""
+
     path.parent.mkdir(parents=True, exist_ok=True)
 
     with path.open("w", encoding="utf-8") as file:
@@ -269,6 +265,7 @@ def write_metadata_json(path: Path, metadata: dict[str, Any]) -> None:
 
 def fetch_macrostrat_lithology_definitions(session: requests.Session, timeout: int = 30) -> dict[str, Any]:
     """Query the Macrostrat lithology-definitions endpoint."""
+
     response = session.get(MACROSTRAT_LITHOLOGY_DEFINITIONS_URL, timeout=timeout)
     response.raise_for_status()
     response_json = response.json()

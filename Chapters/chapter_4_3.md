@@ -12,9 +12,7 @@ Figure 5 compares Average Precision across the five development validation folds
 
 <Figure 5: average_precision_against_baseline_for_regions.svg>
 
-Average Precision varies across the spatial regions. The five development folds ranged from 0.0882 to 0.1957, while the southern test region reached 0.1988. The held-out value was therefore higher than the development-region mean but only about 0.0032 above the strongest development fold. This shows that the comparatively high held-out result was similar to a performance result that has already been seen in one development fold.
-
-All six regions achieve Average Precision above their own positive-share reference. The southern test region result therefore provides evidence that the selected workflow retained a useful ranking performance in this separate region, while also showing that performance varies spatially across the study area.
+Average Precision varies across the spatial regions. The five development folds ranged from 0.0882 to 0.1957, while the southern test region reached 0.1988. The held-out value was therefore higher than the development-region mean but only about 0.0032 above the strongest development fold. This shows that the comparatively high held-out result was similar to a performance result of one development fold. The southern test region result therefore provides evidence that the selected workflow retained a useful ranking performance in this separate region, while also showing that performance varies spatially across the study area.
 
 Figure 6 shows the precision–recall curve for the southern test region. Precision is very high for a small number of the highest-ranked cells, showing that recorded positive cells were concentrated at the top of the ranking. 
 

@@ -19,7 +19,7 @@ from src.macrostrat import (  # noqa: E402
     read_grid_cells,
     read_latest_cell_statuses,
     validate_grid_cells,
-    write_metadata_json,
+    write_metadata_json
 )
 
 DEFAULT_GRID_PATH = PROJECT_ROOT / "data" / "interim" / "grid_cells.parquet"
@@ -30,15 +30,14 @@ COMPLETED_STATUSES = {"ok", "no_records"}
 
 def path_for_metadata(path: Path) -> str:
     """Return a project-relative path when possible."""
+
     try:
         return str(path.resolve().relative_to(PROJECT_ROOT))
     except ValueError:
         return str(path)
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Query raw Macrostrat geologic-unit responses for grid-cell centroids."
-    )
+    parser = argparse.ArgumentParser(description="Query raw Macrostrat geologic-unit responses for grid-cell centroids.")
 
     parser.add_argument(
         "--grid",
@@ -190,7 +189,7 @@ def main() -> None:
                 scale=args.scale,
                 timeout=args.timeout,
                 max_retries=args.max_retries,
-                retry_sleep_seconds=args.retry_sleep_seconds,
+                retry_sleep_seconds=args.retry_sleep_seconds
             )
 
             append_jsonl_record(args.out_jsonl, record)

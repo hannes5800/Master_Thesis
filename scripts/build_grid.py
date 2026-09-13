@@ -21,9 +21,7 @@ DEFAULT_GRID_PATH = PROJECT_ROOT / "data" / "interim" / "grid_cells.parquet"
 DEFAULT_METADATA_PATH = PROJECT_ROOT / "data" / "interim" / "grid_cells_metadata.json"
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Build the thesis longitude-latitude analysis grid."
-    )
+    parser = argparse.ArgumentParser(description="Build the thesis longitude-latitude analysis grid.")
 
     parser.add_argument(
         "--lng-min",
@@ -79,19 +77,9 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
 
-    bbox = (
-        args.lng_min,
-        args.lng_max,
-        args.lat_min,
-        args.lat_max,
-    )
-
+    bbox = (args.lng_min, args.lng_max, args.lat_min, args.lat_max)
     print("Building thesis analysis grid...")
-
-    grid = build_degree_grid(
-        bbox=bbox,
-        resolution=args.resolution,
-    )
+    grid = build_degree_grid(bbox=bbox, resolution=args.resolution)
 
     n_cols, n_rows = compute_grid_shape(
         lng_min=args.lng_min,
@@ -131,12 +119,10 @@ def main() -> None:
             ),
             "internal_grid_boundaries": (
                 "Internal grid boundaries are assigned consistently to one cell. "
-                "A point on an internal boundary is assigned to the cell to the east "
-                "or north."
+                "A point on an internal boundary is assigned to the cell to the east or north."
             ),
             "maximum_boundary": (
-                "Points exactly on lng_max or lat_max are assigned to the final "
-                "column or final row."
+                "Points exactly on lng_max or lat_max are assigned to the final column or final row."
             ),
         },
         "columns": list(grid.columns),

@@ -15,9 +15,10 @@ def validate_bbox(
     lng_min: float,
     lng_max: float,
     lat_min: float,
-    lat_max: float,
+    lat_max: float
 ) -> None:
     """Validate a longitude-latitude bounding box."""
+
     if lng_min >= lng_max:
         raise ValueError("lng_min must be smaller than lng_max.")
 
@@ -29,9 +30,10 @@ def compute_grid_shape(
     lng_max: float,
     lat_min: float,
     lat_max: float,
-    resolution: float,
+    resolution: float
 ) -> tuple[int, int]:
     """Compute the number of grid columns and rows."""
+
     if resolution <= 0:
         raise ValueError("resolution must be greater than zero.")
 
@@ -39,7 +41,7 @@ def compute_grid_shape(
         lng_min=lng_min,
         lng_max=lng_max,
         lat_min=lat_min,
-        lat_max=lat_max,
+        lat_max=lat_max
     )
 
     n_cols_exact = (lng_max - lng_min) / resolution
@@ -49,14 +51,10 @@ def compute_grid_shape(
     n_rows = int(round(n_rows_exact))
 
     if not math.isclose(n_cols_exact, n_cols, rel_tol=0.0, abs_tol=1e-9):
-        raise ValueError(
-            "Longitude span is not evenly divisible by the grid resolution."
-        )
+        raise ValueError("Longitude span is not evenly divisible by the grid resolution.")
 
     if not math.isclose(n_rows_exact, n_rows, rel_tol=0.0, abs_tol=1e-9):
-        raise ValueError(
-            "Latitude span is not evenly divisible by the grid resolution."
-        )
+        raise ValueError("Latitude span is not evenly divisible by the grid resolution.")
 
     return n_cols, n_rows
 
@@ -66,10 +64,10 @@ def build_degree_grid(
     rounding_digits: int = 10,
 ) -> pd.DataFrame:
     """Build a regular longitude-latitude grid in decimal degrees.
-
     The bbox order is:
     (lng_min, lng_max, lat_min, lat_max)
     """
+
     lng_min, lng_max, lat_min, lat_max = bbox
 
     n_cols, n_rows = compute_grid_shape(
@@ -77,7 +75,7 @@ def build_degree_grid(
         lng_max=lng_max,
         lat_min=lat_min,
         lat_max=lat_max,
-        resolution=resolution,
+        resolution=resolution
     )
 
     records = []
@@ -103,7 +101,7 @@ def build_degree_grid(
                     "lat_min": round(cell_lat_min, rounding_digits),
                     "lat_max": round(cell_lat_max, rounding_digits),
                     "centroid_lng": round(centroid_lng, rounding_digits),
-                    "centroid_lat": round(centroid_lat, rounding_digits),
+                    "centroid_lat": round(centroid_lat, rounding_digits)
                 }
             )
 
@@ -113,6 +111,7 @@ def build_degree_grid(
 
 def write_grid_parquet(path: Path, grid: pd.DataFrame) -> None:
     """Write the grid as a Parquet table."""
+    
     path.parent.mkdir(parents=True, exist_ok=True)
 
     try:
@@ -125,6 +124,7 @@ def write_grid_parquet(path: Path, grid: pd.DataFrame) -> None:
 
 def write_metadata_json(path: Path, metadata: dict[str, Any]) -> None:
     """Write grid metadata as JSON."""
+
     path.parent.mkdir(parents=True, exist_ok=True)
 
     with path.open("w", encoding="utf-8") as file:
@@ -135,10 +135,9 @@ def point_to_grid_cell(
     lat: float,
     bbox: tuple[float, float, float, float] = DEFAULT_BBOX,
     resolution: float = DEFAULT_RESOLUTION,
-    epsilon: float = 1e-12,
+    epsilon: float = 1e-12
 ) -> tuple[int | None, int | None, int | None]:
     """Assign one longitude-latitude point to a grid cell.
-
     Returns:
     (cell_id, row, col)
 
@@ -146,6 +145,7 @@ def point_to_grid_cell(
     assigned to the cell to the east or north. Points exactly on the maximum
     longitude or latitude boundary are assigned to the final column or row.
     """
+
     lng_min, lng_max, lat_min, lat_max = bbox
 
     n_cols, n_rows = compute_grid_shape(
@@ -153,7 +153,7 @@ def point_to_grid_cell(
         lng_max=lng_max,
         lat_min=lat_min,
         lat_max=lat_max,
-        resolution=resolution,
+        resolution=resolution
     )
 
     if pd.isna(lng) or pd.isna(lat):
@@ -186,16 +186,16 @@ def assign_points_to_grid(
     lng_col: str = "lng",
     lat_col: str = "lat",
     bbox: tuple[float, float, float, float] = DEFAULT_BBOX,
-    resolution: float = DEFAULT_RESOLUTION,
+    resolution: float = DEFAULT_RESOLUTION
 ) -> pd.DataFrame:
     """Assign longitude-latitude points to thesis grid cells.
-
     The returned table contains the original columns plus:
     - cell_id
     - grid_row
     - grid_col
     - inside_grid
     """
+
     missing_columns = [col for col in [lng_col, lat_col] if col not in points.columns]
 
     if missing_columns:
@@ -216,7 +216,7 @@ def assign_points_to_grid(
             lng=lng,
             lat=lat,
             bbox=bbox,
-            resolution=resolution,
+            resolution=resolution
         )
 
         cell_ids.append(cell_id)

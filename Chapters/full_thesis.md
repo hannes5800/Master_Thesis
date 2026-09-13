@@ -577,7 +577,7 @@ This stability comparison does not replace the held-out evaluation from Notebook
 
 ### 3.6.5 High-potential background candidates
 
-The final step identified high-potential background candidates among the modeled cells. These were cells with `target_label == 0` that ranked highly in both the final surface and the comparison surface. The top 10% and top 5% groups were first selected separately from all 33,536 modeled cells in each ranking. The corresponding final and comparison groups were then intersected, after which positive cells were removed.
+The final step identified high-potential background candidates among the modeled cells. These were cells with no retained target occurrence that ranked highly in both the final surface and the comparison surface. The top 10% and top 5% groups were first selected separately from all 33,536 modeled cells in each ranking. The corresponding final and comparison groups were then intersected, after which positive cells were removed.
 
 The resulting top 10% candidate set therefore contains background-candidate cells that fall within the top 10% of all modeled cells in both rankings. The stricter top 5% set applies the same rule at the 5% level and is a subset of the top 10% set.
 
@@ -607,7 +607,7 @@ These two data partitions have different roles in the following results. Develop
 
 ## 4.2 Model comparison and selected workflow
 
-The formal model comparison includes 91 candidate configurations across Logistic Regression, Random Forest, and Histogram-Based Gradient Boosting. The highest mean spatial cross-validation Average Precision within each family is 0.1086 for Logistic Regression, 0.1220 for Random Forest, and 0.1190 for Histogram-Based Gradient Boosting. The targeted refinements did not improve the best result within any of the three model families. Random Forest therefore produces the highest mean Average Precision in the complete formal comparison.
+The formal model comparison includes 91 candidate configurations across Logistic Regression, Random Forest, and Histogram-Based Gradient Boosting. The highest mean spatial cross-validation Average Precision within each family is 0.1086 for Logistic Regression, 0.1220 for Random Forest, and 0.1190 for Histogram-Based Gradient Boosting. The targeted refinements did not improve the best result within any of the three model families. Random Forest therefore produces the highest mean Average Precision in this comparison.
 
 The highest overall mean Average Precision is achieved by `random_forest_17` of the initial search stage, which left tree depth unrestricted. The second-ranked configuration was `random_forest_06` of the initial search stage, which achieves a mean Average Precision only 0.0004 lower. This difference is within the predefined practical-tie tolerance of 0.001. The two configurations use the same number of trees, minimum leaf size, predictor-sampling rule, and class weighting. However, they differ in maximum tree depth as `random_forest_17` was unrestricted and `random_forest_06` used `max_depth=24`.
 
@@ -633,9 +633,7 @@ Figure 5 compares Average Precision across the five development validation folds
 
 <Figure 5: average_precision_against_baseline_for_regions.svg>
 
-Average Precision varies across the spatial regions. The five development folds ranged from 0.0882 to 0.1957, while the southern test region reached 0.1988. The held-out value was therefore higher than the development-region mean but only about 0.0032 above the strongest development fold. This shows that the comparatively high held-out result was similar to a performance result that has already been seen in one development fold.
-
-All six regions achieve Average Precision above their own positive-share reference. The southern test region result therefore provides evidence that the selected workflow retained a useful ranking performance in this separate region, while also showing that performance varies spatially across the study area.
+Average Precision varies across the spatial regions. The five development folds ranged from 0.0882 to 0.1957, while the southern test region reached 0.1988. The held-out value was therefore higher than the development-region mean but only about 0.0032 above the strongest development fold. This shows that the comparatively high held-out result was similar to a performance result of one development fold. The southern test region result therefore provides evidence that the selected workflow retained a useful ranking performance in this separate region, while also showing that performance varies spatially across the study area.
 
 Figure 6 shows the precision–recall curve for the southern test region. Precision is very high for a small number of the highest-ranked cells, showing that recorded positive cells were concentrated at the top of the ranking. 
 

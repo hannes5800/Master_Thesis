@@ -11,11 +11,12 @@ PBDB_OCCS_LIST_DOC_URL = "https://paleobiodb.org/data1.2/occs/list_doc.html"
 
 def now_utc_iso() -> str:
     """Return the current UTC time as an ISO 8601 timestamp."""
+
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 def fetch_pbdb_occurrences(
     params: dict[str, Any],
-    timeout: int = 30,
+    timeout: int = 30
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Query the PBDB occurrence-list endpoint and return raw occurrence records.
     Thesis-specific filtering and auditing should happen later in the dataset
@@ -48,22 +49,24 @@ def fetch_pbdb_occurrences(
         "notes": (
             "Raw PBDB occurrence records saved before thesis-specific "
             "taxonomic filtering, occurrence auditing, grid assignment, or feature engineering."
-        ),
+        )
     }
 
     return records, metadata
 
 def build_snapshot(records: list[dict[str, Any]], metadata: dict[str, Any]) -> dict[str, Any]:
     """Build the raw snapshot object for JSON storage."""
+
     return {
         "metadata": metadata,
-        "records": records,
+        "records": records
     }
 
 def write_json_snapshot(path: Path, snapshot: dict[str, Any]) -> dict[str, Any]:
     """Write the raw PBDB snapshot as JSON.
     The JSON snapshot is the main raw data file.
     """
+
     path.parent.mkdir(parents=True, exist_ok=True)
 
     snapshot["metadata"]["json_file_written_at_utc"] = now_utc_iso()
@@ -75,6 +78,7 @@ def write_json_snapshot(path: Path, snapshot: dict[str, Any]) -> dict[str, Any]:
 
 def write_records_parquet(path: Path, records: list[dict[str, Any]]) -> str:
     """Write raw PBDB records as a convenience Parquet table."""
+
     path.parent.mkdir(parents=True, exist_ok=True)
 
     df = pd.DataFrame.from_records(records)
@@ -93,9 +97,10 @@ def write_records_parquet(path: Path, records: list[dict[str, Any]]) -> str:
 def print_download_summary(
     snapshot: dict[str, Any],
     json_path: Path,
-    parquet_path: Path | None,
+    parquet_path: Path | None
 ) -> None:
     """Print a short console summary after the files are written."""
+
     metadata = snapshot["metadata"]
 
     print()
