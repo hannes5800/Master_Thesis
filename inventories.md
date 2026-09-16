@@ -32,7 +32,7 @@
   - Mentioned in: Section 4.7
   - File: table_08_candidate_score_rank_summary.md
 
-- Table 8: Distance to psitive cells summary of high-potential background candidates
+- Table 9: Distance to psitive cells summary of high-potential background candidates
   - Mentioned in: Section 4.7
   - File: table_09_distance_to_positive_summary.md
 

@@ -8,7 +8,7 @@ For the stricter top-5% groups, 759 of 1,677 cells are shared. After removing 20
 
 Table 8 summarizes the score and rank characteristics of all modeled background-candidate cells and the two high-potential candidate groups.
 
-<Table 8: table_08_high_potential_background_candidate_summary.md>
+<Table 8: table_08_candidate_score_rank_summary.md>
 
 The high-potential candidates also achieve higher positions in both rankings than the modeled background-candidate set as a whole. Across all modeled background-candidate cells, the median final and comparison percentiles are 0.4884 and 0.4893. The corresponding medians were 0.9457 and 0.9597 for the top-10% candidates and 0.9715 and 0.9810 for the top-5% candidates. Every top-10% candidate also ranked above the 0.90 percentile level in both surfaces, while every top-5% candidate ranked above 0.95 in both.
 

@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-09-15T11:27:49.211161+00:00",
+  "created_utc": "2026-09-16T14:39:38.185533+00:00",
   "notebook": "03_mapping_and_interpretation.ipynb",
   "random_seed": 42,
   "software": {
@@ -61,7 +61,7 @@
     "top_10_background_candidates": 1920,
     "top_5_background_candidates": 558
   },
-  "high-potential_candidate_definition": {
+  "high_potential_candidate_definition": {
     "eligible_cells": "modeled cells only",
     "background_condition": "target_label == 0",
     "top_10_rule": "cell is in both the final top 10% and comparison top 10%",
@@ -74,7 +74,8 @@
     "Scores are relative fossil potential scores, not absolute probabilities.",
     "Background candidate cells are not confirmed absences.",
     "Cells without Macrostrat support are not modeled and should not be interpreted as low-potential cells.",
-    "High-potential background candidates are prospectivity targets, not confirmed fossil localities.",
-    "Nearest-positive-cell distance is target-derived and is used only for interpretation, not as a model predictor."
+    "The comparison surface combines scores from differently fitted models, and is only used as a stability diagnostic.",
+    "High-potential background candidates are targets for further inspection, not confirmed fossil localities.",
+    "Nearest-positive-cell distance is calculated between grid cell centroids by using retained positive cells"
   ]
 }
