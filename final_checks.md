@@ -1,4 +1,5 @@
 # Checks to be done 
+- Fig 11 -> rename retained positive cells to modeled positive cells...?
 - check all enumerates
 - remove all comas at the end of tuple, list, dict etc.
 - Notebook 02: Later in Section 9, when the permutation-importance checkpoint is prepared, remove the duplicate definition of development_data_signature; simply reuse the one established here. The held-out-data signature still has to be defined there because the held-out modeling inputs are intentionally not prepared until after model selection. Currently both signatures are defined together much later. -> Result from Section 8 Intro
@@ -85,6 +86,3 @@ I need your help with a task that's very crucial and must be done thoroughly. I 
 - `requirements.txt` lists the Python package dependencies required to run the workflow.
 
 These are the folders that will be submitted with the thesis in the end, and some of these have more subfolders, which is also visible in the notebooks. There is also a "Chapters" folder at the moment that contains the full thesis as a markdown file, but this folder will not be part of the submission. First, I want you to understand the entire setup, and then I want you to tell me which files you need to see. It is crucial that you understand the entire thesis in detail, even though our main task will mainly be revisiing Notebook 03.
-
-##
-Okay thank you for everything, I adapted most of your proposed revisions, but in 8.1 I kept FINAL_VS_COMPARISON_SCORE_DIFFERENCE_COLUMN and comparison_surface_check. In 8.2 I also kept both final_vs_comparison_spearman and final_vs_comparison_percentile_pearson. I know it may be a bit redundant but I also think it is not a major issue to keep these variables and metrics. However, please let me know if you disagree. Regarding 8.3, I used get_top_cell_ids but I need to change the paramter order in the function call because the last two were not correct in your proposed code. 8.4 remained mostly as it originally was and I did keep the tables in their initial form. I also didn't change the code in 8.5, ad just revises the markdown cells. For now I would like to keep it as it is, but we may keep in mind to check this section with a bit more emphasis when I upload the complete revised Notebook 03 later. For now I don't have any open questions, so please let me know if you want to discuss anything before we continue.
