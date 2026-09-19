@@ -10,7 +10,7 @@ The Paleobiology Database is an online public resource for paleontological data.
 
 PBDB is used in this thesis as the source of recorded fossil occurrences for target-label construction. It is not used as evidence of true fossil absence. Cells without retained target records are later treated as background-candidate cells, as described in Section 3.3.2.
 
-The PBDB data were downloaded through the PBDB occurrence-list API endpoint. The API uses URL-based requests with parameters that define the requested taxonomy, time interval, geographic extent, and output fields, and it can return machine-readable data such as JSON (Peters and McClennen 2016: 4-5). For this thesis, the version 1.2 endpoint `occs/list.json` was used, which returns information about one or more occurrences (PBDB Data Service, n.d.).
+The PBDB data were downloaded through the PBDB occurrence-list API endpoint. The API uses URL-based requests with parameters that define the requested taxonomy, time interval, geographic extent, and output fields, and it can return machine-readable data such as JSON (Peters and McClennen 2016: 4-5). For this thesis, the version 1.2 endpoint `occs/list.json` was used, which returns information about one or more occurrences (PBDB n.d.-a; PBDB n.d.-b).
 
 The raw PBDB query was designed to target Mesozoic non-avian dinosaur records in the Western United States. The query used `base_name=Dinosauria^Aves`, the named interval `Mesozoic`, `timerule=major`, the study area bounding box, and `cc=US`. Additional output fields were requested for coordinates, taxonomy, identification, locality, time, stratigraphy, lithology, environment, references, and collection information. The exact query parameters are stored in the implementation metadata.
 

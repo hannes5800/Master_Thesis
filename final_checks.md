@@ -1,9 +1,12 @@
 # Checks to be done 
 - Fig 11 -> rename retained positive cells to modeled positive cells...?
+- left-alligning reference inventory...?
+- all image descriptions black color
+- All text in thesis black -> check for red marked text
+- remove placeholders for dates/names etc. in thesis
 - check all enumerates
 - remove all comas at the end of tuple, list, dict etc.
 - Notebook 02: Later in Section 9, when the permutation-importance checkpoint is prepared, remove the duplicate definition of development_data_signature; simply reuse the one established here. The held-out-data signature still has to be defined there because the held-out modeling inputs are intentionally not prepared until after model selection. Currently both signatures are defined together much later. -> Result from Section 8 Intro
-- All text in thesis black -> cgeck for red marked text
 - Mention query_macrostrat_lithology_definitions.py in thesis
 - Clean scr and scripts files
 - After completing Chapter 4: updating Chapter 1 thesis structure section and wording
@@ -86,3 +89,10 @@ I need your help with a task that's very crucial and must be done thoroughly. I 
 - `requirements.txt` lists the Python package dependencies required to run the workflow.
 
 These are the folders that will be submitted with the thesis in the end, and some of these have more subfolders, which is also visible in the notebooks. There is also a "Chapters" folder at the moment that contains the full thesis as a markdown file, but this folder will not be part of the submission. First, I want you to understand the entire setup, and then I want you to tell me which files you need to see. It is crucial that you understand the entire thesis in detail, even though our main task will mainly be revisiing Notebook 03.
+
+Okay so I would like to do the following:
+1. Check for typos and obvious hard errors.
+2. Check whether the list of tables and list of figures references the tables and figures at the correct pages.
+3. Check whether the list of abbreviations contains all abbreviations used in the thesis.
+4. Check whether the references inventory at the end lists all references used in the thesis. this is very important to avoid plagiarism.
+5. Check for grammatical issues.

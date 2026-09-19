@@ -2,11 +2,14 @@
 
 | Abbreviation | Meaning |
 | --- | --- |
+| AP | Average Precision |
 | API | Application Programming Interface |
+| CV | Cross-Validation |
 | EPSG | European Petroleum Survey Group |
 | GAM | Generalized Additive Model |
 | GIS | Geographic Information System |
 | GLM | Generalized Linear Model |
+| ID | Identifier |
 | JSON | JavaScript Object Notation |
 | JSONL | JSON Lines |
 | Ma | Mega-annum / million years ago |
