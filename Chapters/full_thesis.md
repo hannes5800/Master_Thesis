@@ -100,7 +100,7 @@ Geological context is therefore essential for fossil potential modelling. Fossil
 
 This is especially important for dinosaur fossils. Non-avian dinosaurs were terrestrial vertebrates, and organisms that lived on land generally had a lower chance of fossilization than aquatic organisms. Land surfaces are often affected by erosion, whereas sediment accumulates more easily in environments such as rivers, lakes, and seas. Dinosaur remains therefore had a better chance of being preserved when they were buried quickly or transported into environments where sediment is being deposited (Foote and Miller 2007: 4). Oschmann (2026: 23-24) also describes that fossil assemblages can differ from the original living community because remains may be transported, mixed, disarticulated, and buried before fossilization. This is why the dinosaur fossil record not only reflects dinosaur biology, but also the environments in which remains were deposited, the later preservation of the rocks, and their present-day exposure.
 
-However, suitable geology does not guarantee that dinosaur fossils will be recorded. A grid cell may contain Mesozoic sedimentary rocks but still have no recorded dinosaur fossils because of limited rock exposure, the local conditions were unsuitable for fossil preservation, or the area has not been sampled enough. Fossil occurrence data can also be influenced by where and how intensively paleontologists have collected. Geological information is therefore necessary for this thesis, but it is not enough to fully describe true fossil potential on its own.
+However, suitable geology does not guarantee that dinosaur fossils will be recorded. A grid cell may contain Mesozoic sedimentary rocks but still have no recorded dinosaur fossils because of limited rock exposure, unsuitable local conditions for fossil preservation, or insufficient sampling. Fossil occurrence data can also be influenced by where and how intensively paleontologists have collected. Geological information is therefore necessary for this thesis, but it is not enough to fully describe true fossil potential on its own.
 
 ### 2.1.3 Non-avian dinosaurs and the Mesozoic scope
 
@@ -192,7 +192,7 @@ However, the broader regional scale also limits how much local geological detail
 
 This leads to the methodological foundations discussed in the next section. Section 2.3 explains the methodological basis for the presence-background design, background selection, spatial validation, and model evaluation.
 
-## 2.3 Presence-background modeling, background selection, and spatial model evaluation
+## 2.3 Methodological foundations for fossil-potential modeling
 
 ### 2.3.1 Presence-background modeling
 

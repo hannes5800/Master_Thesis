@@ -1,4 +1,4 @@
-## 2.3 Presence-background modeling, background selection, and spatial model evaluation
+## 2.3 Methodological foundations for fossil-potential modeling
 
 ### 2.3.1 Presence-background modeling
 
