@@ -1,6 +1,5 @@
 {
-  "created_at_utc": "2026-09-19T05:01:43.245987+00:00",
-  "workflow_status": "saved_after_independent_held_out_evaluation",
+  "created_at_utc": "2026-09-20T11:50:14.627011+00:00",
   "source_notebook": "notebooks/02_modeling_and_validation.ipynb",
   "source_modeling_dataset": "data/processed/modeling_dataset_initial.parquet",
   "final_modeling_sample": "data/processed/modeling_sample_final.parquet",

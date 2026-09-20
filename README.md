@@ -4,7 +4,7 @@ This repository contains the code, data-processing workflow, and generated outpu
 
 The thesis develops a reproducible spatial machine-learning workflow for mapping relative non-avian dinosaur fossil potential in the Western United States. The workflow combines fossil occurrence records from the Paleobiology Database (PBDB) with geological information from Macrostrat and transforms both data sources into a regular grid-based presence-background modeling dataset.
 
-The final fossil-potential map should be interpreted as a relative ranking of Macrostrat-supported grid cells. It is not a calibrated probability of fossil presence and not a field-validated discovery map.
+The final fossil-potential map should be interpreted as a relative ranking of Macrostrat-supported grid cells. It is not an absolute probability of fossil presence and not a field-validated discovery map.
 
 ## Repository structure
 
@@ -18,7 +18,7 @@ The final fossil-potential map should be interpreted as a relative ranking of Ma
 
 ## Environment setup
 
-The workflow was developed in Python. To recreate the environment, create and activate a virtual environment and install the required packages from the project root directory:
+The workflow was developed with Python 3.12.10. To recreate the environment, create and activate a virtual environment and install the required packages from the project root directory:
 
 ```bash
 python -m pip install -r requirements.txt

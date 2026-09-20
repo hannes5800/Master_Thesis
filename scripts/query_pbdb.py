@@ -53,16 +53,16 @@ def parse_args() -> argparse.Namespace:
     )
 
     parser.add_argument(
-        "--no-parquet",
-        action="store_true",
-        help="Skip writing the Parquet convenience table"
-    )
-
-    parser.add_argument(
         "--timeout",
         type=int,
         default=120,
         help="PBDB request timeout in seconds"
+    )
+
+    parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="Allow existing output files to be replaced."
     )
 
     return parser.parse_args()
@@ -70,23 +70,31 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
 
+    existing_paths = [
+        path
+        for path in [args.out_json, args.out_parquet]
+        if path.exists()
+    ]
+
+    if existing_paths and not args.overwrite:
+        raise FileExistsError(
+            "PBDB output already exists. "
+            "Use --overwrite only if replacement is intentional."
+        )
+
     print("Querying PBDB target occurrences...")
 
     records, metadata = fetch_pbdb_occurrences(params=PBDB_TARGET_PARAMS, timeout=args.timeout)
     snapshot = build_snapshot(records=records, metadata=metadata)
 
-    parquet_path = None
-    if not args.no_parquet:
-        parquet_written_at_utc = write_records_parquet(args.out_parquet, records)
-        snapshot["metadata"]["parquet_file_written_at_utc"] = parquet_written_at_utc
-        parquet_path = args.out_parquet
-
+    parquet_written_at_utc = write_records_parquet(args.out_parquet, records)
+    snapshot["metadata"]["parquet_file_written_at_utc"] = parquet_written_at_utc
     written_snapshot = write_json_snapshot(args.out_json, snapshot)
 
     print_download_summary(
         snapshot=written_snapshot,
         json_path=args.out_json,
-        parquet_path=parquet_path
+        parquet_path=args.out_parquet
     )
 
 if __name__ == "__main__":

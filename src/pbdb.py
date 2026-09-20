@@ -89,7 +89,7 @@ def write_records_parquet(path: Path, records: list[dict[str, Any]]) -> str:
     except ImportError as exc:
         raise RuntimeError(
             "Writing Parquet requires 'pyarrow' or 'fastparquet'. "
-            "Install one of them or rerun the script with --no-parquet."
+            "Install one of them before running the PBDB acquisition script."
         ) from exc
 
     return parquet_file_written_at_utc
@@ -97,7 +97,7 @@ def write_records_parquet(path: Path, records: list[dict[str, Any]]) -> str:
 def print_download_summary(
     snapshot: dict[str, Any],
     json_path: Path,
-    parquet_path: Path | None
+    parquet_path: Path
 ) -> None:
     """Print a short console summary after the files are written."""
 
@@ -110,6 +110,4 @@ def print_download_summary(
     print(f"Query started:  {metadata['query_started_at_utc']}")
     print(f"Query finished: {metadata['query_finished_at_utc']}")
     print(f"JSON file:      {json_path}")
-
-    if parquet_path is not None:
-        print(f"Parquet file:   {parquet_path}")
+    print(f"Parquet file:   {parquet_path}")
