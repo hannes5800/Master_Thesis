@@ -65,7 +65,7 @@ Precision-recall evaluation is useful when the positive class is relatively smal
 $$\mathrm{Precision} = \frac{\mathrm{True\ Positives}}{\mathrm{True\ Positives} + \mathrm{False\ Positives}}$$
 $$\mathrm{Recall} = \frac{\mathrm{True\ Positives}}{\mathrm{True\ Positives} + \mathrm{False\ Negatives}}$$
 
-Saito and Rehmsmeier (2015) show that precision-recall evaluation can reveal performance differences that may be less visible in accuracy or ROC-based evaluation when datasets are imbalanced (Saito and Rehmsmeier 2015: 5-7, 12-14). But in this thesis, these measures refer to positive and background labels. Precision therefore measures the share of predicted positive cells that are recorded positive cells, not the share that truly contain fossils. Average precision summarizes performance across different points of the precision-recall curve and is calculated as:
+Saito and Rehmsmeier (2015) show that precision-recall evaluation can reveal performance differences that may be less visible in accuracy or ROC-based evaluation when datasets are imbalanced (Saito and Rehmsmeier 2015: 5-7, 12-14). In this thesis, these measures refer to positive and background labels. Precision therefore measures the share of predicted positive cells that are recorded positive cells, not the share that truly contain fossils. Average precision summarizes performance across different points of the precision-recall curve and is calculated as:
 
 $$\text{Average Precision} = \sum_n (R_n - R_{n-1})P_n$$
 

@@ -49,7 +49,7 @@ def parse_args() -> argparse.Namespace:
         "--out-parquet",
         type=Path,
         default=DEFAULT_PARQUET_PATH,
-        help="Output path for the raw PBDB Parquet convenience table"
+        help="Output path for the raw PBDB Parquet table"
     )
 
     parser.add_argument(

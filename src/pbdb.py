@@ -77,7 +77,7 @@ def write_json_snapshot(path: Path, snapshot: dict[str, Any]) -> dict[str, Any]:
     return snapshot
 
 def write_records_parquet(path: Path, records: list[dict[str, Any]]) -> str:
-    """Write raw PBDB records as a convenience Parquet table."""
+    """Write raw PBDB records as a Parquet table."""
 
     path.parent.mkdir(parents=True, exist_ok=True)
 
