@@ -172,7 +172,7 @@ def main() -> None:
     status_counts_this_run = {
         "ok": 0,
         "no_records": 0,
-        "error": 0,
+        "error": 0
     }
 
     run_started_at_utc = now_utc_iso()

@@ -123,7 +123,7 @@ def main() -> None:
             ),
             "maximum_boundary": (
                 "Points exactly on lng_max or lat_max are assigned to the final column or final row."
-            ),
+            )
         },
         "columns": list(grid.columns),
         "notes": (

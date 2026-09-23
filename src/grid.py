@@ -61,7 +61,7 @@ def compute_grid_shape(
 def build_degree_grid(
     bbox: tuple[float, float, float, float] = DEFAULT_BBOX,
     resolution: float = DEFAULT_RESOLUTION,
-    rounding_digits: int = 10,
+    rounding_digits: int = 10
 ) -> pd.DataFrame:
     """Build a regular longitude-latitude grid in decimal degrees.
     The bbox order is:

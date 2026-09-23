@@ -24,7 +24,7 @@ The third notebook uses the fixed selected workflow to create the final fossil p
 
 ### Running the workflow with newly downloaded data
 
-The workflow can also be rerun with newly downloaded PBDB and Macrostrat data. In this case, the raw-data acquisition steps must be repeated before the three notebooks are executed. Existing thesis snapshots should be preserved if they are still required for exact reproduction, and overwrite options should only be used when intentionally replacing existing acquisition files.
+The workflow can also be rerun with newly fetched PBDB and Macrostrat data. In this case, the raw-data acquisition steps must be repeated before the three notebooks are executed. Existing thesis snapshots should be preserved if they are still required for exact reproduction, and overwrite options should only be used when intentionally replacing existing acquisition files.
 
 The general execution order is:
 
