@@ -5,7 +5,7 @@
 - Doubled citaion, e.g. (Kaur et al. 2024: x) after paragraph was already introduced with Kaur (2024) -> There are many text parts like this, and I am just not sure if this is the correct way to write this in general. [x]
 - Chapter 5: add interpretation for results from 4.2...? [x]
 - check for long hyphens [x]
-(- Chapter 2 in general: check whether some things should be explained in footnotes (MaxEnt modeling, climate-enevelope,...))
+(- Chapter 2 in general: check whether some things should be explained in footnotes (MaxEnt modeling, climate-enevelope,...)) 
 
 **Code (notebooks, scripts, src, etc.)**
 - Clean/simplify src and scripts files, if even needed
@@ -20,3 +20,4 @@
 
 ## Discuss with Stephan
 - Left-alligning reference inventory...?
+- List of Figures + List of Tables: Simpliefied titles...?
