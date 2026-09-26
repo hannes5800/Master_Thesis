@@ -7,6 +7,7 @@ import pandas as pd
 
 DEFAULT_BBOX = (-125.0, -102.0, 33.0, 49.0)
 DEFAULT_RESOLUTION = 0.1
+
 # Defining CRS = Coordinate Reference System
 # Standard coordinate system used by GPS and most web APIs -> here just for metadata documentation
 DEFAULT_CRS = "EPSG:4326" 

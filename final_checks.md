@@ -21,3 +21,5 @@
 ## Discuss with Stephan
 - Left-alligning reference inventory...?
 - List of Figures + List of Tables: Simpliefied titles...?
+- Which date on title page when submitting earlier?
+- Date for defending thesis + online possible?

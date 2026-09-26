@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-09-20T11:51:24.908278+00:00",
+  "created_utc": "2026-09-26T15:11:16.588978+00:00",
   "notebook": "03_mapping_and_interpretation.ipynb",
   "random_seed": 42,
   "software": {
@@ -72,7 +72,7 @@
   },
   "interpretation_cautions": [
     "Scores are relative fossil potential scores, not absolute probabilities.",
-    "Background candidate cells are not confirmed absences.",
+    "Background-candidate cells are not confirmed absences.",
     "Cells without Macrostrat support are not modeled and should not be interpreted as low-potential cells.",
     "The comparison surface combines scores from differently fitted models, and is only used as a stability diagnostic.",
     "High-potential background candidates are targets for further inspection, not confirmed fossil localities.",
