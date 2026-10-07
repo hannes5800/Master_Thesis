@@ -20,6 +20,6 @@
 
 ## Discuss with Stephan
 - Left-alligning reference inventory...?
-- List of Figures + List of Tables: Simpliefied titles...?
-- Which date on title page when submitting earlier?
+- Which date on title page when submitting earlier? -> actual submitting date
 - Date for defending thesis + online possible?
+- When upload in DFN Cloud? -> same day when submitting thesis
