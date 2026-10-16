@@ -1,5 +1,7 @@
 # 1 Introduction
 
+This chapter introduces the research problem and the overall design of the thesis. It presents the motivation, aim, research questions, scope, limitations, and structure of the study.
+
 ## 1.1 Motivation and problem context
 
 The fossil record is one of the main sources of evidence for reconstructing the history of life on Earth. Fossils provide information about past organisms, ecosystems, and evolutionary patterns that cannot be observed directly today (Foote and Miller 2007: 1, 29). However, fossil occurrence data are not a complete or evenly distributed record of past life. Fossils are only a small and biased sample of past biodiversity, and their preservation and discovery depend on biological, geological, taphonomic, and human factors (Foote and Miller 2007: 1-2, 29; Starrfelt and Liow 2016: 1-2). As a result, the absence of a fossil record in a particular place does not automatically mean that fossils, or the organisms that produced them, were truly absent there (Foote and Miller 2007: 2).
@@ -78,7 +80,11 @@ Chapter 6 concludes the thesis by summarising the main methodological contributi
 
 # 2 Background and related work
 
+This chapter provides the paleontological and methodological background for this thesis and reviews related work. It first discusses the fossil record and its biases, then reviews fossil-locality prediction approaches and the methodological foundations used in this study.
+
 ## 2.1 Fossil records, geological context, and dinosaur occurrence bias
+
+This section describes the paleontological context for the modeling problem. It explains why the fossil record is incomplete, how preservation and geological conditions affect fossil occurrence, and why the study focuses on non-avian dinosaurs. It also discusses biases in fossil sampling and discovery and how these factors influence the modeling of fossil potential.
 
 ### 2.1.1 The fossil record as an incomplete archive
 
@@ -133,6 +139,8 @@ Third, fossil potential scores must be interpreted as relative and model-depende
 Finally, the limitations and spatial structure of the fossil record make validation design and transparent methodology important. Fossil occurrence records can be spatially clustered, together with the environmental conditions and collection effort associated with them (Wills et al. 2018: 193). The methodological background for presence-background modeling, background selection, and spatial validation is developed further in Section 2.3. The next section first reviews previous fossil locality prediction studies and positions this thesis within this context.
 
 ## 2.2 Fossil locality prediction and geospatial modeling
+
+This section reviews previous approaches to fossil-locality prediction and related geospatial modeling. It covers remote sensing and GIS, presence-background methods, and broader factors that influence fossil potential. It also explains how this thesis fits into existing research.
 
 ### 2.2.1 Fossil locality prediction as a geospatial problem
 
@@ -191,6 +199,8 @@ However, the broader regional scale also limits how much local geological detail
 This leads to the methodological foundations discussed in the next section. Section 2.3 explains the methodological basis for the presence-background design, background selection, spatial validation, and model evaluation.
 
 ## 2.3 Methodological foundations for fossil-potential modeling
+
+This section explains the main methodological concepts used in the modeling workflow. It covers presence-background data, background selection and sampling bias, spatial validation, evaluation under class imbalance, and the model families considered in this thesis.
 
 ### 2.3.1 Presence-background modeling
 
@@ -742,6 +752,8 @@ The chapter first discusses the findings in relation to the five research questi
 
 ## 5.1 Results in relation to the research questions
 
+This section discusses the main results in relation to the five research questions introduced in Section 1.4. Each subsection focuses on one of the questions, presenting the relevant findings and explaining what they mean.
+
 ### 5.1.1 Integration of PBDB and Macrostrat data
 
 The first research question asked how PBDB occurrence records and Macrostrat geological data can be integrated into a reproducible grid-based presence-background dataset for non-avian dinosaur fossil potential modeling. The results show that this can be achieved by using grid cells as a common unit. PBDB records define which cells contain retained target occurrences, while Macrostrat provides geological information for the same grid cells.
@@ -881,6 +893,8 @@ Stronger independent validation would also add value to the approach used in thi
 Finally, the workflow could be tested for other fossil groups or regions. Another broad version could evaluate whether the same open-data approach works under different geological and fossil-record conditions, while a more local version could include detailed geological data. Overall, the workflow provides a starting point that can be extended depending on the available data and the intended use of the fossil potential map.
 
 # 6 Conclusion
+
+This final chapter summarizes the main findings and contributions of the thesis, describes the key limitations, and suggests possible directions for future work.
 
 ## 6.1 Summary of the thesis contribution
 

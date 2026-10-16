@@ -1,6 +1,10 @@
 # 2 Background and related work
 
+This chapter provides the paleontological and methodological background for this thesis and reviews related work. It first discusses the fossil record and its biases, then reviews fossil-locality prediction approaches and the methodological foundations used in this study.
+
 ## 2.1 Fossil records, geological context, and dinosaur occurrence bias
+
+This section describes the paleontological context for the modeling problem. It explains why the fossil record is incomplete, how preservation and geological conditions affect fossil occurrence, and why the study focuses on non-avian dinosaurs. It also discusses biases in fossil sampling and discovery and how these factors influence the modeling of fossil potential.
 
 ### 2.1.1 The fossil record as an incomplete archive
 

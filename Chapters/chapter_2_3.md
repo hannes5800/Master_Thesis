@@ -1,5 +1,7 @@
 ## 2.3 Methodological foundations for fossil-potential modeling
 
+This section explains the main methodological concepts used in the modeling workflow. It covers presence-background data, background selection and sampling bias, spatial validation, evaluation under class imbalance, and the model families considered in this thesis.
+
 ### 2.3.1 Presence-background modeling
 
 The modeling task in this thesis uses presence-background data rather than presence-absence data. Presence-absence data contain locations classified as presences or absences. In contrast, presence-background data contain known presence locations and additional background locations whose true presence or absence status is unknown (Wang and Stone 2019: 73-74). In this thesis, positive grid cells contain recorded non-avian dinosaur occurrences. Background cells contain no recorded target occurrence, but they are not confirmed fossil absences.

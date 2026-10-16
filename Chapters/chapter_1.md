@@ -1,5 +1,7 @@
 # 1 Introduction
 
+This chapter introduces the research problem and the overall design of the thesis. It presents the motivation, aim, research questions, scope, limitations, and structure of the study.
+
 ## 1.1 Motivation and problem context
 
 The fossil record is one of the main sources of evidence for reconstructing the history of life on Earth. Fossils provide information about past organisms, ecosystems, and evolutionary patterns that cannot be observed directly today (Foote and Miller 2007: 1, 29). However, fossil occurrence data are not a complete or evenly distributed record of past life. Fossils are only a small and biased sample of past biodiversity, and their preservation and discovery depend on biological, geological, taphonomic, and human factors (Foote and Miller 2007: 1-2, 29; Starrfelt and Liow 2016: 1-2). As a result, the absence of a fossil record in a particular place does not automatically mean that fossils, or the organisms that produced them, were truly absent there (Foote and Miller 2007: 2).

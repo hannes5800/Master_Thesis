@@ -1,5 +1,7 @@
 # 6 Conclusion
 
+This final chapter summarizes the main findings and contributions of the thesis, describes the key limitations, and suggests possible directions for future work.
+
 ## 6.1 Summary of the thesis contribution
 
 This thesis developed and evaluated a reproducible spatial machine-learning workflow for mapping relative non-avian dinosaur fossil potential in the Western United States. The workflow combines public PBDB occurrence records with Macrostrat geological information in a grid-based presence-background dataset. It compares selected machine-learning models using spatial validation and produces a final fossil potential map for the Macrostrat-supported study area. The resulting scores are interpreted as relative fossil potential rather than absolute probabilities of fossil occurrence.

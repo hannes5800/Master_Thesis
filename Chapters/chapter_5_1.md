@@ -6,6 +6,8 @@ The chapter first discusses the findings in relation to the five research questi
 
 ## 5.1 Results in relation to the research questions
 
+This section discusses the main results in relation to the five research questions introduced in Section 1.4. Each subsection focuses on one of the questions, presenting the relevant findings and explaining what they mean.
+
 ### 5.1.1 Integration of PBDB and Macrostrat data
 
 The first research question asked how PBDB occurrence records and Macrostrat geological data can be integrated into a reproducible grid-based presence-background dataset for non-avian dinosaur fossil potential modeling. The results show that this can be achieved by using grid cells as a common unit. PBDB records define which cells contain retained target occurrences, while Macrostrat provides geological information for the same grid cells.

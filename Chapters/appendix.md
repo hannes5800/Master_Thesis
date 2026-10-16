@@ -1,5 +1,7 @@
 # Appendix
 
+This appendix explains how to reproduce the computational workflow. It covers both reproducing the thesis results using the saved raw data and rerunning the workflow with newly downloaded raw data.
+
 ## Reproducibility description
 
 The analysis was implemented as a reproducible workflow based on scripts and notebooks. The PBDB occurrence snapshot and Macrostrat grid-cell response snapshot used for the thesis results were retrieved on 8 July 2026. The Macrostrat lithology-definition snapshot used to resolve standardized lithology identifiers was saved separately on 6 September 2026. Because these public data sources can change over time, exact reproduction of the reported results should use the saved raw snapshots, metadata, intermediate files, and model outputs stored in the project repository.

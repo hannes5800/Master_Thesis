@@ -1,5 +1,7 @@
 ## 2.2 Fossil locality prediction and geospatial modeling
 
+This section reviews previous approaches to fossil-locality prediction and related geospatial modeling. It covers remote sensing and GIS, presence-background methods, and broader factors that influence fossil potential. It also explains how this thesis fits into existing research.
+
 ### 2.2.1 Fossil locality prediction as a geospatial problem
 
 The use of spatial data for fossil discovery addresses a practical problem. Fossil localities can be difficult to find, and their discovery has traditionally depended on geological knowledge, field experience, extensive searching, and chance. Geospatial analysis can support this process by comparing known localities with geological, environmental, or remotely sensed information. Fossil locality prediction is therefore not a replacement for fieldwork, but a way to prioritize where field surveys should focus (Anemone et al. 2011: 169; Burk 2023: 1).
