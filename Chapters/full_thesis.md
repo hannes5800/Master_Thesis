@@ -307,7 +307,7 @@ Fourth, spatial validation is necessary because random splitting can produce ove
 
 Fifth, model evaluation should use metrics that match the data structure and research goal. Because the modeling data contain fewer recorded positive cells than background cells, average precision is used as the main comparison metric together with precision-recall evaluation. ROC-AUC is used as a secondary metric, while accuracy is not used as a main evaluation metric. These metrics distinguish recorded positive cells from background cells.
 
-These methodological choices provide the transition from the literature review to the practical workflow in Chapter 3. The next chapter describes how the study area, data sources, grid construction, occurrence filtering, feature engineering, background selection, model comparison, and validation design are implemented in this thesis.
+These methodological choices provide the transition from the literature review to the practical workflow in Chapter 3, which describes the methodology in more detail.
 
 # 3 Methodology
 
@@ -920,4 +920,4 @@ The results remain limited by the data and modeling design. PBDB records do not 
 
 Future work could improve the workflow by adding features that describe fossil discovery conditions more directly, such as land cover, erosion, outcrop exposure, accessibility, and sampling effort. More detailed geological information, alternative grid designs, and different background strategies could also be tested. These changes would help to evaluate how sensitive the results are to the methodological choices made in this thesis.
 
-The most important improvement would be independent validation. Expert review, independent fossil locality data, or targeted field surveys could provide stronger evidence about whether high-potential background cells are useful for fossil discovery. Until this kind of validation is available, the final map should only be used as a relative ranking that can support further investigation.
+Finally, independent validation, like expert review, other fossil locality data, or targeted field surveys, could test whether the high-potential background cells are useful for fossil discovery. Until then, the final map should only be used as a relative ranking for further investigation.

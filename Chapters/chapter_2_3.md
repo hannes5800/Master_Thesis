@@ -107,4 +107,4 @@ Fourth, spatial validation is necessary because random splitting can produce ove
 
 Fifth, model evaluation should use metrics that match the data structure and research goal. Because the modeling data contain fewer recorded positive cells than background cells, average precision is used as the main comparison metric together with precision-recall evaluation. ROC-AUC is used as a secondary metric, while accuracy is not used as a main evaluation metric. These metrics distinguish recorded positive cells from background cells.
 
-These methodological choices provide the transition from the literature review to the practical workflow in Chapter 3. The next chapter describes how the study area, data sources, grid construction, occurrence filtering, feature engineering, background selection, model comparison, and validation design are implemented in this thesis.
+These methodological choices provide the transition from the literature review to the practical workflow in Chapter 3, which describes the methodology in more detail.

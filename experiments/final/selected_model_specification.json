@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-10-07T16:50:38.093592+00:00",
+  "created_at_utc": "2026-10-17T07:27:09.735239+00:00",
   "source_notebook": "notebooks/02_modeling_and_validation.ipynb",
   "source_modeling_dataset": "data/processed/modeling_dataset_initial.parquet",
   "final_modeling_sample": "data/processed/modeling_sample_final.parquet",

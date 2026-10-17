@@ -22,3 +22,4 @@ The workflow was developed with Python 3.12.10. To recreate the environment, cre
 
 ```bash
 python -m pip install -r requirements.txt
+```
